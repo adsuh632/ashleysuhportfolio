@@ -3,6 +3,7 @@
 import { t as e } from "../shim/rt.js";
 import { A as t, C as n, F as r, I as i, N as a, O as o, R as s, _ as c, b as l, c as u, j as ee, l as d, m as te, o as f, p, s as m, w as h, y as g, } from "../shim/react.js";
 import { C as _, a as v, n as y, r as b, t as x } from "../shim/motion.js";
+import PhotoStack from "../components/playground/PhotoStack.jsx";
 import { B as S, C, D as w, N as T, S as E, T as D, X as O, a as k, at as ne, c as A, ct as re, dt as j, g as ie, i as M, it as ae, mt as oe, nt as N, o as P, ot as F, st as se, ut as I, v as ce, } from "../shim/framer.jsx";
 
 function he({ color: e }) {
@@ -21,65 +22,9 @@ function he({ color: e }) {
   });
 }
 function ge({ photos: e, muted: t }) {
-  let n = e.map(ye).filter(Boolean),
-    [r, i] = c(0),
-    a = Math.min(r, Math.max(0, n.length - 1));
+  let n = e.map(ye).filter(Boolean);
   return n.length
-    ? /*#__PURE__*/ d(`div`, {
-        className: `ab-gallery`,
-        children: [
-          /*#__PURE__*/ d(`div`, {
-            className: `ab-main`,
-            children: [
-              n.map((e, t) =>
-                /*#__PURE__*/ f(
-                  `img`,
-                  {
-                    src: e,
-                    alt: ``,
-                    className: `ab-portrait ab-slide`,
-                    style: { opacity: +(t === a) },
-                  },
-                  t,
-                ),
-              ),
-              n.length > 1 &&
-                /*#__PURE__*/ d(u, {
-                  children: [
-                    /*#__PURE__*/ f(`button`, {
-                      className: `ab-nav ab-prev`,
-                      "aria-label": `Previous photo`,
-                      onClick: () => i((a - 1 + n.length) % n.length),
-                      children: `‹`,
-                    }),
-                    /*#__PURE__*/ f(`button`, {
-                      className: `ab-nav ab-next`,
-                      "aria-label": `Next photo`,
-                      onClick: () => i((a + 1) % n.length),
-                      children: `›`,
-                    }),
-                  ],
-                }),
-            ],
-          }),
-          n.length > 1 &&
-            /*#__PURE__*/ f(`div`, {
-              className: `ab-thumbs`,
-              children: n.map((e, t) =>
-                /*#__PURE__*/ f(
-                  `button`,
-                  {
-                    className: `ab-thumb` + (t === a ? ` on` : ``),
-                    onClick: () => i(t),
-                    "aria-label": `Photo ${t + 1}`,
-                    children: /*#__PURE__*/ f(`img`, { src: e, alt: `` }),
-                  },
-                  t,
-                ),
-              ),
-            }),
-        ],
-      })
+    ? /*#__PURE__*/ f(PhotoStack, { photos: n })
     : /*#__PURE__*/ f(_e, { src: null, className: `ab-portrait`, muted: t });
 }
 function _e({ src: e, className: t, muted: n }) {
@@ -165,17 +110,6 @@ function ve(e) {
 
     .ab-hero { display:grid; grid-template-columns:${e.photoWidth}px 1fr; gap:${e.heroGap}px; align-items:center; }
     .ab-portrait { width:100%; aspect-ratio:4 / 5; object-fit:cover; border-radius:${e.radius}px; display:block; }
-    .ab-gallery { width:100%; }
-    .ab-main { position:relative; width:100%; aspect-ratio:4 / 5; }
-    .ab-slide { position:absolute; inset:0; height:100%; transition:opacity .35s ease; }
-    .ab-nav { position:absolute; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:50%; border:none; background:rgba(255,255,255,.85); color:#111; font-size:20px; line-height:1; cursor:pointer; opacity:0; transition:opacity .2s; box-shadow:0 2px 8px rgba(0,0,0,.12); }
-    .ab-prev { left:10px; } .ab-next { right:10px; }
-    .ab-main:hover .ab-nav { opacity:1; }
-    .ab-thumbs { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
-    .ab-thumb { width:48px; height:48px; padding:0; border:2px solid transparent; border-radius:8px; overflow:hidden; cursor:pointer; background:none; opacity:.6; transition:opacity .2s, border-color .2s; }
-    .ab-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-    .ab-thumb:hover { opacity:1; }
-    .ab-thumb.on { opacity:1; border-color:${r.text}; }
     .ab-headline strong, .ab-bio strong { font-weight:${e.boldWeight}; }
     .ab-headline { font-size:${i * 2}px; line-height:1.15; font-weight:500; letter-spacing:-0.02em; margin-bottom:20px; }
     .ab-bio { font-size:${i}px; line-height:1.65; color:${r.text}; }
@@ -217,11 +151,9 @@ function ve(e) {
     @container (max-width: 809px) {
       .ab { padding:${Math.round(e.paddingTop * 0.6)}px 20px 32px; }
       .ab-hero { grid-template-columns:1fr; gap:28px; }
-      .ab-gallery { max-width:${e.photoWidthPhone}px; margin:0 auto; }
-      .ab-portrait { max-width:${e.photoWidthPhone}px; margin:0 auto; }
-      .ab-nav { opacity:1; }
-      .ab-thumbs { justify-content:center; }
-      .ab-headline { font-size:${Math.round(i * 1.6)}px; }
+        .ab-portrait { max-width:${e.photoWidthPhone}px; margin:0 auto; }
+      .ps { max-width:${e.photoWidthPhone}px; margin:0 auto; }
+          .ab-headline { font-size:${Math.round(i * 1.6)}px; }
       .pg { margin-top:56px; padding-top:40px; }
       .pg-head { margin-bottom:28px; }
       .pg-head { flex-direction:column; gap:4px; }
@@ -1370,7 +1302,7 @@ function we(e) {
                       fontWeight: `bold`,
                       letterSpacing: 2,
                       color: T ? `#0a3667` : `#2a2a2a`,
-                      fontFamily: `system-ui, -apple-system, sans-serif`,
+                      fontFamily: `Inter, system-ui, sans-serif`,
                     },
                     children: ``,
                   }),
@@ -1380,7 +1312,7 @@ function we(e) {
                       fontSize: 12,
                       fontWeight: `bold`,
                       color: T ? `#0a3667` : `#2a2a2a`,
-                      fontFamily: `system-ui, -apple-system, sans-serif`,
+                      fontFamily: `Inter, system-ui, sans-serif`,
                     },
                     children: te ? `${te}'s iPod` : `iPod`,
                   }),
@@ -1867,7 +1799,7 @@ function we(e) {
                     fontSize: `9`,
                     fontWeight: `bold`,
                     textAnchor: `middle`,
-                    fontFamily: `system-ui, -apple-system, sans-serif`,
+                    fontFamily: `Inter, system-ui, sans-serif`,
                     children: `MENU`,
                   }),
                 }),

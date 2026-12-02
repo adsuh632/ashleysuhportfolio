@@ -2,7 +2,6 @@ import { A_ve as AboutMe } from "../ported/About.jsx";
 import useBodyBackground from "../useBodyBackground.js";
 import SiteNav from "../components/SiteNav.jsx";
 import Footer from "../components/Footer.jsx";
-import StickerBoard from "../components/playground/StickerBoard.jsx";
 import navProps from "../data/navAbout.js";
 import aboutProps from "../data/about.js";
 
@@ -16,7 +15,6 @@ export default function About() {
           <div className="full">
             <AboutMe {...aboutProps} style={{ width: "100%" }} />
           </div>
-          <StickerBoard />
           <Footer />
         </div>
       </div>
