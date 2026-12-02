@@ -321,7 +321,7 @@ function B(e) {
     className: `rz-wrap`,
     children: /*#__PURE__*/ l(`div`, {
       className: `rz`,
-      style: { fontFamily: `'DM Sans', Inter, sans-serif`, ...r.font },
+      style: { fontFamily: `Inter, sans-serif`, ...r.font },
       children: [
         C.map((e) =>
           /*#__PURE__*/ u(`link`, { rel: `stylesheet`, href: e }, e),
@@ -491,12 +491,12 @@ function ue() {
         showHeader: !0,
         name: `Ashley Suh`,
         title: `Product Designer`,
-        nameFont: `DM Sans`,
+        nameFont: `Inter`,
         nameWeight: 500,
         nameSize: 44,
         nameColor: `#111111`,
         nameTracking: -0.02,
-        titleFont: `DM Sans`,
+        titleFont: `Inter`,
         titleWeight: 400,
         titleSize: 18,
         titleColor: `#8A8A8A`,

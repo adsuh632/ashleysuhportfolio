@@ -9,13 +9,13 @@ import "./PlayHero.css";
 // The headline is a real <h1> (aria-label); the letter-by-letter markup is hidden.
 
 const PALETTES = [
-  { id: "ivory", label: "Ivory Glow" },
-  { id: "bubble", label: "Bubble Pink" },
-  { id: "lavender", label: "Lavender Mist" },
-  { id: "lemonade", label: "Lemonade Green" },
-  { id: "skywhip", label: "Sky Whip" },
+  { id: "midnight", label: "Midnight Blue" },
+  { id: "pink", label: "Baby Pink" },
+  { id: "sky", label: "Sky Blue" },
+  { id: "lime", label: "Lemonade Green" },
+  { id: "charcoal", label: "Charcoal" },
 ];
-const PALETTE_KEY = "home-palette";
+const PALETTE_KEY = "home-text-color";
 
 const IMG = {
   clover: { src: "/images/landing/landing-clover.webp", w: 447, h: 479 },
@@ -155,7 +155,7 @@ export default function PlayHero({ line1, line2 }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: duration.entrance, ease: ease.out }}
         >
-          <button type="button" className="ph-swatch" onClick={() => setPalette(next.id)} title="Change colors">
+          <button type="button" className="ph-swatch" onClick={() => setPalette(next.id)} title="Change text color">
             <motion.span
               key={palette}
               className="ph-swatch-dot"
@@ -163,7 +163,7 @@ export default function PlayHero({ line1, line2 }) {
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 500, damping: 14 }}
             />
-            <span className="ph-sr">Switch colors to {next.label}</span>
+            <span className="ph-sr">Change text color to {next.label}</span>
           </button>
           <p className="ph-name">Ashley Suh</p>
           <p className="ph-role">✿ Product Designer</p>

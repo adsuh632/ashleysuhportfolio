@@ -232,7 +232,7 @@ function ve(e) {
     className: `ab-wrap`,
     children: /*#__PURE__*/ d(`div`, {
       className: `ab`,
-      style: { fontFamily: `'DM Sans', Inter, sans-serif`, ...e.font },
+      style: { fontFamily: `Inter, sans-serif`, ...e.font },
       children: [
         /*#__PURE__*/ f(`style`, { children: a }),
         /*#__PURE__*/ d(`header`, {

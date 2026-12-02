@@ -13,7 +13,7 @@
 .ft-row10.ft-center { align-items: center; width: auto; }
 .ft-left { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; flex: 1 0 0px; }
 .ft-title {
-  width: 100%; font-family: "Poppins", "Poppins Placeholder", sans-serif; font-size: 21px; font-weight: 500;
+  width: 100%; font-family: "Inter Display", "Inter Display Placeholder", sans-serif; font-size: 21px; font-weight: 500;
   line-height: 1.4; letter-spacing: 0; white-space: pre-wrap;
 }
 .ft-links { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 52px; width: 100%; }
@@ -40,7 +40,7 @@
 .ft--phone { gap: 20px; padding: 60px 30px; }
 .ft-phone-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 29px; padding: 40px 0; width: 100%; position: relative; z-index: 1; }
 .ft-title-phone {
-  width: 100%; text-align: center; font-family: "Space Grotesk", "Space Grotesk Placeholder", sans-serif;
+  width: 100%; text-align: center; font-family: "Inter Display", "Inter Display Placeholder", sans-serif;
   font-size: 20px; font-weight: 700; line-height: 1.4;
 }
 .ft-phone-links { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; width: 100%; padding: 20px 0; overflow: clip; }

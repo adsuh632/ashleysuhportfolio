@@ -25,7 +25,7 @@
 }
 .sb-head { display: flex; justify-content: space-between; align-items: center; }
 .sb-chip, .sb-btn {
-  font: 400 10px/1 "Silkscreen", ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.04em;
+  font: 500 11px/1 Inter, "Inter Placeholder", sans-serif; text-transform: uppercase; letter-spacing: 0.06em;
   padding: 5px 8px; border-radius: 6px; background: var(--sb-card); color: var(--sb-ink); border: 1px solid var(--sb-line);
 }
 .sb-btn { border: 1px solid var(--sb-line); cursor: pointer; }
@@ -34,7 +34,7 @@
 .sb-board { position: relative; height: 340px; border-radius: 12px; background: var(--sb-well); overflow: hidden; touch-action: none; }
 .sb-sticker { position: absolute; display: grid; place-items: center; cursor: grab; touch-action: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12)); }
 .sb-sticker svg { width: 100%; height: 100%; }
-.sb-ch { font: 800 96px/0.8 "Archivo", Inter, sans-serif; color: var(--sb-ink); pointer-events: none; }
-.sb-ch--script { font: 400 120px/0.8 "Pinyon Script", cursive; color: var(--sb-ink-2); }
+.sb-ch { font: 800 96px/0.8 "Inter Display", Inter, sans-serif; color: var(--sb-ink); pointer-events: none; }
+.sb-ch--alt { font-style: italic; font-weight: 300; color: var(--sb-ink-2); }
 .sb-hint { font: italic 400 12px/1 Inter, sans-serif; color: var(--sb-muted); text-align: center; }
 @media (max-width: 699.98px) { .sb-board { height: 280px; } }
