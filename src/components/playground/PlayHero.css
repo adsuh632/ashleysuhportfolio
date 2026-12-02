@@ -1,11 +1,11 @@
-/* Landing hero. Rose pink headline (#A8436F) with soft Great Vibes script capitals
+/* Landing hero. Black headline (#111) with soft Great Vibes script capitals
    on the halftone photo from the original hero (light image in light mode, the
-   greyer one in dark mode; both are light, so the text stays rose in both).
+   greyer one in dark mode; both are light, so the text stays black in both).
    Dark mode uses prefers-color-scheme, which the nav toggle rewrites. */
 .ph {
-  --ph-accent: #a8436f;
-  --ph-script-color: #b14a7a;
-  --ph-text: #7a3456;
+  --ph-accent: #111111;
+  --ph-script-color: #111111;
+  --ph-text: #111111;
   --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-2048.avif");
   --ph-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ph-sans: "Inter Display", "Inter", system-ui, sans-serif;
@@ -30,7 +30,6 @@
 @media (prefers-color-scheme: dark) {
   .ph {
     --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #c9c9c9;
-    --ph-accent: #9e3d68; --ph-script-color: #a8436f; --ph-text: #6e2e4d;
   }
   @media (max-width: 809.98px) {
     .ph { --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-1024.webp"); }
