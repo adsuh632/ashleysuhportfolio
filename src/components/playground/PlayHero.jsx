@@ -9,19 +9,19 @@ import "./PlayHero.css";
 // The headline is a real <h1> (aria-label); the letter-by-letter markup is hidden.
 
 const PALETTES = [
-  { id: "blueberry", label: "Blueberry" },
-  { id: "tomato", label: "Tomato" },
-  { id: "matcha", label: "Matcha" },
-  { id: "grape", label: "Grape" },
-  { id: "bubblegum", label: "Bubblegum" },
+  { id: "ivory", label: "Ivory Glow" },
+  { id: "bubble", label: "Bubble Pink" },
+  { id: "lavender", label: "Lavender Mist" },
+  { id: "lemonade", label: "Lemonade Green" },
+  { id: "skywhip", label: "Sky Whip" },
 ];
 const PALETTE_KEY = "home-palette";
 
 const IMG = {
-  ipod: { src: "/images/landing/landing-ipod.webp", w: 431, h: 640 },
+  clover: { src: "/images/landing/landing-clover.webp", w: 447, h: 479 },
   runner: { src: "/images/landing/landing-runner.webp", w: 428, h: 560 },
   cilantro: { src: "/images/landing/landing-cilantro.webp", w: 477, h: 560 },
-  flower: { src: "/images/landing/landing-pixelflower.webp", w: 317, h: 560 },
+  turntable: { src: "/images/landing/landing-turntable.webp", w: 560, h: 531 },
 };
 
 // What each picture does when clicked.
@@ -172,7 +172,7 @@ export default function PlayHero({ line1, line2 }) {
         <h1 className="ph-h1" aria-label={`${line1} ${line2}`}>
           <span className="ph-line" aria-hidden="true">
             <Word text="CURIOUS," script={[0]} delay={0.1} />
-            <Pic img={IMG.ipod} name="ipod" tap="spin" delay={0.3} tilt={-4} />
+            <Pic img={IMG.clover} name="clover" tap="twirl" delay={0.3} tilt={-6} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Pic img={IMG.runner} name="runner" tap="run" delay={0.35} />
@@ -182,7 +182,7 @@ export default function PlayHero({ line1, line2 }) {
           <span className="ph-line" aria-hidden="true">
             <Word text="AND" delay={0.3} />
             <Word text="OBSESSED" script={[0]} delay={0.36} />
-            <Pic img={IMG.flower} name="flower" tap="sway" delay={0.5} tilt={-2} />
+            <Pic img={IMG.turntable} name="turntable" tap="spin" delay={0.5} tilt={-3} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="WITH" delay={0.42} />

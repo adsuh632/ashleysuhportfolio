@@ -5,22 +5,22 @@ import "./StickerBoard.css";
 
 // Drag-around sticker board (lives on the About page).
 const STICKERS = [
-  { k: "s1", kind: "star", color: "#8fa4d8", x: 6, y: 8, r: -12, size: 48 },
-  { k: "s2", kind: "star", color: "#b4e29b", x: 70, y: 6, r: 10, size: 44 },
+  { k: "s1", kind: "star", color: "#95b1ee", x: 6, y: 8, r: -12, size: 48 },
+  { k: "s2", kind: "star", color: "#e7f1ab", x: 70, y: 6, r: 10, size: 44 },
   { k: "s3", kind: "flower", x: 84, y: 34, r: 0, size: 46 },
   { k: "a", kind: "letter", ch: "a", x: 22, y: 30, r: -8, size: 100 },
   { k: "s", kind: "letter", ch: "s", x: 50, y: 34, r: 6, size: 100, script: true },
-  { k: "s4", kind: "star", color: "#f6a16f", x: 6, y: 64, r: 18, size: 50 },
-  { k: "s5", kind: "sparkle", color: "#ffd25e", x: 42, y: 10, r: 0, size: 34 },
-  { k: "s6", kind: "star", color: "#c7a6ee", x: 34, y: 72, r: -20, size: 42 },
-  { k: "s7", kind: "star", color: "#f4a6c8", x: 74, y: 70, r: 4, size: 48 },
-  { k: "s8", kind: "sparkle", color: "#9ad7e0", x: 90, y: 62, r: 0, size: 28 },
+  { k: "s4", kind: "star", color: "#364c84", x: 6, y: 64, r: 18, size: 50 },
+  { k: "s5", kind: "sparkle", color: "#e7f1ab", x: 42, y: 10, r: 0, size: 34 },
+  { k: "s6", kind: "star", color: "#f1d2df", x: 34, y: 72, r: -20, size: 42 },
+  { k: "s7", kind: "star", color: "#fffdf5", x: 74, y: 70, r: 4, size: 48 },
+  { k: "s8", kind: "sparkle", color: "#364c84", x: 90, y: 62, r: 0, size: 28 },
 ];
 
 function StickerArt({ s }) {
   if (s.kind === "star") return <Star color={s.color} />;
   if (s.kind === "sparkle") return <Sparkle color={s.color} />;
-  if (s.kind === "flower") return <Flower />;
+  if (s.kind === "flower") return <Flower color="#f1d2df" center="#e7f1ab" />;
   return <span className={s.script ? "sb-ch sb-ch--script" : "sb-ch"}>{s.ch}</span>;
 }
 

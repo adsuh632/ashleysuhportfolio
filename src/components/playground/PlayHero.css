@@ -1,16 +1,16 @@
-/* Landing hero: a single window on a soft grey desk. Palette = class on .ph (the
-   swatch in the toolbar cycles it). Dark mode uses prefers-color-scheme, which the
-   nav toggle rewrites (see CaseStudies.css). */
+/* Landing hero. Colors: Bubble Pink #F1D2DF, Sky Whip #8F939A, Ivory Glow #FFFDF5,
+   Lemonade Green #E7F1AB, Lavender Mist #D0D9F5, Sky Blue #95B1EE,
+   Midnight Blue #364C84, Charcoal #333333.
+   The dot next to the name cycles the background (class on .ph). Dark mode uses
+   prefers-color-scheme, which the nav toggle rewrites (see CaseStudies.css). */
 .ph {
-  --ph-accent: #6b8fd6;
-  --ph-soft: #eaf0fb;
-  --ph-bg: #fff;
-  --ph-card: #fff;
-  --ph-card-2: #f4f5f7;
-  --ph-text: #1d1d1f;
-  --ph-muted: #6b6c74;
-  --ph-line: rgba(20, 30, 70, 0.08);
-  --ph-shadow: 0 1px 2px rgba(20, 30, 70, 0.05), 0 18px 50px rgba(20, 30, 70, 0.08);
+  --ph-bg: #fffdf5;
+  --ph-accent: #364c84;
+  --ph-pill-bg: #f1d2df;
+  --ph-pill-text: #364c84;
+  --ph-dot: #95b1ee;
+  --ph-text: #333333;
+  --ph-muted: #8f939a;
   --ph-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ph-sans: "Archivo", "Inter", system-ui, sans-serif;
   --ph-script: "Pinyon Script", "Snell Roundhand", cursive;
@@ -27,28 +27,22 @@
   background: var(--ph-bg);
   color: var(--ph-text);
   font-family: Inter, "Inter Placeholder", sans-serif;
+  transition: background-color 450ms var(--ph-ease), color 450ms var(--ph-ease);
 }
-.ph--tomato { --ph-accent: #d9735c; --ph-soft: #fcebe5; }
-.ph--matcha { --ph-accent: #6f9c5e; --ph-soft: #e9f2e3; }
-.ph--grape { --ph-accent: #9a7fd9; --ph-soft: #f0eafb; }
-.ph--bubblegum { --ph-accent: #d96aa0; --ph-soft: #fbe8f1; }
+.ph--bubble { --ph-bg: #f1d2df; --ph-pill-bg: #fffdf5; --ph-dot: #364c84; --ph-muted: #6e7279; }
+.ph--lavender { --ph-bg: #d0d9f5; --ph-pill-bg: #fffdf5; --ph-dot: #f1d2df; --ph-muted: #5f6674; }
+.ph--lemonade { --ph-bg: #e7f1ab; --ph-pill-bg: #fffdf5; --ph-dot: #95b1ee; --ph-muted: #626a45; }
+.ph--skywhip {
+  --ph-bg: #8f939a; --ph-accent: #fffdf5; --ph-text: #fffdf5; --ph-muted: #f1d2df;
+  --ph-pill-bg: #f1d2df; --ph-pill-text: #364c84; --ph-dot: #e7f1ab;
+}
 
 @media (prefers-color-scheme: dark) {
-  .ph {
-    --ph-bg: #1c1c1c;
-    --ph-card: #1b1c1f;
-    --ph-card-2: #26272b;
-    --ph-text: #f5f5f7;
-    --ph-muted: #a1a1aa;
-    --ph-line: rgba(255, 255, 255, 0.08);
-    --ph-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-    --ph-accent: #a9c3f3;
-    --ph-soft: #26324a;
-  }
-  .ph--tomato { --ph-accent: #f5ab98; --ph-soft: #3e2a25; }
-  .ph--matcha { --ph-accent: #b2d9a4; --ph-soft: #263426; }
-  .ph--grape { --ph-accent: #cbbaf5; --ph-soft: #2f2946; }
-  .ph--bubblegum { --ph-accent: #f5aecf; --ph-soft: #432a35; }
+  .ph { --ph-bg: #333333; --ph-accent: #d0d9f5; --ph-text: #fffdf5; --ph-muted: #8f939a; --ph-pill-bg: #364c84; --ph-pill-text: #fffdf5; --ph-dot: #f1d2df; }
+  .ph--bubble { --ph-accent: #f1d2df; --ph-dot: #e7f1ab; }
+  .ph--lavender { --ph-accent: #95b1ee; --ph-dot: #f1d2df; }
+  .ph--lemonade { --ph-accent: #e7f1ab; --ph-dot: #d0d9f5; }
+  .ph--skywhip { --ph-bg: #8f939a; --ph-accent: #fffdf5; --ph-muted: #f1d2df; --ph-pill-bg: #f1d2df; --ph-pill-text: #364c84; --ph-dot: #e7f1ab; }
 }
 
 .ph-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -65,14 +59,14 @@
 }
 .ph-swatch-dot {
   width: 14px; height: 14px; border-radius: 50%;
-  background: var(--ph-accent); box-shadow: 0 0 0 3px var(--ph-soft);
+  background: var(--ph-dot); box-shadow: 0 0 0 2px var(--ph-bg), 0 0 0 3.5px var(--ph-accent);
   transition: background-color 300ms var(--ph-ease), box-shadow 300ms var(--ph-ease);
 }
-@media (hover: hover) and (pointer: fine) { .ph-swatch:hover .ph-swatch-dot { box-shadow: 0 0 0 5px var(--ph-soft); } }
+@media (hover: hover) and (pointer: fine) { .ph-swatch:hover .ph-swatch-dot { transform: scale(1.2); } }
 .ph-name { margin-left: 6px; font: 600 15px/1 var(--ph-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ph-text); }
 .ph-role {
   padding: 6px 14px; border-radius: 999px;
-  border: 1px solid var(--ph-accent); background: var(--ph-soft); color: var(--ph-accent);
+  border: 1px solid var(--ph-pill-text); background: var(--ph-pill-bg); color: var(--ph-pill-text);
   font: italic 500 14px/1 Inter, sans-serif;
   transition: color 300ms var(--ph-ease), background-color 300ms var(--ph-ease), border-color 300ms var(--ph-ease);
 }
@@ -113,10 +107,10 @@
 /* ---------- pictures ---------- */
 .ph-pic { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ph-pic img { display: block; width: auto; user-select: none; -webkit-user-drag: none; }
-.ph-pic--ipod img { height: 1.6em; margin: -0.2em 0; border-radius: 0.1em; box-shadow: 0 6px 18px rgba(20, 30, 70, 0.14); }
+.ph-pic--clover img { height: 1.35em; margin: -0.1em 0; }
 .ph-pic--runner img { height: 1.5em; margin: -0.15em 0; }
 .ph-pic--cilantro img { height: 1.35em; margin: -0.1em 0; }
-.ph-pic--flower img { height: 1.6em; margin: -0.2em 0; }
+.ph-pic--turntable img { height: 1.3em; filter: drop-shadow(0 6px 12px rgba(20, 30, 70, 0.16)); }
 .ph-burst { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; color: var(--ph-accent); pointer-events: none; }
 .ph-burst svg { width: 100%; height: 100%; }
 
