@@ -1,6 +1,6 @@
 /* Landing hero. Salmon pink headline (#D4685F, lightest salmon that keeps 3:1 on the
-   halftone) with soft Great Vibes script capitals
-   on the halftone photo from the original hero, washed in pale pink (#FCE9F0) (light image in light mode, the
+   halftone) with soft Parisienne script capitals
+   on the halftone photo from the original hero (light image in light mode, the
    greyer one in dark mode; both are light, so text stays salmon in both;
    dark mode deepens it because that photo is greyer).
    Dark mode uses prefers-color-scheme, which the nav toggle rewrites. */
@@ -9,10 +9,9 @@
   --ph-script-color: #d4685f;
   --ph-text: #a8463f;
   --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-2048.avif");
-  --ph-wash: rgba(252, 233, 240, 0.62);
   --ph-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ph-sans: "Inter Display", "Inter", system-ui, sans-serif;
-  --ph-script: "Great Vibes", "Snell Roundhand", cursive;
+  --ph-script: "Parisienne", "Snell Roundhand", cursive;
 
   width: 100%;
   min-height: 100vh;
@@ -22,9 +21,7 @@
   align-items: center;
   justify-content: center;
   gap: 18px;
-  background:
-    linear-gradient(var(--ph-wash), var(--ph-wash)),
-    #fce9f0 var(--ph-bg-img) center / cover no-repeat;
+  background: #f4f4f4 var(--ph-bg-img) center / cover no-repeat;
   color: var(--ph-text);
   font-family: Inter, "Inter Placeholder", sans-serif;
 }
@@ -34,7 +31,7 @@
 /* phone size nested inside, since the nav toggle replaces the outer query text */
 @media (prefers-color-scheme: dark) {
   .ph {
-    --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #e6d6dc; --ph-wash: rgba(252, 233, 240, 0.5);
+    --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #c9c9c9;
     --ph-accent: #a8463f; --ph-script-color: #a8463f; --ph-text: #7e322d;
   }
   @media (max-width: 809.98px) {
