@@ -1,13 +1,13 @@
-/* Landing hero. Baby blue headline (#5F8CC8, lightest blue that keeps 3:1 on the
+/* Landing hero. Salmon pink headline (#D4685F, lightest salmon that keeps 3:1 on the
    halftone) with soft Great Vibes script capitals
    on the halftone photo from the original hero (light image in light mode, the
-   greyer one in dark mode; both are light, so text stays blue in both;
+   greyer one in dark mode; both are light, so text stays salmon in both;
    dark mode deepens it because that photo is greyer).
    Dark mode uses prefers-color-scheme, which the nav toggle rewrites. */
 .ph {
-  --ph-accent: #5f8cc8;
-  --ph-script-color: #5f8cc8;
-  --ph-text: #3d679f;
+  --ph-accent: #d4685f;
+  --ph-script-color: #d4685f;
+  --ph-text: #a8463f;
   --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-2048.avif");
   --ph-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ph-sans: "Inter Display", "Inter", system-ui, sans-serif;
@@ -32,7 +32,7 @@
 @media (prefers-color-scheme: dark) {
   .ph {
     --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #c9c9c9;
-    --ph-accent: #3d679f; --ph-script-color: #3d679f; --ph-text: #2c4f80;
+    --ph-accent: #a8463f; --ph-script-color: #a8463f; --ph-text: #7e322d;
   }
   @media (max-width: 809.98px) {
     .ph { --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-1024.webp"); }
