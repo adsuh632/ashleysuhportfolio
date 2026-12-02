@@ -1,6 +1,6 @@
 /* Landing hero. Salmon pink headline (#D4685F, lightest salmon that keeps 3:1 on the
    halftone) with soft Great Vibes script capitals
-   on the halftone photo from the original hero (light image in light mode, the
+   on the halftone photo from the original hero, washed in pale pink (#FCE9F0) (light image in light mode, the
    greyer one in dark mode; both are light, so text stays salmon in both;
    dark mode deepens it because that photo is greyer).
    Dark mode uses prefers-color-scheme, which the nav toggle rewrites. */
@@ -9,6 +9,7 @@
   --ph-script-color: #d4685f;
   --ph-text: #a8463f;
   --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-2048.avif");
+  --ph-wash: rgba(252, 233, 240, 0.62);
   --ph-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ph-sans: "Inter Display", "Inter", system-ui, sans-serif;
   --ph-script: "Great Vibes", "Snell Roundhand", cursive;
@@ -21,7 +22,9 @@
   align-items: center;
   justify-content: center;
   gap: 18px;
-  background: #f4f4f4 var(--ph-bg-img) center / cover no-repeat;
+  background:
+    linear-gradient(var(--ph-wash), var(--ph-wash)),
+    #fce9f0 var(--ph-bg-img) center / cover no-repeat;
   color: var(--ph-text);
   font-family: Inter, "Inter Placeholder", sans-serif;
 }
@@ -31,7 +34,7 @@
 /* phone size nested inside, since the nav toggle replaces the outer query text */
 @media (prefers-color-scheme: dark) {
   .ph {
-    --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #c9c9c9;
+    --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #e6d6dc; --ph-wash: rgba(252, 233, 240, 0.5);
     --ph-accent: #a8463f; --ph-script-color: #a8463f; --ph-text: #7e322d;
   }
   @media (max-width: 809.98px) {
@@ -94,7 +97,7 @@
 .ph-pic--charm img { height: 1.85em; margin: -0.3em 0 -0.4em; transform-origin: 50% 3%; filter: drop-shadow(0 4px 6px rgba(40, 40, 60, 0.18)); }
 .ph-pic--runner img { height: 1.5em; margin: -0.15em 0; }
 .ph-pic--cilantro img { height: 1.35em; margin: -0.1em 0; }
-.ph-pic--stars img { height: 1.15em; }
+.ph-pic--gemstars img { height: 1.6em; margin: -0.25em 0; filter: drop-shadow(0 4px 8px rgba(120, 90, 110, 0.16)); }
 .ph-burst { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; color: var(--ph-accent); pointer-events: none; }
 .ph-burst svg { width: 100%; height: 100%; }
 
