@@ -67,56 +67,36 @@ function Word({ text, script = [], delay = 0 }) {
 
 // ---------- pictures ----------
 
-// Click burst: a ring pulse plus a spray of particles in pink / baby blue / butter.
-// "notes" throws little music symbols, "petals" throws round blue petals.
-const BURST_COLORS = ["#ff7eb6", "#7aa7f0", "#ffd35c", "#f7b6ce", "#a9c8ff"];
-const Heart = ({ color }) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill={color} /></svg>
-);
-function Particle({ kind, i, color }) {
-  if (kind === "notes") return <span className="ph-burst-note" style={{ color }}>{i % 2 ? "\u266B" : "\u266A"}</span>;
-  if (kind === "petals") return <span className="ph-burst-petal" style={{ background: color }} />;
-  if (i % 3 === 1) return <Heart color={color} />;
-  return <Sparkle color={color} />;
-}
+// Click burst: a light spray of small sparkles in one soft colour (--ph-spark).
 function Burst({ bursts }) {
-  const N = 10;
+  const N = 7;
   return (
     <AnimatePresence>
-      {bursts.map((b) => [
-        <motion.span
-          key={`${b.id}-ring`}
-          className="ph-burst-ring"
-          initial={{ opacity: 0.9, scale: 0.3 }}
-          animate={{ opacity: 0, scale: 2.4 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: ease.out }}
-        />,
-        ...Array.from({ length: N }, (_, i) => {
+      {bursts.map((b) =>
+        Array.from({ length: N }, (_, i) => {
           const a = (Math.PI * 2 * i) / N + b.seed;
-          const dist = 70 + ((i * 37) % 45);
-          const size = 16 + ((i * 7) % 14);
-          const color = b.kind === "petals" ? (i % 2 ? "#7aa7f0" : "#a9c8ff") : BURST_COLORS[i % BURST_COLORS.length];
+          const dist = 44 + ((i * 29) % 30);
+          const size = 9 + ((i * 5) % 8);
           return (
             <motion.span
               key={`${b.id}-${i}`}
               className="ph-burst"
               style={{ width: size, height: size, margin: -size / 2 }}
-              initial={{ opacity: 1, x: 0, y: 0, scale: 0.3, rotate: 0 }}
-              animate={{ opacity: [1, 1, 0], x: Math.cos(a) * dist, y: Math.sin(a) * dist + 18, scale: [0.3, 1.15, 0.8], rotate: i % 2 ? 140 : -140 }}
+              initial={{ opacity: 0, x: 0, y: 0, scale: 0.3 }}
+              animate={{ opacity: [0, 1, 0], x: Math.cos(a) * dist, y: Math.sin(a) * dist, scale: [0.3, 1, 0.6], rotate: 90 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.85, ease: ease.out, opacity: { duration: 0.85, times: [0, 0.6, 1], ease: "linear" } }}
+              transition={{ duration: 0.75, ease: ease.out, opacity: { duration: 0.75, times: [0, 0.25, 1], ease: "linear" } }}
             >
-              <Particle kind={b.kind} i={i} color={color} />
+              <Sparkle />
             </motion.span>
           );
         }),
-      ])}
+      )}
     </AnimatePresence>
   );
 }
 
-function Pic({ img, name, tap, burst = "sparkle", delay = 0, tilt = 0 }) {
+function Pic({ img, name, tap, delay = 0, tilt = 0 }) {
   const reduce = useReducedMotion();
   const controls = useAnimationControls();
   const [bursts, setBursts] = useState([]);
@@ -124,7 +104,7 @@ function Pic({ img, name, tap, burst = "sparkle", delay = 0, tilt = 0 }) {
     if (reduce) return;
     controls.start(TAP[tap]);
     const id = Date.now() + Math.random();
-    setBursts((b) => [...b, { id, kind: burst, seed: Math.random() * Math.PI }]);
+    setBursts((b) => [...b, { id, seed: Math.random() * Math.PI }]);
     setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), 950);
   };
   return (
@@ -163,7 +143,7 @@ export default function PlayHero({ line1, line2 }) {
         <h1 className="ph-h1" aria-label={`${line1} ${line2}`}>
           <span className="ph-line" aria-hidden="true">
             <Word text="CURIOUS," script={[0]} delay={0.1} />
-            <Pic img={IMG.notes} name="notes" tap="hop" burst="notes" delay={0.3} tilt={0} />
+            <Pic img={IMG.notes} name="notes" tap="hop" delay={0.3} tilt={0} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Pic img={IMG.runner} name="runner" tap="run" delay={0.35} />
@@ -173,7 +153,7 @@ export default function PlayHero({ line1, line2 }) {
           <span className="ph-line" aria-hidden="true">
             <Word text="AND" delay={0.3} />
             <Word text="OBSESSED" script={[0]} delay={0.36} />
-            <Pic img={IMG.flower} name="flower" tap="bloom" burst="petals" delay={0.5} tilt={0} />
+            <Pic img={IMG.flower} name="flower" tap="bloom" delay={0.5} tilt={0} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="WITH" delay={0.42} />
