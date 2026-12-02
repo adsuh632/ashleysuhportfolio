@@ -9,16 +9,14 @@ import "./PlayHero.css";
 // The headline is a real <h1> (aria-label); the letter-by-letter markup is hidden.
 
 const IMG = {
-  charm: { src: "/images/landing/landing-charm.webp", w: 355, h: 560 },
+  notes: { src: "/images/landing/landing-notes.webp", w: 237, h: 222 },
   runner: { src: "/images/landing/landing-runner.webp", w: 428, h: 560 },
   cilantro: { src: "/images/landing/landing-cilantro.webp", w: 477, h: 560 },
-  star: { src: "/images/landing/landing-star.webp", w: 560, h: 558 },
+  flower: { src: "/images/landing/landing-flower.webp", w: 555, h: 560 },
 };
 
 // What each picture does when clicked.
 const TAP = {
-  // keychain: swings from the carabiner and settles like a pendulum
-  dangle: { rotate: [0, 24, -18, 12, -7, 3, 0], transition: { duration: 1.6, ease: "easeOut" } },
   spin: { rotate: [0, -10, 8, -4, 0], y: [0, -10, 0], transition: { duration: 0.7, ease: "easeOut" } },
   run: { x: [0, 14, -4, 0], y: [0, -14, 0, -6, 0], transition: { duration: 0.6, ease: "easeOut" } },
   twirl: { rotate: [0, -20, 16, -8, 0], scale: [1, 1.12, 1], transition: { duration: 0.7 } },
@@ -91,7 +89,7 @@ function Burst({ bursts }) {
   );
 }
 
-function Pic({ img, name, tap, delay = 0, tilt = 0, pull = false }) {
+function Pic({ img, name, tap, delay = 0, tilt = 0 }) {
   const reduce = useReducedMotion();
   const controls = useAnimationControls();
   const [bursts, setBursts] = useState([]);
@@ -111,11 +109,6 @@ function Pic({ img, name, tap, delay = 0, tilt = 0, pull = false }) {
       whileTap={reduce ? undefined : { scale: 0.94 }}
       transition={{ type: "spring", stiffness: 340, damping: 18, delay }}
       onTap={play}
-      // pull: drag it around by the clip; it springs back and swings when let go
-      drag={pull && !reduce}
-      dragSnapToOrigin
-      dragElastic={0.6}
-      onDragEnd={play}
     >
       <motion.img src={img.src} width={img.w} height={img.h} alt="" draggable="false" animate={controls} decoding="async" />
       <Burst bursts={bursts} />
@@ -143,7 +136,7 @@ export default function PlayHero({ line1, line2 }) {
         <h1 className="ph-h1" aria-label={`${line1} ${line2}`}>
           <span className="ph-line" aria-hidden="true">
             <Word text="CURIOUS," script={[0]} delay={0.1} />
-            <Pic img={IMG.charm} name="charm" tap="dangle" delay={0.3} tilt={0} pull />
+            <Pic img={IMG.notes} name="notes" tap="spin" delay={0.3} tilt={0} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Pic img={IMG.runner} name="runner" tap="run" delay={0.35} />
@@ -153,7 +146,7 @@ export default function PlayHero({ line1, line2 }) {
           <span className="ph-line" aria-hidden="true">
             <Word text="AND" delay={0.3} />
             <Word text="OBSESSED" script={[0]} delay={0.36} />
-            <Pic img={IMG.star} name="star" tap="twirl" delay={0.5} tilt={-8} />
+            <Pic img={IMG.flower} name="flower" tap="twirl" delay={0.5} tilt={0} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="WITH" delay={0.42} />

@@ -1,14 +1,15 @@
-/* Landing hero. Salmon pink headline (#D4685F, lightest salmon that keeps 3:1 on the
-   halftone) with soft Parisienne script capitals
+/* Landing hero. Soft pink headline (#F7B6CE, the user's swatch) with a faint pink
+   glow, with soft Parisienne script capitals
    on the halftone photo from the original hero (light image in light mode, the
-   greyer one in dark mode; both are light, so text stays salmon in both;
+   greyer one in dark mode; both are light, so text stays pink in both;
    dark mode deepens it because that photo is greyer).
    Dark mode uses prefers-color-scheme, which the nav toggle rewrites. */
 .ph {
-  --ph-accent: #d4685f;
-  --ph-script-color: #d4685f;
-  --ph-text: #a8463f;
+  --ph-accent: #f7b6ce;
+  --ph-script-color: #f7b6ce;
+  --ph-text: #c9547f;
   --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-2048.avif");
+  --ph-dim: rgba(0, 0, 0, 0);
   --ph-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ph-sans: "Inter Display", "Inter", system-ui, sans-serif;
   --ph-script: "Parisienne", "Snell Roundhand", cursive;
@@ -21,7 +22,9 @@
   align-items: center;
   justify-content: center;
   gap: 18px;
-  background: #f4f4f4 var(--ph-bg-img) center / cover no-repeat;
+  background:
+    linear-gradient(var(--ph-dim), var(--ph-dim)),
+    #f4f4f4 var(--ph-bg-img) center / cover no-repeat;
   color: var(--ph-text);
   font-family: Inter, "Inter Placeholder", sans-serif;
 }
@@ -32,8 +35,10 @@
 @media (prefers-color-scheme: dark) {
   .ph {
     --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #c9c9c9;
-    --ph-accent: #a8463f; --ph-script-color: #a8463f; --ph-text: #7e322d;
+    /* dimmed so the soft pink text stays readable */
+    --ph-dim: rgba(30, 26, 29, 0.78); --ph-text: #f7b6ce;
   }
+  .ph-pic--flower img { filter: brightness(2.2) saturate(0.85) drop-shadow(0 0 6px rgba(247, 182, 206, 0.35)); }
   @media (max-width: 809.98px) {
     .ph { --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-1024.webp"); }
   }
@@ -64,6 +69,7 @@
   line-height: 1;
   letter-spacing: 0.02em;
   color: var(--ph-accent);
+  text-shadow: 0 0 10px rgba(247, 182, 206, 0.55);
 }
 .ph-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.28em; row-gap: 0.12em; }
 .ph-word { display: inline-flex; white-space: nowrap; }
@@ -89,12 +95,10 @@
 /* ---------- pictures ---------- */
 .ph-pic { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ph-pic img { display: block; width: auto; user-select: none; -webkit-user-drag: none; }
-.ph-pic--charm { transform-origin: 50% 3%; touch-action: none; cursor: grab; }
-.ph-pic--charm:active { cursor: grabbing; }
-.ph-pic--charm img { height: 1.85em; margin: -0.3em 0 -0.4em; transform-origin: 50% 3%; filter: drop-shadow(0 4px 6px rgba(40, 40, 60, 0.18)); }
+.ph-pic--notes img { height: 1.25em; margin: -0.1em 0; filter: drop-shadow(0 3px 5px rgba(40, 40, 60, 0.18)); }
 .ph-pic--runner img { height: 1.5em; margin: -0.15em 0; }
 .ph-pic--cilantro img { height: 1.35em; margin: -0.1em 0; }
-.ph-pic--star img { height: 1.3em; margin: -0.1em 0; filter: drop-shadow(0 4px 8px rgba(120, 90, 110, 0.16)); }
+.ph-pic--flower img { height: 1.45em; margin: -0.2em 0; filter: drop-shadow(0 4px 8px rgba(120, 90, 110, 0.16)); }
 .ph-burst { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; color: var(--ph-accent); pointer-events: none; }
 .ph-burst svg { width: 100%; height: 100%; }
 
