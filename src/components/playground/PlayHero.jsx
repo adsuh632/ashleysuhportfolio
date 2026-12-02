@@ -76,7 +76,7 @@ function Burst({ bursts }) {
         Array.from({ length: N }, (_, i) => {
           const a = (Math.PI * 2 * i) / N + b.seed;
           const dist = 44 + ((i * 29) % 30);
-          const size = 9 + ((i * 5) % 8);
+          const size = 12 + ((i * 5) % 9);
           return (
             <motion.span
               key={`${b.id}-${i}`}
