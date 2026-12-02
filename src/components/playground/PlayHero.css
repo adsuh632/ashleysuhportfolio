@@ -1,0 +1,128 @@
+/* Landing hero. Colors: Bubble Pink #F1D2DF, Sky Whip #8F939A, Ivory Glow #FFFDF5,
+   Lemonade Green #E7F1AB, Lavender Mist #D0D9F5, Sky Blue #95B1EE,
+   Midnight Blue #364C84, Charcoal #333333.
+   The dot next to the name cycles the background (class on .ph). Dark mode uses
+   prefers-color-scheme, which the nav toggle rewrites (see CaseStudies.css). */
+.ph {
+  --ph-bg: #fffdf5;
+  --ph-accent: #364c84;
+  --ph-pill-bg: #f1d2df;
+  --ph-pill-text: #364c84;
+  --ph-dot: #95b1ee;
+  --ph-text: #333333;
+  --ph-muted: #8f939a;
+  --ph-caption: #6e7279;
+  --ph-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ph-sans: "Archivo", "Inter", system-ui, sans-serif;
+  --ph-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --ph-pixel: "Silkscreen", ui-monospace, monospace;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 104px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--ph-bg);
+  color: var(--ph-text);
+  font-family: Inter, "Inter Placeholder", sans-serif;
+  transition: background-color 450ms var(--ph-ease), color 450ms var(--ph-ease);
+}
+.ph--bubble { --ph-bg: #f1d2df; --ph-pill-bg: #fffdf5; --ph-dot: #364c84; --ph-muted: #6e7279; --ph-caption: #595d64; }
+.ph--lavender { --ph-bg: #d0d9f5; --ph-pill-bg: #fffdf5; --ph-dot: #f1d2df; --ph-muted: #5f6674; --ph-caption: #4f5563; }
+.ph--lemonade { --ph-bg: #e7f1ab; --ph-pill-bg: #fffdf5; --ph-dot: #95b1ee; --ph-muted: #626a45; --ph-caption: #555c3a; }
+.ph--skywhip {
+  --ph-bg: #8f939a; --ph-accent: #fffdf5; --ph-text: #fffdf5; --ph-muted: #f1d2df;
+  --ph-pill-bg: #f1d2df; --ph-pill-text: #364c84; --ph-dot: #e7f1ab; --ph-caption: #222222;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ph { --ph-bg: #333333; --ph-accent: #d0d9f5; --ph-text: #fffdf5; --ph-muted: #8f939a; --ph-caption: #b4b8be; --ph-pill-bg: #364c84; --ph-pill-text: #fffdf5; --ph-dot: #f1d2df; }
+  .ph--bubble { --ph-accent: #f1d2df; --ph-dot: #e7f1ab; }
+  .ph--lavender { --ph-accent: #95b1ee; --ph-dot: #f1d2df; }
+  .ph--lemonade { --ph-accent: #e7f1ab; --ph-dot: #d0d9f5; }
+  .ph--skywhip { --ph-bg: #8f939a; --ph-accent: #fffdf5; --ph-muted: #f1d2df; --ph-pill-bg: #f1d2df; --ph-pill-text: #364c84; --ph-dot: #e7f1ab; --ph-caption: #222222; }
+}
+
+.ph-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ph button:focus-visible { outline: 2px solid var(--ph-accent); outline-offset: 2px; }
+
+/* ---------- layout ---------- */
+.ph-inner { width: fit-content; max-width: 100%; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); }
+
+/* ---------- name + title ---------- */
+.ph-id { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+.ph-swatch {
+  width: 30px; height: 30px; margin: -8px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+}
+.ph-swatch-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ph-dot); box-shadow: 0 0 0 2px var(--ph-bg), 0 0 0 3.5px var(--ph-accent);
+  transition: background-color 300ms var(--ph-ease), box-shadow 300ms var(--ph-ease);
+}
+@media (hover: hover) and (pointer: fine) { .ph-swatch:hover .ph-swatch-dot { transform: scale(1.2); } }
+.ph-name { margin-left: 6px; font: 600 15px/1 var(--ph-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ph-text); }
+.ph-role {
+  padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--ph-pill-text); background: var(--ph-pill-bg); color: var(--ph-pill-text);
+  font: italic 500 14px/1 Inter, sans-serif;
+  transition: color 300ms var(--ph-ease), background-color 300ms var(--ph-ease), border-color 300ms var(--ph-ease);
+}
+
+/* ---------- headline ---------- */
+.ph-h1 {
+  margin: 0;
+  display: flex; flex-direction: column; gap: 0.16em;
+  font-family: var(--ph-sans);
+  font-weight: 700;
+  font-size: clamp(24px, 5.6vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  color: var(--ph-accent);
+  transition: color 400ms var(--ph-ease);
+}
+.ph-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.28em; row-gap: 0.12em; }
+.ph-word { display: inline-flex; white-space: nowrap; }
+
+.ph-l { position: relative; display: inline-block; cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
+.ph-l-base { display: inline-block; transition: opacity 180ms var(--ph-ease), transform 220ms var(--ph-ease); }
+.ph-l-alt {
+  position: absolute; left: 50%; top: 50%;
+  font-family: var(--ph-script); font-weight: 400; font-size: 1.32em; line-height: 1;
+  transform: translate(-50%, -46%) scale(0.6); opacity: 0;
+  transition: opacity 180ms var(--ph-ease), transform 260ms var(--ph-ease);
+  pointer-events: none;
+}
+.ph-l.is-on .ph-l-base { opacity: 0; transform: scale(0.7); }
+.ph-l.is-on .ph-l-alt { opacity: 1; transform: translate(-50%, -46%) scale(1); }
+.ph-l--script {
+  font-family: var(--ph-script); font-weight: 400;
+  font-size: 1.34em; line-height: 0.7;
+  margin-right: -0.04em;
+  transform: translateY(0.06em);
+}
+
+/* ---------- pictures ---------- */
+.ph-pic { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ph-pic img { display: block; width: auto; user-select: none; -webkit-user-drag: none; }
+.ph-pic--clover img { height: 1.35em; margin: -0.1em 0; }
+.ph-pic--runner img { height: 1.5em; margin: -0.15em 0; }
+.ph-pic--cilantro img { height: 1.35em; margin: -0.1em 0; }
+.ph-pic--turntable img { height: 1.3em; filter: drop-shadow(0 6px 12px rgba(20, 30, 70, 0.16)); }
+.ph-burst { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; color: var(--ph-accent); pointer-events: none; }
+.ph-burst svg { width: 100%; height: 100%; }
+
+/* ---------- caption ---------- */
+.ph-caption { font: 400 11px/1 var(--ph-pixel); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ph-caption, var(--ph-muted)); }
+
+@media (max-width: 699.98px) {
+  .ph { min-height: auto; padding: 88px 14px 36px; }
+  .ph-h1 { font-size: clamp(22px, 7.4vw, 44px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph, .ph * { transition-duration: 1ms !important; }
+}
