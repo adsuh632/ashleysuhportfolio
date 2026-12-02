@@ -18,15 +18,15 @@ const PALETTES = [
 const PALETTE_KEY = "home-palette";
 
 const IMG = {
-  turntable: { src: "/images/landing/landing-turntable.webp", w: 544, h: 530 },
-  runner: { src: "/images/landing/landing-runner.webp", w: 373, h: 560 },
+  ipod: { src: "/images/landing/landing-ipod.webp", w: 431, h: 640 },
+  runner: { src: "/images/landing/landing-runner.webp", w: 428, h: 560 },
   cilantro: { src: "/images/landing/landing-cilantro.webp", w: 477, h: 560 },
-  lily: { src: "/images/landing/landing-lily.webp", w: 472, h: 457 },
+  flower: { src: "/images/landing/landing-pixelflower.webp", w: 317, h: 560 },
 };
 
 // What each picture does when clicked.
 const TAP = {
-  spin: { rotate: [0, 360], transition: { duration: 0.9, ease: ease.out } },
+  spin: { rotate: [0, -10, 8, -4, 0], y: [0, -10, 0], transition: { duration: 0.7, ease: "easeOut" } },
   run: { x: [0, 14, -4, 0], y: [0, -14, 0, -6, 0], transition: { duration: 0.6, ease: "easeOut" } },
   twirl: { rotate: [0, -20, 16, -8, 0], scale: [1, 1.12, 1], transition: { duration: 0.7 } },
   sway: { rotate: [0, 8, -6, 4, 0], transition: { duration: 0.9, ease: "easeInOut" } },
@@ -172,7 +172,7 @@ export default function PlayHero({ line1, line2 }) {
         <h1 className="ph-h1" aria-label={`${line1} ${line2}`}>
           <span className="ph-line" aria-hidden="true">
             <Word text="CURIOUS," script={[0]} delay={0.1} />
-            <Pic img={IMG.turntable} name="turntable" tap="spin" delay={0.3} tilt={-3} />
+            <Pic img={IMG.ipod} name="ipod" tap="spin" delay={0.3} tilt={-4} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Pic img={IMG.runner} name="runner" tap="run" delay={0.35} />
@@ -182,7 +182,7 @@ export default function PlayHero({ line1, line2 }) {
           <span className="ph-line" aria-hidden="true">
             <Word text="AND" delay={0.3} />
             <Word text="OBSESSED" script={[0]} delay={0.36} />
-            <Pic img={IMG.lily} name="lily" tap="sway" delay={0.5} tilt={-4} />
+            <Pic img={IMG.flower} name="flower" tap="sway" delay={0.5} tilt={-2} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="WITH" delay={0.42} />

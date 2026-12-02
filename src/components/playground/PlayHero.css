@@ -2,8 +2,8 @@
    swatch in the toolbar cycles it). Dark mode uses prefers-color-scheme, which the
    nav toggle rewrites (see CaseStudies.css). */
 .ph {
-  --ph-accent: #3a6db5;
-  --ph-soft: #dfe8f6;
+  --ph-accent: #6b8fd6;
+  --ph-soft: #eaf0fb;
   --ph-bg: #fff;
   --ph-card: #fff;
   --ph-card-2: #f4f5f7;
@@ -28,10 +28,10 @@
   color: var(--ph-text);
   font-family: Inter, "Inter Placeholder", sans-serif;
 }
-.ph--tomato { --ph-accent: #d8432a; --ph-soft: #fbe0d8; }
-.ph--matcha { --ph-accent: #3f7a3a; --ph-soft: #dcebd3; }
-.ph--grape { --ph-accent: #6c4fc0; --ph-soft: #e6defa; }
-.ph--bubblegum { --ph-accent: #cc3b82; --ph-soft: #fadbe9; }
+.ph--tomato { --ph-accent: #d9735c; --ph-soft: #fcebe5; }
+.ph--matcha { --ph-accent: #6f9c5e; --ph-soft: #e9f2e3; }
+.ph--grape { --ph-accent: #9a7fd9; --ph-soft: #f0eafb; }
+.ph--bubblegum { --ph-accent: #d96aa0; --ph-soft: #fbe8f1; }
 
 @media (prefers-color-scheme: dark) {
   .ph {
@@ -42,13 +42,13 @@
     --ph-muted: #a1a1aa;
     --ph-line: rgba(255, 255, 255, 0.08);
     --ph-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-    --ph-accent: #8fb3f0;
-    --ph-soft: #233046;
+    --ph-accent: #a9c3f3;
+    --ph-soft: #26324a;
   }
-  .ph--tomato { --ph-accent: #ff8a70; --ph-soft: #3e2520; }
-  .ph--matcha { --ph-accent: #96cf84; --ph-soft: #233322; }
-  .ph--grape { --ph-accent: #b9a2ff; --ph-soft: #2d2647; }
-  .ph--bubblegum { --ph-accent: #ff8cc2; --ph-soft: #42222f; }
+  .ph--tomato { --ph-accent: #f5ab98; --ph-soft: #3e2a25; }
+  .ph--matcha { --ph-accent: #b2d9a4; --ph-soft: #263426; }
+  .ph--grape { --ph-accent: #cbbaf5; --ph-soft: #2f2946; }
+  .ph--bubblegum { --ph-accent: #f5aecf; --ph-soft: #432a35; }
 }
 
 .ph-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -113,10 +113,10 @@
 /* ---------- pictures ---------- */
 .ph-pic { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ph-pic img { display: block; width: auto; user-select: none; -webkit-user-drag: none; }
-.ph-pic--turntable img { height: 1.45em; }
+.ph-pic--ipod img { height: 1.6em; margin: -0.2em 0; border-radius: 0.1em; box-shadow: 0 6px 18px rgba(20, 30, 70, 0.14); }
 .ph-pic--runner img { height: 1.5em; margin: -0.15em 0; }
 .ph-pic--cilantro img { height: 1.35em; margin: -0.1em 0; }
-.ph-pic--lily img { height: 1.4em; margin: -0.15em 0; }
+.ph-pic--flower img { height: 1.6em; margin: -0.2em 0; }
 .ph-burst { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; color: var(--ph-accent); pointer-events: none; }
 .ph-burst svg { width: 100%; height: 100%; }
 
