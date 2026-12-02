@@ -3,7 +3,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import "./PhotoStack.css";
 
 // About page portrait: photo prints stacked like papers in a folder, with a flower
-// paper clip on top. Clicking slides the top print out and tucks it at the back.
+// paper clip on top. Every click slides the top print out to the side, then
+// slides it back in underneath the others (it drops to the back as it returns).
 
 const POSES = [
   { x: "0%", y: "0%", rotate: 0 },
@@ -48,15 +49,15 @@ export default function PhotoStack({ photos }) {
               className="ps-card"
               style={{ zIndex: out ? n + 1 : n - depth }}
               initial={false}
-              animate={out ? { x: "64%", y: "-3%", rotate: 9 } : pose(depth)}
+              animate={out ? { x: "52%", y: "-5%", rotate: 8 } : pose(depth)}
               transition={
                 out
-                  ? { duration: 0.26, ease: [0.4, 0, 1, 1] }
-                  : { type: "spring", stiffness: 260, damping: 26 }
+                  ? { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+                  : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
               }
               onAnimationComplete={() => settle(i)}
             >
-              <img src={src} alt="" draggable="false" loading={depth === 0 ? "eager" : "lazy"} decoding="async" />
+              <img src={src} alt="" draggable="false" decoding="async" />
             </motion.span>
           );
         })}

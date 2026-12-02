@@ -1,16 +1,16 @@
-/* Landing hero. Soft scrapbook vibe: light, airy uppercase sans in powder slate
-   blue (#4F6584) with flourished Ballet script capitals in warm taupe (#6E6360).
-   Background: the halftone photo from the original hero (light image in light
-   mode, darker grey one in dark mode; both are light, so text stays dark).
+/* Landing hero. Pink-on-pink scrapbook: worn pink paper texture with a faint
+   dot grid, rose headline (#A8436F, >= 3:1 on the paper) and soft Great Vibes
+   script capitals. Dark mode dims the paper and switches to Baby Pink text.
    Dark mode uses prefers-color-scheme, which the nav toggle rewrites. */
 .ph {
-  --ph-accent: #4f6584;
-  --ph-script-color: #6e6360;
-  --ph-text: #4a4a4a;
-  --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-2048.avif");
+  --ph-accent: #a8436f;
+  --ph-script-color: #b14a7a;
+  --ph-text: #7a3456;
+  --ph-dot: rgba(214, 120, 130, 0.32);
+  --ph-shade: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0));
   --ph-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ph-sans: "Inter Display", "Inter", system-ui, sans-serif;
-  --ph-script: "Ballet", "Snell Roundhand", cursive;
+  --ph-script: "Great Vibes", "Snell Roundhand", cursive;
 
   width: 100%;
   min-height: 100vh;
@@ -20,18 +20,19 @@
   align-items: center;
   justify-content: center;
   gap: 18px;
-  background: #f4f4f4 var(--ph-bg-img) center / cover no-repeat;
+  background:
+    radial-gradient(circle, var(--ph-dot) 0 1.6px, transparent 2.2px) 0 0 / 30px 30px,
+    radial-gradient(circle, var(--ph-dot) 0 1.6px, transparent 2.2px) 15px 15px / 30px 30px,
+    var(--ph-shade),
+    #eacfdc url("/images/landing/texture-paper.webp") center / cover no-repeat;
   color: var(--ph-text);
   font-family: Inter, "Inter Placeholder", sans-serif;
 }
-@media (max-width: 809.98px) {
-  .ph { --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-1024.avif"); }
-}
-/* phone size nested inside, since the nav toggle replaces the outer query text */
 @media (prefers-color-scheme: dark) {
-  .ph { --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #c9c9c9; }
-  @media (max-width: 809.98px) {
-    .ph { --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-1024.webp"); }
+  .ph {
+    --ph-accent: #f8c8dc; --ph-script-color: #fbd9e7; --ph-text: #f8c8dc;
+    --ph-dot: rgba(248, 200, 220, 0.16);
+    --ph-shade: linear-gradient(rgba(42, 30, 37, 0.8), rgba(42, 30, 37, 0.8));
   }
 }
 
@@ -43,7 +44,7 @@
 
 /* ---------- name + title ---------- */
 .ph-id { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
-.ph-name { font: 400 15px/1 var(--ph-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ph-text); }
+.ph-name { font: 500 15px/1 var(--ph-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ph-text); }
 .ph-role {
   padding: 6px 14px; border-radius: 999px;
   border: 1px solid currentColor; background: transparent; color: var(--ph-text);
@@ -55,7 +56,7 @@
   margin: 0;
   display: flex; flex-direction: column; gap: 0.16em;
   font-family: var(--ph-sans);
-  font-weight: 300;
+  font-weight: 500;
   font-size: clamp(24px, 5.6vw, 84px);
   line-height: 1;
   letter-spacing: 0.02em;
@@ -68,7 +69,7 @@
 .ph-l-base { display: inline-block; transition: opacity 180ms var(--ph-ease), transform 220ms var(--ph-ease); }
 .ph-l-alt {
   position: absolute; left: 50%; top: 50%;
-  font-family: var(--ph-script); font-weight: 400; font-size: 1.16em; line-height: 1; color: var(--ph-script-color);
+  font-family: var(--ph-script); font-weight: 400; font-size: 1.24em; line-height: 1; color: var(--ph-script-color);
   transform: translate(-50%, -46%) scale(0.6); opacity: 0;
   transition: opacity 180ms var(--ph-ease), transform 260ms var(--ph-ease);
   pointer-events: none;
@@ -77,15 +78,15 @@
 .ph-l.is-on .ph-l-alt { opacity: 1; transform: translate(-50%, -46%) scale(1); }
 .ph-l--script {
   font-family: var(--ph-script); font-weight: 400; color: var(--ph-script-color);
-  font-size: 1.16em; line-height: 0.7;
-  margin: 0 0.08em 0 0.14em;
+  font-size: 1.24em; line-height: 0.7;
+  margin: 0 0.02em 0 0.04em;
   transform: translateY(0.06em);
 }
 
 /* ---------- pictures ---------- */
 .ph-pic { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ph-pic img { display: block; width: auto; user-select: none; -webkit-user-drag: none; }
-.ph-pic--vinyl img { height: 1.2em; filter: drop-shadow(0 4px 10px rgba(60, 70, 90, 0.18)); }
+.ph-pic--lily img { height: 1.2em; border-radius: 0.12em; box-shadow: 0 2px 4px rgba(90, 40, 60, 0.12), 0 8px 18px rgba(90, 40, 60, 0.16); }
 .ph-pic--runner img { height: 1.5em; margin: -0.15em 0; }
 .ph-pic--cilantro img { height: 1.35em; margin: -0.1em 0; }
 .ph-pic--stars img { height: 1.15em; }

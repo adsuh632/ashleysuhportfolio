@@ -9,7 +9,7 @@ import "./PlayHero.css";
 // The headline is a real <h1> (aria-label); the letter-by-letter markup is hidden.
 
 const IMG = {
-  vinyl: { src: "/images/landing/landing-vinyl.webp", w: 386, h: 386 },
+  lily: { src: "/images/landing/landing-lily.webp", w: 480, h: 473 },
   runner: { src: "/images/landing/landing-runner.webp", w: 428, h: 560 },
   cilantro: { src: "/images/landing/landing-cilantro.webp", w: 477, h: 560 },
   stars: { src: "/images/landing/landing-stars.webp", w: 551, h: 312 },
@@ -17,7 +17,6 @@ const IMG = {
 
 // What each picture does when clicked.
 const TAP = {
-  record: { rotate: [0, 360], transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
   spin: { rotate: [0, -10, 8, -4, 0], y: [0, -10, 0], transition: { duration: 0.7, ease: "easeOut" } },
   run: { x: [0, 14, -4, 0], y: [0, -14, 0, -6, 0], transition: { duration: 0.6, ease: "easeOut" } },
   twirl: { rotate: [0, -20, 16, -8, 0], scale: [1, 1.12, 1], transition: { duration: 0.7 } },
@@ -137,7 +136,7 @@ export default function PlayHero({ line1, line2 }) {
         <h1 className="ph-h1" aria-label={`${line1} ${line2}`}>
           <span className="ph-line" aria-hidden="true">
             <Word text="CURIOUS," script={[0]} delay={0.1} />
-            <Pic img={IMG.vinyl} name="vinyl" tap="record" delay={0.3} tilt={0} />
+            <Pic img={IMG.lily} name="lily" tap="twirl" delay={0.3} tilt={-5} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Pic img={IMG.runner} name="runner" tap="run" delay={0.35} />
