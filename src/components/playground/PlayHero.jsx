@@ -12,7 +12,7 @@ const IMG = {
   charm: { src: "/images/landing/landing-charm.webp", w: 355, h: 560 },
   runner: { src: "/images/landing/landing-runner.webp", w: 428, h: 560 },
   cilantro: { src: "/images/landing/landing-cilantro.webp", w: 477, h: 560 },
-  gemstars: { src: "/images/landing/landing-gemstars.webp", w: 507, h: 533 },
+  star: { src: "/images/landing/landing-star.webp", w: 560, h: 558 },
 };
 
 // What each picture does when clicked.
@@ -153,7 +153,7 @@ export default function PlayHero({ line1, line2 }) {
           <span className="ph-line" aria-hidden="true">
             <Word text="AND" delay={0.3} />
             <Word text="OBSESSED" script={[0]} delay={0.36} />
-            <Pic img={IMG.gemstars} name="gemstars" tap="twirl" delay={0.5} tilt={0} />
+            <Pic img={IMG.star} name="star" tap="twirl" delay={0.5} tilt={-8} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="WITH" delay={0.42} />
