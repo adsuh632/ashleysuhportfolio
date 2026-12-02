@@ -8,15 +8,6 @@ import "./PlayHero.css";
 // the words. Letters swap to script on hover/tap; pictures react when clicked.
 // The headline is a real <h1> (aria-label); the letter-by-letter markup is hidden.
 
-const PALETTES = [
-  { id: "midnight", label: "Midnight Blue" },
-  { id: "pink", label: "Baby Pink" },
-  { id: "sky", label: "Sky Blue" },
-  { id: "lime", label: "Lemonade Green" },
-  { id: "charcoal", label: "Charcoal" },
-];
-const PALETTE_KEY = "home-text-color";
-
 const IMG = {
   clover: { src: "/images/landing/landing-clover.webp", w: 447, h: 479 },
   runner: { src: "/images/landing/landing-runner.webp", w: 428, h: 560 },
@@ -129,25 +120,8 @@ function Pic({ img, name, tap, delay = 0, tilt = 0 }) {
 
 export default function PlayHero({ line1, line2 }) {
   const reduce = useReducedMotion();
-  const [palette, setPalette] = useState(() => {
-    try {
-      const saved = localStorage.getItem(PALETTE_KEY);
-      return PALETTES.some((p) => p.id === saved) ? saved : PALETTES[0].id;
-    } catch {
-      return PALETTES[0].id;
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem(PALETTE_KEY, palette);
-    } catch {}
-  }, [palette]);
-
-  const idx = PALETTES.findIndex((p) => p.id === palette);
-  const next = PALETTES[(idx + 1) % PALETTES.length];
-
   return (
-    <section className={`ph ph--${palette}`} aria-label="Introduction" data-no-reveal>
+    <section className="ph" aria-label="Introduction" data-no-reveal>
       <div className="ph-inner">
         <motion.div
           className="ph-id"
@@ -155,16 +129,6 @@ export default function PlayHero({ line1, line2 }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: duration.entrance, ease: ease.out }}
         >
-          <button type="button" className="ph-swatch" onClick={() => setPalette(next.id)} title="Change text color">
-            <motion.span
-              key={palette}
-              className="ph-swatch-dot"
-              initial={reduce ? false : { scale: 0.4 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 500, damping: 14 }}
-            />
-            <span className="ph-sr">Change text color to {next.label}</span>
-          </button>
           <p className="ph-name">Ashley Suh</p>
           <p className="ph-role">✿ Product Designer</p>
         </motion.div>
@@ -191,9 +155,6 @@ export default function PlayHero({ line1, line2 }) {
           </span>
         </h1>
 
-        <p className="ph-caption" aria-hidden="true">
-          hover the letters · click the things
-        </p>
       </div>
     </section>
   );
