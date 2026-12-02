@@ -133,7 +133,7 @@ function B(e) {
           : t.key === `ArrowRight` && e < N - 1 && z.current[e + 1]?.focus();
     },
     H = _?.fontFamily || `Inter, system-ui, sans-serif`,
-    U = v?.fontFamily || `Poppins, Inter, system-ui, sans-serif`,
+    U = v?.fontFamily || `Inter, system-ui, sans-serif`,
     W = k ? (w.padPhone ?? 20) : A ? (w.padTablet ?? 40) : (w.padDesktop ?? 64),
     G = {
       width: `100%`,

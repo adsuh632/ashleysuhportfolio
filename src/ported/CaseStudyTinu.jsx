@@ -2938,7 +2938,7 @@ Working in ambiguity | With an open-ended brief, I contributed through alignment
           ]),
         ),
       })),
-      (z = `Poppins`),
+      (z = `Inter`),
       (B = `Inter`),
       (V = [
         `media`,

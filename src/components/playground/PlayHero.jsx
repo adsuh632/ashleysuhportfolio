@@ -8,28 +8,21 @@ import "./PlayHero.css";
 // the words. Letters swap to script on hover/tap; pictures react when clicked.
 // The headline is a real <h1> (aria-label); the letter-by-letter markup is hidden.
 
-const PALETTES = [
-  { id: "ivory", label: "Ivory Glow" },
-  { id: "bubble", label: "Bubble Pink" },
-  { id: "lavender", label: "Lavender Mist" },
-  { id: "lemonade", label: "Lemonade Green" },
-  { id: "skywhip", label: "Sky Whip" },
-];
-const PALETTE_KEY = "home-palette";
-
 const IMG = {
-  clover: { src: "/images/landing/landing-clover.webp", w: 447, h: 479 },
+  notes: { src: "/images/landing/landing-notes.webp", w: 237, h: 222 },
   runner: { src: "/images/landing/landing-runner.webp", w: 428, h: 560 },
   cilantro: { src: "/images/landing/landing-cilantro.webp", w: 477, h: 560 },
-  turntable: { src: "/images/landing/landing-turntable.webp", w: 560, h: 531 },
+  flower: { src: "/images/landing/landing-flower.webp", w: 553, h: 560 },
 };
 
 // What each picture does when clicked.
 const TAP = {
-  spin: { rotate: [0, -10, 8, -4, 0], y: [0, -10, 0], transition: { duration: 0.7, ease: "easeOut" } },
-  run: { x: [0, 14, -4, 0], y: [0, -14, 0, -6, 0], transition: { duration: 0.6, ease: "easeOut" } },
-  twirl: { rotate: [0, -20, 16, -8, 0], scale: [1, 1.12, 1], transition: { duration: 0.7 } },
-  sway: { rotate: [0, 8, -6, 4, 0], transition: { duration: 0.9, ease: "easeInOut" } },
+  // music notes hop to a beat
+  hop: { y: [0, -26, 0, -10, 0], rotate: [0, -14, 10, -4, 0], scale: [1, 1.18, 0.94, 1.04, 1], transition: { duration: 0.8, ease: "easeOut" } },
+  run: { x: [0, 36, -8, 0], y: [0, -16, 0, -6, 0], rotate: [0, -6, 4, 0], transition: { duration: 0.7, ease: "easeOut" } },
+  toss: { y: [0, -30, 0, -8, 0], rotate: [0, -28, 22, -8, 0], scale: [1, 1.15, 0.95, 1], transition: { duration: 0.8, ease: "easeOut" } },
+  // flower does a full spin with a pop
+  bloom: { rotate: [0, 360], scale: [1, 1.3, 0.92, 1.05, 1], transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
 };
 
 // ---------- headline letters ----------
@@ -74,20 +67,25 @@ function Word({ text, script = [], delay = 0 }) {
 
 // ---------- pictures ----------
 
+// Click burst: a light spray of small sparkles in one soft colour (--ph-spark).
 function Burst({ bursts }) {
+  const N = 7;
   return (
     <AnimatePresence>
       {bursts.map((b) =>
-        [0, 1, 2, 3, 4, 5].map((i) => {
-          const a = (Math.PI * 2 * i) / 6 + b.seed;
+        Array.from({ length: N }, (_, i) => {
+          const a = (Math.PI * 2 * i) / N + b.seed;
+          const dist = 44 + ((i * 29) % 30);
+          const size = 12 + ((i * 5) % 9);
           return (
             <motion.span
               key={`${b.id}-${i}`}
               className="ph-burst"
-              initial={{ opacity: 1, x: 0, y: 0, scale: 0.4 }}
-              animate={{ opacity: 0, x: Math.cos(a) * 56, y: Math.sin(a) * 56, scale: 1, rotate: 90 }}
+              style={{ width: size, height: size, margin: -size / 2 }}
+              initial={{ opacity: 0, x: 0, y: 0, scale: 0.3 }}
+              animate={{ opacity: [0, 1, 0], x: Math.cos(a) * dist, y: Math.sin(a) * dist, scale: [0.3, 1, 0.6], rotate: 90 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: ease.out }}
+              transition={{ duration: 0.75, ease: ease.out, opacity: { duration: 0.75, times: [0, 0.25, 1], ease: "linear" } }}
             >
               <Sparkle />
             </motion.span>
@@ -107,7 +105,7 @@ function Pic({ img, name, tap, delay = 0, tilt = 0 }) {
     controls.start(TAP[tap]);
     const id = Date.now() + Math.random();
     setBursts((b) => [...b, { id, seed: Math.random() * Math.PI }]);
-    setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), 700);
+    setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), 950);
   };
   return (
     <motion.span
@@ -115,7 +113,7 @@ function Pic({ img, name, tap, delay = 0, tilt = 0 }) {
       initial={reduce ? false : { opacity: 0.01, scale: 0.6, rotate: tilt - 12 }}
       animate={{ opacity: 1, scale: 1, rotate: tilt }}
       whileHover={reduce ? undefined : { scale: 1.06, rotate: tilt + 4 }}
-      whileTap={reduce ? undefined : { scale: 0.94 }}
+      whileTap={reduce ? undefined : { scale: 0.88 }}
       transition={{ type: "spring", stiffness: 340, damping: 18, delay }}
       onTap={play}
     >
@@ -129,25 +127,8 @@ function Pic({ img, name, tap, delay = 0, tilt = 0 }) {
 
 export default function PlayHero({ line1, line2 }) {
   const reduce = useReducedMotion();
-  const [palette, setPalette] = useState(() => {
-    try {
-      const saved = localStorage.getItem(PALETTE_KEY);
-      return PALETTES.some((p) => p.id === saved) ? saved : PALETTES[0].id;
-    } catch {
-      return PALETTES[0].id;
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem(PALETTE_KEY, palette);
-    } catch {}
-  }, [palette]);
-
-  const idx = PALETTES.findIndex((p) => p.id === palette);
-  const next = PALETTES[(idx + 1) % PALETTES.length];
-
   return (
-    <section className={`ph ph--${palette}`} aria-label="Introduction" data-no-reveal>
+    <section className="ph" aria-label="Introduction" data-no-reveal>
       <div className="ph-inner">
         <motion.div
           className="ph-id"
@@ -155,16 +136,6 @@ export default function PlayHero({ line1, line2 }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: duration.entrance, ease: ease.out }}
         >
-          <button type="button" className="ph-swatch" onClick={() => setPalette(next.id)} title="Change colors">
-            <motion.span
-              key={palette}
-              className="ph-swatch-dot"
-              initial={reduce ? false : { scale: 0.4 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 500, damping: 14 }}
-            />
-            <span className="ph-sr">Switch colors to {next.label}</span>
-          </button>
           <p className="ph-name">Ashley Suh</p>
           <p className="ph-role">✿ Product Designer</p>
         </motion.div>
@@ -172,17 +143,17 @@ export default function PlayHero({ line1, line2 }) {
         <h1 className="ph-h1" aria-label={`${line1} ${line2}`}>
           <span className="ph-line" aria-hidden="true">
             <Word text="CURIOUS," script={[0]} delay={0.1} />
-            <Pic img={IMG.clover} name="clover" tap="twirl" delay={0.3} tilt={-6} />
+            <Pic img={IMG.notes} name="notes" tap="hop" delay={0.3} tilt={0} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Pic img={IMG.runner} name="runner" tap="run" delay={0.35} />
-            <Pic img={IMG.cilantro} name="cilantro" tap="twirl" delay={0.4} tilt={4} />
+            <Pic img={IMG.cilantro} name="cilantro" tap="toss" delay={0.4} tilt={4} />
             <Word text="CAFFEINATED," script={[7]} delay={0.2} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="AND" delay={0.3} />
             <Word text="OBSESSED" script={[0]} delay={0.36} />
-            <Pic img={IMG.turntable} name="turntable" tap="spin" delay={0.5} tilt={-3} />
+            <Pic img={IMG.flower} name="flower" tap="bloom" delay={0.5} tilt={0} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="WITH" delay={0.42} />
@@ -191,9 +162,6 @@ export default function PlayHero({ line1, line2 }) {
           </span>
         </h1>
 
-        <p className="ph-caption" aria-hidden="true">
-          hover the letters · click the things
-        </p>
       </div>
     </section>
   );

@@ -2695,7 +2695,7 @@ UIA ingress and egress | A shortened subtask menu that shows only the current ta
           ]),
         ),
       })),
-      (R = `Poppins`),
+      (R = `Inter`),
       (z = `Inter`),
       (B = [`media`, `mediaPair`, `mediaTrio`, `mediaText`, `cards`]),
       ee(Te, {

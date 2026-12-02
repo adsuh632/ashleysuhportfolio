@@ -28,7 +28,7 @@ export default function Footer() {
 
   if (bp === "phone") {
     return (
-      <footer className="ft ft--phone">
+      <footer className="ft ft--phone" data-no-reveal>
         <div className="ft-phone-nav">
           <p className="ft-title-phone">So many ideas, so little time…</p>
           <div className="ft-phone-links">
@@ -55,7 +55,7 @@ export default function Footer() {
   const tablet = bp === "tablet";
   const linkSize = tablet ? "ft-15" : "ft-16";
   return (
-    <footer className="ft">
+    <footer className="ft" data-no-reveal>
       <div className="ft-top">
         <div className="ft-nav">
           <div className="ft-col">
