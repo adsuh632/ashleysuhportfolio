@@ -15,7 +15,7 @@ export default function Home() {
       <SiteNav props={navProps} sizes={{ tablet: "tablet", phone: "phone" }} />
       <div className="home-row">
         <div className="home-col">
-          <PlayHero intro={heroProps.intro} line1={heroProps.line1} line2={heroProps.line2} projects={projects} />
+          <PlayHero line1={heroProps.line1} line2={heroProps.line2} />
           <div className="divider" />
           <CaseStudies projects={projects} />
           <Footer />
