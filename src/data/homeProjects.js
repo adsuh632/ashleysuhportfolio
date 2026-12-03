@@ -13,7 +13,7 @@
 const projects = [
   {
     id: "nasa-suits",
-    title: "NASA SUITS",
+    title: "Replacing tabbed navigation",
     description:
       "AR interfaces for NASA's SUITS Challenge, selected for flight testing by NASA astronaut Anne McClain.",
     link: "/claws/",
