@@ -6,7 +6,8 @@
   --cs-muted: #6b6b70;
   --cs-panel-base: #fff;
   --cs-panel-mix: 13%;
-  --cs-link: #e384ad; /* landing headline pink */
+  --cs-link: #eda3c3; /* light landing pink at rest */
+  --cs-link-on: #c65a8a; /* darker pink on hover */
   --cs-time: 360ms;
   --cs-ease: var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
   --cs-move: 1;
@@ -23,6 +24,7 @@
     --cs-panel-base: #1c1c1e;
     --cs-panel-mix: 22%;
     --cs-link: #f7b6ce;
+    --cs-link-on: #ec8fb8;
   }
 }
 
@@ -49,10 +51,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) and (pointer: fine) {
-  .cs-card:hover { --on: 1; }
+  .cs-card:hover { --on: 1; --cs-link: var(--cs-link-on); --cs-link-weight: 700; }
 }
 .cs-card:focus { outline: none; }
-.cs-card:focus-visible { --on: 1; outline: 2px solid currentColor; outline-offset: 6px; border-radius: 18px; }
+.cs-card:focus-visible { --on: 1; --cs-link: var(--cs-link-on); --cs-link-weight: 700; outline: 2px solid currentColor; outline-offset: 6px; border-radius: 18px; }
 
 /* Image: fills the whole tile, shown at its own proportions (never cropped) */
 .cs-panel {
@@ -97,10 +99,15 @@
   gap: 6px;
   margin-top: 12px;
   color: var(--cs-link);
+  transition: color var(--cs-time) var(--cs-ease);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: var(--cs-link-weight, 500);
   line-height: 1.4;
 }
+/* an invisible bold copy reserves the width, so the link doesn't shift when it turns bold */
+.cs-cta-label { display: grid; }
+.cs-cta-label::after { content: attr(data-label) / ""; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
+.cs-arrow path { stroke-width: calc(1.6px + (var(--cs-link-weight, 500) - 500) * 0.004px); }
 .cs-arrow { transform: translateX(calc(var(--on) * var(--cs-move) * 4px)); transition: transform var(--cs-time) var(--cs-ease); }
 
 @media (min-width: 768px) {

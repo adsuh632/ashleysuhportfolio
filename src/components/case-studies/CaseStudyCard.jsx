@@ -73,7 +73,7 @@ export default function CaseStudyCard({ project, index = 0 }) {
           <p className="cs-eyebrow">{[company, year].filter(Boolean).join(" · ")}</p>
           <h2 className="cs-title">{title}</h2>
           {tagList.length ? <p className="cs-tags">{tagList.join(" · ")}</p> : null}
-          <span className="cs-cta">{cta}<Arrow /></span>
+          <span className="cs-cta"><span className="cs-cta-label" data-label={cta}>{cta}</span><Arrow /></span>
         </div>
       </Link>
     </motion.li>
