@@ -3,7 +3,7 @@
 // span        "half" or "full" (full = whole row from 768px up)
 // company     eyebrow text, shown as "COMPANY · YEAR"
 // cta         link label, "View case study" unless set
-// accent      panel tint and link color
+// accent      tile background tint
 // image       shown whole, never cropped
 // hoverImage  optional second image. Leave null to lift the image instead.
 //             crop = the part to zoom into, in image pixels (keep it 16:9)

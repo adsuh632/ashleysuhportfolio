@@ -6,8 +6,7 @@
   --cs-muted: #6b6b70;
   --cs-panel-base: #fff;
   --cs-panel-mix: 13%;
-  --cs-link-toward: #000;
-  --cs-link-mix: 70%;
+  --cs-link: #e384ad; /* landing headline pink */
   --cs-time: 360ms;
   --cs-ease: var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
   --cs-move: 1;
@@ -23,8 +22,7 @@
     --cs-muted: #a1a1aa;
     --cs-panel-base: #1c1c1e;
     --cs-panel-mix: 22%;
-    --cs-link-toward: #fff;
-    --cs-link-mix: 45%;
+    --cs-link: #f7b6ce;
   }
 }
 
@@ -98,7 +96,7 @@
   align-items: center;
   gap: 6px;
   margin-top: 12px;
-  color: color-mix(in srgb, var(--accent) var(--cs-link-mix), var(--cs-link-toward));
+  color: var(--cs-link);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
