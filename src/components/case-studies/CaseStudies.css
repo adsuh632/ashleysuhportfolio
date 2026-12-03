@@ -8,7 +8,6 @@
   --cs-panel-mix: 13%;
   --cs-link-toward: #000;
   --cs-link-mix: 70%;
-  --cs-shot: 0 1px 2px rgba(20, 30, 70, 0.06), 0 8px 24px rgba(20, 30, 70, 0.12);
   --cs-time: 360ms;
   --cs-ease: var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
   --cs-move: 1;
@@ -26,7 +25,6 @@
     --cs-panel-mix: 22%;
     --cs-link-toward: #fff;
     --cs-link-mix: 45%;
-    --cs-shot: 0 8px 24px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -58,25 +56,20 @@
 .cs-card:focus { outline: none; }
 .cs-card:focus-visible { --on: 1; outline: 2px solid currentColor; outline-offset: 6px; border-radius: 18px; }
 
-/* Panel */
+/* Image: fills the whole tile, shown at its own proportions (never cropped) */
 .cs-panel {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 7 / 5;
-  padding: 9%;
+  position: relative;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 16px;
   background: color-mix(in srgb, var(--accent) var(--cs-panel-mix), var(--cs-panel-base));
 }
 .cs-frame {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border-radius: 8px;
-  box-shadow: var(--cs-shot);
   transition: transform var(--cs-time) var(--cs-ease);
 }
-.cs-card--lift .cs-frame { transform: translateY(calc(var(--on) * var(--cs-move) * -6px)) scale(calc(1 + var(--on) * var(--cs-move) * 0.015)); }
+.cs-card--lift .cs-frame { transform: scale(calc(1 + var(--on) * var(--cs-move) * 0.03)); }
 .cs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cs-img--hover { opacity: var(--on); transition: opacity var(--cs-time) var(--cs-ease); }
 
@@ -116,8 +109,9 @@
   .cs-section { padding: 48px 28px 72px; }
   .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 28px; }
   .cs-cell--full { grid-column: 1 / -1; }
-  /* the wide card keeps the same height as the half cards: a wider, shorter panel */
-  .cs-card--full .cs-panel { aspect-ratio: 14 / 5; padding: 3% 24%; }
+  /* the wide card: image the size of a half card on the left, text beside it */
+  .cs-card--full { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: end; }
+  .cs-card--full .cs-text { padding: 0 2px 4px; }
   .cs-title { font-size: 19px; }
 }
 @media (min-width: 1024px) {
