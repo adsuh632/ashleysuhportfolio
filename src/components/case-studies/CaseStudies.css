@@ -1,221 +1,128 @@
-/* Homepage case studies. Colors come from the site tokens (global.css) and the values the
-   original cards used. The nav toggle rewrites prefers-color-scheme rules, so the dark block
-   below follows the toggle, and the system setting when nothing is stored. */
+/* Homepage case studies: image-first cards on soft tinted panels, small text below.
+   The nav toggle rewrites prefers-color-scheme rules, so the dark block follows the toggle. */
 .cs-section {
   --cs-bg: var(--token-e510d217-8145-4a70-ae6b-bcdd437a9a4a, #fff);
   --cs-text: var(--token-58507be5-8cf3-41b5-819b-33db1dcdd00c, #121212);
-  --cs-muted: var(--token-93980db0-88c7-456d-8351-1cf77c1257de, #737373);
-  --cs-muted-on: #4b4c52;
-  --cs-card: #fff;
-  --cs-border: rgba(20, 30, 70, 0.08);
-  --cs-shadow: 0 10px 34px rgba(20, 30, 70, 0.14), 0 2px 6px rgba(20, 30, 70, 0.06);
-  --cs-tint-base: #fff;
-  --cs-tint-a: 8%;
-  --cs-tint-b: 18%;
-  --cs-tag-bg: rgba(255, 255, 255, 0.85);
-  --cs-tag-border: rgba(255, 255, 255, 0.85);
-  --cs-tag-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(20, 30, 70, 0.14);
-  --cs-cta-mix: 68%; /* hovered button text: accent darkened (light) or lightened (dark) to pass AA */
-  --cs-cta-toward: #000;
-  --cs-cta: #f3f3f3;
-  --cs-cta-on: #fff;
-  --cs-cta-border: rgba(0, 0, 0, 0.1);
-  --cs-tile: color-mix(in srgb, var(--accent) 80%, #000);
-  --cs-tile-rest: 0.12;
-  --cs-tile-on: 0.5;
+  --cs-muted: #6b6b70;
+  --cs-panel-base: #fff;
+  --cs-panel-mix: 13%;
+  --cs-link: #eda3c3; /* light landing pink at rest */
+  --cs-link-on: #c65a8a; /* darker pink on hover */
   --cs-time: 360ms;
   --cs-ease: var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
   --cs-move: 1;
   width: 100%;
-  padding: 48px 16px;
+  padding: 40px 20px 56px;
   background: var(--cs-bg);
   color: var(--cs-text);
-  font-family: Inter, "Inter Placeholder", sans-serif;
+  font-family: "Inter", "Inter Placeholder", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   .cs-section {
-    --cs-muted: #a1a1aa;
-    --cs-muted-on: #d0d0d5;
     --cs-text: #f5f5f7;
-    --cs-card: #1f1f1f;
-    --cs-border: rgba(255, 255, 255, 0.09);
-    --cs-shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
-    --cs-tint-base: #1f1f1f;
-    --cs-tint-a: 16%;
-    --cs-tint-b: 34%;
-    --cs-tag-bg: rgba(44, 44, 46, 0.85);
-    --cs-tag-border: rgba(255, 255, 255, 0.12);
-    --cs-tag-shadow: none;
-    --cs-cta-mix: 45%;
-    --cs-cta-toward: #fff;
-    --cs-cta: #2c2c2e;
-    --cs-cta-on: #48484b;
-    --cs-cta-border: rgba(255, 255, 255, 0.12);
-    --cs-tile: color-mix(in srgb, var(--accent) 30%, #fff);
-    --cs-tile-rest: 0.1;
-    --cs-tile-on: 0.55;
+    --cs-muted: #a1a1aa;
+    --cs-panel-base: #1c1c1e;
+    --cs-panel-mix: 22%;
+    --cs-link: #f7b6ce;
+    --cs-link-on: #ec8fb8;
   }
 }
 
-.cs-grid { display: grid; max-width: 1300px; grid-template-columns: minmax(0, 1fr); gap: 30px; margin: 0 auto; padding: 0; list-style: none; }
+.cs-grid {
+  display: grid;
+  max-width: 1180px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px 28px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
 .cs-cell { display: flex; min-width: 0; }
 
-/* --on is the single switch: 0 resting, 1 hover / keyboard focus */
+/* --on: 0 resting, 1 hover / keyboard focus */
 .cs-card {
   --on: 0;
-  --muted: var(--cs-muted);
-  --cs-cta-on-text: color-mix(in srgb, var(--accent) var(--cs-cta-mix), var(--cs-cta-toward));
-  --cs-cta-text: var(--cs-text);
-  --cs-cta-weight: 400;
-  --cs-arrow-weight: 1.5;
-  position: relative;
-  isolation: isolate;
   display: flex;
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding: 14px;
-  overflow: hidden;
-  border: 1px solid var(--cs-border);
-  border-radius: 20px;
-  background: var(--cs-card);
-  box-shadow: var(--cs-shadow);
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) and (pointer: fine) {
-  .cs-card:hover { --on: 1; --muted: var(--cs-muted-on); --cs-cta-text: var(--cs-cta-on-text); --cs-cta-weight: 700; --cs-arrow-weight: 2; }
+  .cs-card:hover { --on: 1; --cs-link: var(--cs-link-on); --cs-link-weight: 700; }
 }
 .cs-card:focus { outline: none; }
-.cs-card:focus-visible { --on: 1; --muted: var(--cs-muted-on); --cs-cta-text: var(--cs-cta-on-text); --cs-cta-weight: 700; --cs-arrow-weight: 2; outline: 2px solid currentColor; outline-offset: 4px; }
-.cs-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    150deg,
-    color-mix(in srgb, var(--accent) var(--cs-tint-a), var(--cs-tint-base)),
-    color-mix(in srgb, var(--accent) var(--cs-tint-b), var(--cs-tint-base))
-  );
-  opacity: var(--on);
-  transition: opacity var(--cs-time) var(--cs-ease);
+.cs-card:focus-visible { --on: 1; --cs-link: var(--cs-link-on); --cs-link-weight: 700; outline: 2px solid currentColor; outline-offset: 6px; border-radius: 18px; }
+
+/* Image: fills the whole tile, shown at its own proportions (never cropped) */
+.cs-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent) var(--cs-panel-mix), var(--cs-panel-base));
 }
+.cs-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  transition: transform var(--cs-time) var(--cs-ease);
+}
+.cs-card--lift .cs-frame { transform: scale(calc(1 + var(--on) * var(--cs-move) * 0.03)); }
+.cs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cs-img--hover { opacity: var(--on); transition: opacity var(--cs-time) var(--cs-ease); }
 
 /* Text */
-.cs-text { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 12px 10px 18px; }
-.cs-eyebrow, .cs-desc { color: var(--muted); transition: color var(--cs-time) var(--cs-ease); }
-.cs-eyebrow { font-size: 13px; line-height: 1.4; text-transform: uppercase; }
-.cs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 36px; }
-.cs-title { margin-top: 6px; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
-.cs-desc { margin-top: 8px; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
-.cs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 0; list-style: none; }
-.cs-desc + .cs-tags::before { content: ""; flex: 0 0 100%; height: 10px; }
-.cs-tag {
-  padding: 4px 9px;
-  border: 1px solid var(--cs-tag-border);
-  border-radius: 999px;
-  background: var(--cs-tag-bg);
-  box-shadow: var(--cs-tag-shadow);
-  font-size: 13px;
-  line-height: 1.2;
+.cs-text { display: flex; flex-direction: column; align-items: flex-start; padding: 16px 2px 0; }
+.cs-eyebrow {
+  color: var(--cs-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  white-space: nowrap;
 }
+.cs-title {
+  margin-top: 6px;
+  font-family: "Inter Display", "Inter", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.cs-tags { margin-top: 4px; color: var(--cs-muted); font-size: 13px; line-height: 1.45; }
 .cs-cta {
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex: none;
-  margin: 0;
-  padding: 7px 10px 7px 13px;
-  overflow: hidden;
-  border: 1px solid var(--cs-cta-border);
-  border-radius: 999px;
-  background: var(--cs-cta);
-  color: var(--cs-cta-text);
+  margin-top: 12px;
+  color: var(--cs-link);
   transition: color var(--cs-time) var(--cs-ease);
-  font-size: 13px;
-  font-weight: var(--cs-cta-weight);
+  font-size: 14px;
+  font-weight: var(--cs-link-weight, 500);
   line-height: 1.4;
 }
-.cs-cta--below { margin-top: 18px; }
-.cs-cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--cs-cta-on);
-  opacity: var(--on);
-  transition: opacity var(--cs-time) var(--cs-ease);
-}
-/* an invisible bold copy reserves the width, so the button doesn't resize on hover */
+/* an invisible bold copy reserves the width, so the link doesn't shift when it turns bold */
 .cs-cta-label { display: grid; }
 .cs-cta-label::after { content: attr(data-label) / ""; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
-.cs-arrow path { stroke-width: var(--cs-arrow-weight); }
+.cs-arrow path { stroke-width: calc(1.6px + (var(--cs-link-weight, 500) - 500) * 0.004px); }
 .cs-arrow { transform: translateX(calc(var(--on) * var(--cs-move) * 4px)); transition: transform var(--cs-time) var(--cs-ease); }
 
-/* Image: always whole, height follows its own proportions */
-.cs-visual { position: relative; }
-.cs-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  transition: transform var(--cs-time) var(--cs-ease);
-}
-.cs-card--lift .cs-frame { transform: translateY(calc(var(--on) * var(--cs-move) * -8px)); }
-.cs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.cs-img--hover { opacity: var(--on); transition: opacity var(--cs-time) var(--cs-ease); }
-
-/* Tiles sit against the image's top edge, beside the CTA */
-.cs-tiles {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  width: min(45%, 300px);
-  height: 64px;
-  color: var(--cs-tile);
-  opacity: calc(var(--cs-tile-rest) + var(--on) * (var(--cs-tile-on) - var(--cs-tile-rest)));
-  transition: opacity var(--cs-time) var(--cs-ease);
-  pointer-events: none;
-  -webkit-mask: radial-gradient(ellipse 100% 100% at 100% 100%, #000 35%, transparent 92%);
-  mask: radial-gradient(ellipse 100% 100% at 100% 100%, #000 35%, transparent 92%);
-}
-
 @media (min-width: 768px) {
-  .cs-section { padding: 50px 28px 80px; }
-  .cs-title { font-size: 20px; }
-  .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-section { padding: 48px 28px 72px; }
+  .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 28px; }
   .cs-cell--full { grid-column: 1 / -1; }
+  /* the wide card: image the size of a half card on the left, text beside it */
+  .cs-card--full { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: end; }
+  .cs-card--full .cs-text { padding: 0 2px 4px; }
+  .cs-title { font-size: 19px; }
 }
 @media (min-width: 1024px) {
   .cs-section { padding: 56px 40px 80px; }
-  .cs-title { font-size: 28px; }
-  .cs-card--full { flex-direction: row; gap: 24px; }
-  .cs-card--full .cs-text { flex: 1 1 0; min-width: 0; padding: 14px 10px 14px 18px; }
-  .cs-card--full .cs-visual { flex: 0 0 60%; align-self: center; }
-  .cs-card--full .cs-tags { margin-top: 0; }
-  .cs-card--full .cs-cta--below { margin-top: auto; }
-  .cs-card--full .cs-tiles { right: calc(100% + 12px); bottom: 0; width: 180px; height: 170px; }
-}
-@media (min-width: 1400px) {
-  .cs-section { padding: 80px 40px; }
+  .cs-title { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-section { --cs-move: 0; }
-}
-/* narrow desktop: keep the wide card's text as short as its image, and the tiles below that text */
-@media (min-width: 1024px) and (max-width: 1279.98px) {
-  .cs-card--full .cs-title { font-size: 22px; }
-  .cs-card--full .cs-text { padding: 0 6px 0 12px; }
-  .cs-card--full .cs-desc { font-size: 17px; }
-  .cs-card--full .cs-tags { margin-bottom: 14px; }
-  .cs-card--full .cs-tiles { width: 130px; height: 70px; }
-}
-@media (min-width: 1280px) {
-  .cs-card--full .cs-desc { font-size: 19px; }
-  .cs-card--full .cs-tiles { height: 90px; }
 }

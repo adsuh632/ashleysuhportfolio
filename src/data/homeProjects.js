@@ -1,11 +1,9 @@
 // Homepage case studies, in display order.
 //
-// span        "half" or "full" (full = whole row from 768px up; text left / image right from 1024px)
+// span        "half" or "full" (full = whole row from 768px up)
 // company     eyebrow text, shown as "COMPANY · YEAR"
-// cta         button label, "Read" unless set
-// ctaBelow    puts the button under the tags instead of top right
-// accent      hover tint and lit tiles
-// tile        pattern shape: "film" | "star" | "note" | "dot"
+// cta         link label, "View case study" unless set
+// accent      tile background tint
 // image       shown whole, never cropped
 // hoverImage  optional second image. Leave null to lift the image instead.
 //             crop = the part to zoom into, in image pixels (keep it 16:9)
@@ -13,9 +11,7 @@
 const projects = [
   {
     id: "nasa-suits",
-    title: "NASA SUITS",
-    description:
-      "AR interfaces for NASA's SUITS Challenge, selected for flight testing by NASA astronaut Anne McClain.",
+    title: "No tabs, no searching: a rover dashboard",
     link: "/claws/",
     newTab: false,
     tags: "AR/VR, Software, Pressurized Rover",
@@ -23,7 +19,6 @@ const projects = [
     company: "CLAWS",
     span: "half",
     accent: "#f2631c",
-    tile: "star",
     image: {
       src: "/images/tci0tetPHiIPUGUX7CcDdJiCpHk.avif",
       srcSet:
@@ -35,9 +30,7 @@ const projects = [
   },
   {
     id: "tinu-ai",
-    title: "Preserving context",
-    description:
-      "A B2B fintech chatbot that keeps the context behind financial decisions when analysts leave.",
+    title: "Preserving context in financial decisions",
     link: "/tinu-ai/",
     newTab: false,
     tags: "Fintech, Desktop, B2B, Top 3",
@@ -45,7 +38,6 @@ const projects = [
     company: "TinuAI",
     span: "half",
     accent: "#2d6cdf",
-    tile: "note",
     image: {
       src: "/images/qRmVWDJI2Rs1PP11we3TiYpMe4.avif",
       srcSet:
@@ -58,8 +50,6 @@ const projects = [
   {
     id: "filmreel",
     title: "COMING SOON - FilmReel",
-    description:
-      "A curator-led streaming and discovery platform for independent and student films, designed end to end and shipped at 4um.",
     link: "/filmreelpw/",
     newTab: false,
     tags: "Product Design, Digital Media, Shipped 2026",
@@ -67,9 +57,7 @@ const projects = [
     company: "4um",
     span: "full",
     cta: "Preview",
-    ctaBelow: true,
     accent: "#2f8f9d",
-    tile: "film",
     image: {
       src: "/images/FxmLrjjA61CbHoJI5ZI15GQcY0.avif",
       srcSet:
