@@ -569,6 +569,11 @@ function Se(e) {
         className: `snav-end`,
         children: [
           lk(`snav-toggle--outside`),
+          w &&
+            /*#__PURE__*/ u(`span`, {
+              className: `snav-divider`,
+              "aria-hidden": `true`,
+            }),
           w && me(`snav-toggle--outside`),
         ],
       }),
@@ -902,7 +907,7 @@ function Ve() {
 .snav-name-short{display:none}
 
 /* Pill */
-.snav-pill,.snav-toggle--outside,.snav-name{
+.snav-pill,.snav-end,.snav-name{
   background:var(--bg);border:1px solid var(--border);box-shadow:var(--shadow);
   backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
   box-sizing:border-box;
@@ -953,13 +958,18 @@ function Ve() {
 }
 .snav-toggle:hover{color:var(--text)}
 .snav-toggle--outside{
-  grid-area:toggle;justify-self:end;
-  width:var(--ctl);height:var(--ctl);border:1px solid var(--border);
+  width:calc(var(--ctl) - 12px);height:calc(var(--ctl) - 12px);
   transition:color .2s,background .2s,width .3s ease,height .3s ease;
 }
-.snav-toggle.snav-toggle--outside{background:var(--bg)}
-.snav-toggle.snav-toggle--outside:hover{background:var(--pill)}
-.snav-end{grid-area:toggle;justify-self:end;display:flex;align-items:center;gap:8px}
+@media (hover:hover){.snav-toggle.snav-toggle--outside:hover{background:var(--hover)}}
+/* LinkedIn, email and theme share one pill, like the tabs */
+.snav-end{
+  grid-area:toggle;justify-self:end;
+  display:inline-flex;align-items:center;gap:2px;
+  height:var(--ctl);padding:6px;border-radius:999px;
+  transition:height .3s ease;
+}
+.snav-end .snav-divider{margin:0 4px}
 .snav-contact{text-decoration:none}
 .snav-actions .snav-menu-btn{order:1}
 
