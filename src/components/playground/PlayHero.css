@@ -5,9 +5,9 @@
    dark mode deepens it because that photo is greyer).
    Dark mode uses prefers-color-scheme, which the nav toggle rewrites. */
 .ph {
-  --ph-accent: #e384ad;
-  --ph-script-color: #e384ad;
-  --ph-text: #c65a8a;
+  --ph-accent: #3a3a3c;
+  --ph-script-color: #3a3a3c;
+  --ph-text: #3a3a3c;
   --ph-glow: none;
   --ph-spark: #ffe680;
   --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-2048.avif");
