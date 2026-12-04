@@ -376,6 +376,26 @@ function Se(e) {
           q === `dark` ? `Switch to light mode` : `Switch to dark mode`,
         children: u(q === `dark` ? Ie : Fe, {}),
       }),
+    // contact links that sit beside the theme button (same round style)
+    lk = (e) =>
+      /*#__PURE__*/ l(ee, {
+        children: [
+          /*#__PURE__*/ u(`a`, {
+            className: `snav-toggle snav-contact ${e}`,
+            href: `https://linkedin.com/in/ashleydsuh`,
+            target: `_blank`,
+            rel: `noopener noreferrer`,
+            "aria-label": `LinkedIn (opens in a new tab)`,
+            children: u(snavLinkedInIcon, {}),
+          }),
+          /*#__PURE__*/ u(`a`, {
+            className: `snav-toggle snav-contact ${e}`,
+            href: `mailto:ashdsuh@gmail.com`,
+            "aria-label": `Email ashdsuh@gmail.com`,
+            children: u(snavMailIcon, {}),
+          }),
+        ],
+      }),
     he = /*#__PURE__*/ u(`svg`, {
       className: `snav-arrow`,
       width: `0.7em`,
@@ -545,12 +565,13 @@ function Se(e) {
               ),
             ),
           }),
-      w
-        ? me(`snav-toggle--outside`)
-        : /*#__PURE__*/ u(`span`, {
-            className: `snav-spacer`,
-            "aria-hidden": `true`,
-          }),
+      /*#__PURE__*/ l(`div`, {
+        className: `snav-end`,
+        children: [
+          lk(`snav-toggle--outside`),
+          w && me(`snav-toggle--outside`),
+        ],
+      }),
       /*#__PURE__*/ l(`div`, {
         className: `snav-actions`,
         children: [
@@ -566,6 +587,7 @@ function Se(e) {
               /*#__PURE__*/ u(`span`, {}),
             ],
           }),
+          lk(`snav-toggle--phone`),
           w && me(`snav-toggle--phone`),
         ],
       }),
@@ -629,7 +651,9 @@ function Se(e) {
     ],
   });
 }
-var Ce,
+var snavLinkedInIcon,
+  snavMailIcon,
+  Ce,
   we,
   Te,
   Ee,
@@ -750,6 +774,43 @@ function Ve() {
             }),
           ],
         })),
+      (snavLinkedInIcon = () =>
+        /*#__PURE__*/ u(`svg`, {
+          width: `1.15em`,
+          height: `1.15em`,
+          viewBox: `0 0 24 24`,
+          fill: `currentColor`,
+          "aria-hidden": `true`,
+          children: /*#__PURE__*/ u(`path`, {
+            d: `M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.05c.53-1 1.84-1.85 3.78-1.85 4.04 0 4.79 2.5 4.79 5.75v5.6h-4v-4.97c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62v5.05h-4v-11Z`,
+          }),
+        })),
+      (snavMailIcon = () =>
+        /*#__PURE__*/ l(`svg`, {
+          width: `1.25em`,
+          height: `1.25em`,
+          viewBox: `0 0 24 24`,
+          fill: `none`,
+          "aria-hidden": `true`,
+          children: [
+            /*#__PURE__*/ u(`rect`, {
+              x: `3`,
+              y: `5.5`,
+              width: `18`,
+              height: `13`,
+              rx: `2.5`,
+              stroke: `currentColor`,
+              strokeWidth: `1.8`,
+            }),
+            /*#__PURE__*/ u(`path`, {
+              d: `m3.8 7 8.2 6 8.2-6`,
+              stroke: `currentColor`,
+              strokeWidth: `1.8`,
+              strokeLinecap: `round`,
+              strokeLinejoin: `round`,
+            }),
+          ],
+        })),
       (Le = (e) => `
   ${e}{
     font-size:clamp(14px,1.35vw,16px);--ctl:clamp(42px,4.2vw,50px);column-gap:12px;
@@ -770,7 +831,7 @@ function Ve() {
     grid-template-areas:"name actions" "menu menu";
     padding:14px var(--px-phone);
   }
-  ${e} .snav-name-full,${e} .snav-pill,${e} .snav-toggle--outside,${e} .snav-spacer{display:none}
+  ${e} .snav-name-full,${e} .snav-pill,${e} .snav-end{display:none}
   ${e} .snav-name-short{display:inline}
   ${e} .snav-name{height:40px;padding:0 16px}
   ${e} .snav-actions{display:flex}
@@ -898,10 +959,12 @@ function Ve() {
 }
 .snav-toggle.snav-toggle--outside{background:var(--bg)}
 .snav-toggle.snav-toggle--outside:hover{background:var(--pill)}
-.snav-spacer{grid-area:toggle}
+.snav-end{grid-area:toggle;justify-self:end;display:flex;align-items:center;gap:8px}
+.snav-contact{text-decoration:none}
+.snav-actions .snav-menu-btn{order:1}
 
 /* Phone header actions (no box) */
-.snav-actions{grid-area:actions;display:none;align-items:center;gap:8px}
+.snav-actions{grid-area:actions;display:none;align-items:center;gap:4px}
 .snav-toggle--phone,.snav-menu-btn{width:40px;height:40px;color:var(--text);font-size:18px}
 .snav-toggle.snav-toggle--phone{color:var(--muted)}
 .snav-toggle.snav-toggle--phone:hover{color:var(--text)}
