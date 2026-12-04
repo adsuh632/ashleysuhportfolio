@@ -37,9 +37,9 @@
 @media (prefers-color-scheme: dark) {
   .ph {
     --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #c9c9c9;
-    /* dimmed so the soft pink text stays readable */
-    --ph-dim: rgba(30, 26, 29, 0.78); --ph-text: #f7b6ce;
-    --ph-accent: #f7b6ce; --ph-script-color: #f7b6ce; --ph-glow: 0 0 10px rgba(247, 182, 206, 0.55); --ph-spark: #ffe680;
+    /* dimmed so the soft white text stays readable */
+    --ph-dim: rgba(30, 26, 29, 0.78); --ph-text: #e6e6e8;
+    --ph-accent: #e6e6e8; --ph-script-color: #e6e6e8; --ph-glow: none; --ph-spark: #ffe680;
   }
   .ph .ph-tip { background: rgba(40, 36, 40, 0.92); color: #f5f5f7; border-color: rgba(255, 255, 255, 0.1); }
   @media (max-width: 809.98px) {

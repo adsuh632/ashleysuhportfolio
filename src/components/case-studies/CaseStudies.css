@@ -23,8 +23,8 @@
     --cs-muted: #a1a1aa;
     --cs-panel-base: #1c1c1e;
     --cs-panel-mix: 22%;
-    --cs-link: #f7b6ce;
-    --cs-link-on: #ec8fb8;
+    --cs-link: #d4d4d8; /* soft white, same family as the landing text */
+    --cs-link-on: #fff;
   }
 }
 
