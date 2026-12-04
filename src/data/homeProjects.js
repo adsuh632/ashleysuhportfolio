@@ -26,7 +26,7 @@ const projects = [
       width: 1600,
       height: 900,
     },
-    hoverImage: { src: "/images/claws-hover-map.webp", width: 1579, height: 888 }, // map-dominant layout from the case study
+    hoverImage: { src: "/images/claws-hover-alerts.webp", width: 1400, height: 788 }, // color-coded alerts screen from the case study
   },
   {
     id: "tinu-ai",
