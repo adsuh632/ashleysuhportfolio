@@ -6,8 +6,8 @@
   --cs-muted: #6b6b70;
   --cs-panel-base: #fff;
   --cs-panel-mix: 13%;
-  --cs-link: #eda3c3; /* light landing pink at rest */
-  --cs-link-on: #c65a8a; /* darker pink on hover */
+  --cs-link: #3a3a3c; /* soft black, same as the landing text */
+  --cs-link-on: #111; /* darker on hover */
   --cs-time: 360ms;
   --cs-ease: var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
   --cs-move: 1;

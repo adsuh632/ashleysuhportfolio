@@ -53,9 +53,6 @@
 /* ---------- layout ---------- */
 .ph-inner { width: fit-content; max-width: 100%; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); }
 
-/* ---------- name + title ---------- */
-.ph-id { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
-.ph-name { font: 500 15px/1 var(--ph-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ph-text); }
 
 /* ---------- headline ---------- */
 .ph-h1 {

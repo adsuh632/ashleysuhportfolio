@@ -4,7 +4,7 @@ import { duration, ease, isFinePointerEvent } from "../../motion/tokens.js";
 import { Sparkle } from "./Doodles.jsx";
 import "./PlayHero.css";
 
-// Landing hero: name, then the headline with picture cut-outs between the words.
+// Landing hero: the headline with picture cut-outs between the words.
 // Letters swap to script on hover/tap. Pictures show a little note on hover (or
 // briefly after a tap on touch screens) and react when clicked.
 // The headline is a real <h1> (aria-label); the letter-by-letter markup is hidden.
@@ -158,19 +158,9 @@ function Pic({ img, name, tap, note, delay = 0, tilt = 0, tipStart = false }) {
 // ---------- page piece ----------
 
 export default function PlayHero({ line1, line2 }) {
-  const reduce = useReducedMotion();
   return (
     <section className="ph" aria-label="Introduction" data-no-reveal>
       <div className="ph-inner">
-        <motion.div
-          className="ph-id"
-          initial={reduce ? false : { opacity: 0.01, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: duration.entrance, ease: ease.out }}
-        >
-          <p className="ph-name">Ashley Suh</p>
-        </motion.div>
-
         <h1 className="ph-h1" aria-label={`${line1} ${line2}`}>
           <span className="ph-line" aria-hidden="true">
             <Word text="CURIOUS," script={[0]} delay={0.1} />
