@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "framer-motion";
 import { duration, ease, isFinePointerEvent } from "../../motion/tokens.js";
 import { Sparkle } from "./Doodles.jsx";
@@ -97,12 +97,35 @@ function Burst({ bursts }) {
   );
 }
 
-function Pic({ img, name, tap, note, delay = 0, tilt = 0, tipStart = false }) {
+// Keeps a note inside the screen: measures it once shown and nudges it sideways.
+function useKeepOnScreen(ref, active) {
+  const [shift, setShift] = useState(0);
+  useLayoutEffect(() => {
+    if (!active || !ref.current) return setShift(0);
+    const el = ref.current.firstElementChild;
+    if (!el) return setShift(0);
+    // full size, not the scaled-down size it has while fading in
+    const r = el.getBoundingClientRect();
+    const w = el.offsetWidth;
+    const mid = (r.left + r.right) / 2 - shift; // position before any nudge
+    const left = mid - w / 2;
+    const right = mid + w / 2;
+    const pad = 8;
+    const max = document.documentElement.clientWidth - pad;
+    setShift(left < pad ? pad - left : right > max ? max - right : 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+  return shift;
+}
+
+function Pic({ img, name, tap, note, delay = 0, tilt = 0 }) {
   const reduce = useReducedMotion();
   const controls = useAnimationControls();
   const [bursts, setBursts] = useState([]);
   const [tip, setTip] = useState(false);
   const tipTimer = useRef();
+  const anchor = useRef();
+  const shift = useKeepOnScreen(anchor, tip);
   useEffect(() => () => clearTimeout(tipTimer.current), []);
   const showTip = (ms) => {
     setTip(true);
@@ -136,7 +159,7 @@ function Pic({ img, name, tap, note, delay = 0, tilt = 0, tipStart = false }) {
       <motion.img src={img.src} width={img.w} height={img.h} alt="" draggable="false" animate={controls} decoding="async" />
       <Burst bursts={bursts} />
     </motion.span>
-      <span className={tipStart ? "ph-tip-anchor ph-tip-anchor--start" : "ph-tip-anchor"}>
+      <span className="ph-tip-anchor" ref={anchor} style={shift ? { marginLeft: shift } : undefined}>
         <AnimatePresence>
           {tip ? (
             <motion.span
@@ -164,17 +187,17 @@ export default function PlayHero({ line1, line2 }) {
         <h1 className="ph-h1" aria-label={`${line1} ${line2}`}>
           <span className="ph-line" aria-hidden="true">
             <Word text="CURIOUS," script={[0]} delay={0.1} />
-            <Pic img={IMG.notes} name="notes" tap="hop" note="Currently listening to: About You, The 1975" delay={0.3} tilt={0} />
+            <Pic img={IMG.runner} name="runner" tap="run" note="Running is fun" delay={0.3} />
           </span>
           <span className="ph-line" aria-hidden="true">
-            <Pic img={IMG.runner} name="runner" tap="run" note="Running is fun" delay={0.35} tipStart />
-            <Pic img={IMG.cilantro} name="cilantro" tap="toss" note="I love cilantro" delay={0.4} tilt={4} />
+            <Pic img={IMG.cilantro} name="cilantro" tap="toss" note="I love cilantro" delay={0.35} tilt={4} />
+            <Pic img={IMG.globe} name="globe" tap="shake" note="I collect snowglobes" delay={0.4} />
             <Word text="CAFFEINATED," script={[7]} delay={0.2} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="AND" delay={0.3} />
             <Word text="OBSESSED" script={[0]} delay={0.36} />
-            <Pic img={IMG.globe} name="globe" tap="shake" note="I collect snowglobes" delay={0.5} tilt={0} />
+            <Pic img={IMG.notes} name="notes" tap="hop" note="Currently listening to: About You, The 1975" delay={0.5} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="WITH" delay={0.42} />
