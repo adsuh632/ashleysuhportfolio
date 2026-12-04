@@ -1,18 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "framer-motion";
 import { duration, ease, isFinePointerEvent } from "../../motion/tokens.js";
 import { Sparkle } from "./Doodles.jsx";
 import "./PlayHero.css";
 
-// Landing hero: name + title, then the headline with picture cut-outs between
-// the words. Letters swap to script on hover/tap; pictures react when clicked.
+// Landing hero: the headline with picture cut-outs between the words.
+// Letters swap to script on hover/tap. Pictures show a little note on hover (or
+// briefly after a tap on touch screens) and react when clicked.
 // The headline is a real <h1> (aria-label); the letter-by-letter markup is hidden.
 
 const IMG = {
   notes: { src: "/images/landing/landing-notes.webp", w: 237, h: 222 },
   runner: { src: "/images/landing/landing-runner.webp", w: 428, h: 560 },
   cilantro: { src: "/images/landing/landing-cilantro.webp", w: 477, h: 560 },
-  flower: { src: "/images/landing/landing-flower.webp", w: 553, h: 560 },
+  globe: { src: "/images/landing/landing-snowglobe.webp", w: 273, h: 560 },
 };
 
 // What each picture does when clicked.
@@ -21,8 +22,8 @@ const TAP = {
   hop: { y: [0, -26, 0, -10, 0], rotate: [0, -14, 10, -4, 0], scale: [1, 1.18, 0.94, 1.04, 1], transition: { duration: 0.8, ease: "easeOut" } },
   run: { x: [0, 36, -8, 0], y: [0, -16, 0, -6, 0], rotate: [0, -6, 4, 0], transition: { duration: 0.7, ease: "easeOut" } },
   toss: { y: [0, -30, 0, -8, 0], rotate: [0, -28, 22, -8, 0], scale: [1, 1.15, 0.95, 1], transition: { duration: 0.8, ease: "easeOut" } },
-  // flower does a full spin with a pop
-  bloom: { rotate: [0, 360], scale: [1, 1.3, 0.92, 1.05, 1], transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
+  // snow globe gets a shake, like you're stirring up the snow
+  shake: { rotate: [0, -16, 14, -10, 8, -4, 0], y: [0, -10, 0, -4, 0], transition: { duration: 0.9, ease: "easeOut" } },
 };
 
 // ---------- headline letters ----------
@@ -96,11 +97,44 @@ function Burst({ bursts }) {
   );
 }
 
-function Pic({ img, name, tap, delay = 0, tilt = 0 }) {
+// Keeps a note inside the screen: measures it once shown and nudges it sideways.
+function useKeepOnScreen(ref, active) {
+  const [shift, setShift] = useState(0);
+  useLayoutEffect(() => {
+    if (!active || !ref.current) return setShift(0);
+    const el = ref.current.firstElementChild;
+    if (!el) return setShift(0);
+    // full size, not the scaled-down size it has while fading in
+    const r = el.getBoundingClientRect();
+    const w = el.offsetWidth;
+    const mid = (r.left + r.right) / 2 - shift; // position before any nudge
+    const left = mid - w / 2;
+    const right = mid + w / 2;
+    const pad = 8;
+    const max = document.documentElement.clientWidth - pad;
+    setShift(left < pad ? pad - left : right > max ? max - right : 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+  return shift;
+}
+
+function Pic({ img, name, tap, note, delay = 0, tilt = 0 }) {
   const reduce = useReducedMotion();
   const controls = useAnimationControls();
   const [bursts, setBursts] = useState([]);
-  const play = () => {
+  const [tip, setTip] = useState(false);
+  const tipTimer = useRef();
+  const anchor = useRef();
+  const shift = useKeepOnScreen(anchor, tip);
+  useEffect(() => () => clearTimeout(tipTimer.current), []);
+  const showTip = (ms) => {
+    setTip(true);
+    clearTimeout(tipTimer.current);
+    if (ms) tipTimer.current = setTimeout(() => setTip(false), ms);
+  };
+  const play = (e) => {
+    // touch has no hover, so a tap shows the note for a moment
+    if (!isFinePointerEvent(e)) showTip(2200);
     if (reduce) return;
     controls.start(TAP[tap]);
     const id = Date.now() + Math.random();
@@ -108,6 +142,11 @@ function Pic({ img, name, tap, delay = 0, tilt = 0 }) {
     setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), 950);
   };
   return (
+    <span
+      className={tip ? "ph-pic-wrap is-tip" : "ph-pic-wrap"}
+      onPointerEnter={(e) => isFinePointerEvent(e) && showTip()}
+      onPointerLeave={(e) => isFinePointerEvent(e) && setTip(false)}
+    >
     <motion.span
       className={`ph-pic ph-pic--${name}`}
       initial={reduce ? false : { opacity: 0.01, scale: 0.6, rotate: tilt - 12 }}
@@ -120,40 +159,45 @@ function Pic({ img, name, tap, delay = 0, tilt = 0 }) {
       <motion.img src={img.src} width={img.w} height={img.h} alt="" draggable="false" animate={controls} decoding="async" />
       <Burst bursts={bursts} />
     </motion.span>
+      <span className="ph-tip-anchor" ref={anchor} style={shift ? { marginLeft: shift } : undefined}>
+        <AnimatePresence>
+          {tip ? (
+            <motion.span
+              className="ph-tip"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.98 }}
+              transition={{ duration: 0.18, ease: ease.out }}
+            >
+              {note}
+            </motion.span>
+          ) : null}
+        </AnimatePresence>
+      </span>
+    </span>
   );
 }
 
 // ---------- page piece ----------
 
 export default function PlayHero({ line1, line2 }) {
-  const reduce = useReducedMotion();
   return (
     <section className="ph" aria-label="Introduction" data-no-reveal>
       <div className="ph-inner">
-        <motion.div
-          className="ph-id"
-          initial={reduce ? false : { opacity: 0.01, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: duration.entrance, ease: ease.out }}
-        >
-          <p className="ph-name">Ashley Suh</p>
-          <p className="ph-role">✿ Product Designer</p>
-        </motion.div>
-
         <h1 className="ph-h1" aria-label={`${line1} ${line2}`}>
           <span className="ph-line" aria-hidden="true">
             <Word text="CURIOUS," script={[0]} delay={0.1} />
-            <Pic img={IMG.notes} name="notes" tap="hop" delay={0.3} tilt={0} />
+            <Pic img={IMG.runner} name="runner" tap="run" note="Running is fun" delay={0.3} />
           </span>
           <span className="ph-line" aria-hidden="true">
-            <Pic img={IMG.runner} name="runner" tap="run" delay={0.35} />
-            <Pic img={IMG.cilantro} name="cilantro" tap="toss" delay={0.4} tilt={4} />
+            <Pic img={IMG.cilantro} name="cilantro" tap="toss" note="I love cilantro" delay={0.35} tilt={4} />
+            <Pic img={IMG.globe} name="globe" tap="shake" note="I collect snowglobes" delay={0.4} />
             <Word text="CAFFEINATED," script={[7]} delay={0.2} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="AND" delay={0.3} />
             <Word text="OBSESSED" script={[0]} delay={0.36} />
-            <Pic img={IMG.flower} name="flower" tap="bloom" delay={0.5} tilt={0} />
+            <Pic img={IMG.notes} name="notes" tap="hop" note="Currently listening to: About You, The 1975" delay={0.5} />
           </span>
           <span className="ph-line" aria-hidden="true">
             <Word text="WITH" delay={0.42} />
