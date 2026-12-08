@@ -903,7 +903,7 @@ function ot({
     initial: { opacity: 0, y: dist.lg },
     whileInView: { opacity: 1, y: 0 },
     viewport: vp,
-    transition: { ...tr.entrance, delay: (cardIdx % cardCols) * stg.children },
+    transition: { ...tr.reveal, delay: (cardIdx % cardCols) * stg.children },
     children: /*#__PURE__*/ f(Motion.div, {
     style: { position: `relative`, display: `flex`, flex: `1 1 auto`, minWidth: 0, borderRadius: l },
     animate: w && D ? { y: -dist.lift, scale: sc.hover } : { y: 0, scale: 1 },
