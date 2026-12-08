@@ -54,8 +54,8 @@ export default function CaseStudyCard({ project, index = 0 }) {
       data-no-reveal=""
       initial={{ opacity: 0, y: distance.lg }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ ...viewport, amount: 0.1 }}
-      transition={{ ...transition.entrance, delay: (index % 2) * stagger.children }}
+      viewport={viewport}
+      transition={{ ...transition.reveal, delay: (index % 2) * stagger.children }}
     >
       <Link
         to={link}

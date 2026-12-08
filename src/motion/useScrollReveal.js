@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react";
-import { css, duration, distance, stagger } from "./tokens.js";
+import { css, duration, distance, stagger, revealMargin } from "./tokens.js";
 
 // Site-wide scroll reveal. On mount it finds each "unit" of content in the page
 // (the nearest block-level element around a piece of text, or around an image/video),
@@ -9,7 +9,7 @@ import { css, duration, distance, stagger } from "./tokens.js";
 
 const SKIP = ".snav, .nav-container, .hs-root, [data-no-reveal], style, script, noscript";
 const NOT_UNIT = new Set(["inline", "contents", "none"]);
-const TRIGGER = "0px 0px -20% 0px"; // reveal when the top passes 80% of the viewport
+const TRIGGER = revealMargin; // reveal just before the top scrolls into view
 
 function unitFor(el, root) {
   while (el && el !== root) {
@@ -73,7 +73,7 @@ export default function useScrollReveal(rootRef) {
         const delay = Math.min(i, stagger.revealMax) * stagger.children;
         u.style.setProperty("--rv-delay", `${delay}s`);
         u.classList.add("rv-in");
-        const t = setTimeout(() => { finish(u); timers.delete(t); }, (delay + duration.entrance) * 1000 + 60);
+        const t = setTimeout(() => { finish(u); timers.delete(t); }, (delay + duration.reveal) * 1000 + 60);
         timers.add(t);
       });
     };
@@ -109,7 +109,7 @@ export default function useScrollReveal(rootRef) {
 // Expose the same numbers to CSS (used by .rv / .rv-in in motion.css)
 export function applyMotionCssVars() {
   const s = document.documentElement.style;
-  s.setProperty("--motion-entrance", `${duration.entrance}s`);
+  s.setProperty("--motion-entrance", `${duration.reveal}s`);
   s.setProperty("--motion-rise", `${distance.md}px`);
   s.setProperty("--motion-ease", css.ease);
 }

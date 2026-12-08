@@ -5,7 +5,8 @@ export const duration = {
   micro: 0.18, // presses, small hovers
   hover: 0.25, // card lift, arrow nudge
   page: 0.3, // route transitions (total < 400ms)
-  entrance: 0.5, // hero words, scroll reveals
+  entrance: 0.5, // hero words
+  reveal: 0.4, // scroll reveals (quick, and they start just below the screen)
   slowEntrance: 0.6, // hero portrait
   zoom: 0.6, // image zoom inside a clipped frame (slow on purpose)
 };
@@ -38,13 +39,16 @@ export const scale = {
   imageZoom: 1.03,
 };
 
-export const viewport = { once: true, amount: 0.2 };
+// start revealing a little before things scroll on screen, so they are already in by the time you see them
+export const revealMargin = "0px 0px 15% 0px";
+export const viewport = { once: true, amount: 0, margin: revealMargin };
 
 // Ready-made transitions
 export const transition = {
   micro: { duration: duration.micro, ease: ease.out },
   hover: { duration: duration.hover, ease: ease.out },
   entrance: { duration: duration.entrance, ease: ease.out },
+  reveal: { duration: duration.reveal, ease: ease.out },
   page: { duration: duration.page / 2, ease: ease.out }, // each half (exit, enter)
 };
 
