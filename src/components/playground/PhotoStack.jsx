@@ -64,6 +64,7 @@ export default function PhotoStack({ photos }) {
           );
         })}
       </button>
+      <p className="ps-hint">Click the photos to flip through them</p>
       <img className="ps-clip" src="/images/about/about-paperclip.webp" width="147" height="400" alt="" aria-hidden="true" />
       <Sticker name="notes" className="ps-stk ps-stk--notes" height="clamp(40px, 4.2vw, 60px)" tilt={10} delay={0.2} />
       <Sticker name="globe" className="ps-stk ps-stk--globe" height="clamp(70px, 7.6vw, 108px)" tilt={6} delay={0.3} />

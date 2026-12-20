@@ -4,6 +4,7 @@ import { t as e } from "../shim/rt.js";
 import { A as t, C as n, F as r, I as i, N as a, O as o, R as s, _ as c, b as l, c as u, j as ee, l as d, m as te, o as f, p, s as m, w as h, y as g, } from "../shim/react.js";
 import { C as _, a as v, n as y, r as b, t as x } from "../shim/motion.js";
 import PhotoStack from "../components/playground/PhotoStack.jsx";
+import AboutPlayground from "../components/playground/AboutPlayground.jsx";
 import { B as S, C, D as w, N as T, S as E, T as D, X as O, a as k, at as ne, c as A, ct as re, dt as j, g as ie, i as M, it as ae, mt as oe, nt as N, o as P, ot as F, st as se, ut as I, v as ce, } from "../shim/framer.jsx";
 
 function he({ color: e }) {
@@ -247,37 +248,8 @@ function ve(e) {
                 }),
               ],
             }),
-            /*#__PURE__*/ d(`div`, {
-              className: `pg-row`,
-              children: [
-                /*#__PURE__*/ f(`div`, {
-                  className: `pg-ipod-col`,
-                  children: Ce(e.ipod)
-                    ? /*#__PURE__*/ f(`div`, {
-                        className: `pg-ipod`,
-                        children: e.ipod,
-                      })
-                    : /*#__PURE__*/ f(`div`, {
-                        className: `pg-empty pg-ipod-empty`,
-                        style: { color: r.muted },
-                        children: `Connect iPod`,
-                      }),
-                }),
-                /*#__PURE__*/ f(`div`, {
-                  className: `pg-folders-col`,
-                  children: Ce(e.folders)
-                    ? /*#__PURE__*/ f(`div`, {
-                        className: `pg-folders pg-fill`,
-                        children: xe(e.folders),
-                      })
-                    : /*#__PURE__*/ f(`div`, {
-                        className: `pg-folders pg-empty`,
-                        style: { color: r.muted },
-                        children: `Connect folders`,
-                      }),
-                }),
-              ],
-            }),
+            // the folders are gone: the pictures and the iPod now live in the playground
+            /*#__PURE__*/ f(AboutPlayground, { ipod: e.ipod }),
           ],
         }),
       ],

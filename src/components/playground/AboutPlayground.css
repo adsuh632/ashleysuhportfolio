@@ -1,0 +1,227 @@
+/* About page playground (see AboutPlayground.jsx).
+   The About page resets padding/margin on every element, so padded rules use doubled
+   classes (.apg .apg-x) to win. */
+.apg {
+  --apg-ink: #1d1d1f;
+  --apg-muted: #8a8a8a;
+  --apg-paper: #fbfaf7;
+  --apg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  width: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  .apg { --apg-ink: #f5f5f7; --apg-muted: #a1a1aa; }
+}
+
+/* ---------- free-form canvas ---------- */
+.apg-canvas { position: relative; width: 100%; aspect-ratio: 1000 / 740; }
+.apg-item { position: absolute; left: var(--l); top: var(--t); width: var(--w); transition: opacity 300ms var(--apg-ease); }
+.apg-item:hover, .apg-item:focus-within { z-index: 30; }
+.apg-item.is-dim { opacity: 0.18; }
+.apg .apg-tilt {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
+  transform: rotate(var(--r, 0deg));
+  transition: transform 350ms var(--apg-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.apg .apg-tilt--ipod { cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .apg-item:not(.apg-item--ipod) .apg-tilt:hover { transform: rotate(0deg) translateY(-6px) scale(1.06); }
+}
+.apg-tilt:focus-visible { outline: 2px solid var(--apg-ink); outline-offset: 6px; border-radius: 6px; }
+.apg-swing { display: block; }
+.apg-frame { position: relative; display: block; }
+.apg-frame > img:first-child, .apg-ghost { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.apg-ghost { visibility: hidden; }
+.pg-ipod { display: flex; justify-content: center; }
+.apg-item--ipod .pg-ipod > * { width: 100% !important; max-width: 100% !important; }
+
+/* hover note (mouse only; on touch, tapping opens the picture with its note) */
+.apg .apg-note {
+  position: absolute; left: 50%; bottom: calc(100% + 14px); z-index: 4;
+  width: max-content; max-width: 240px; padding: 8px 12px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95); color: #2b2b2e; border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 24px rgba(40, 30, 50, 0.14);
+  font: 500 13px/1.35 "Inter", system-ui, sans-serif; text-align: center;
+  transform: translate(-50%, 6px); opacity: 0; pointer-events: none;
+  transition: opacity 180ms var(--apg-ease), transform 220ms var(--apg-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .apg-tilt:hover .apg-note, .apg-tilt:focus-visible .apg-note { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-color-scheme: dark) {
+  .apg .apg-note { background: rgba(40, 36, 40, 0.94); color: #f5f5f7; border-color: rgba(255, 255, 255, 0.1); }
+}
+
+/* ---------- fasteners: Ashley's washi tapes ---------- */
+.apg-fastener {
+  position: absolute; z-index: 2; pointer-events: none; user-select: none;
+  /* a touch brighter and crisper than the source images */
+  filter: contrast(1.18) saturate(1.3) brightness(1.04) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+}
+/* each tape gets its own spot, tilt and size (set per photo in AboutPlayground.jsx) */
+.apg-fastener--tape { left: var(--tx, 50%); top: var(--ty, 0%); width: calc(56% * var(--ts, 1)); height: auto; transform: translate(-50%, -50%) rotate(var(--tr, -4deg)); opacity: 0.96; }
+/* the whole star tape, at the same height as the smiley tape (so it runs a little longer) */
+.apg-fastener--tape-stars { width: calc(67% * var(--ts, 1)); border-radius: 2px; }
+.apg--clean .apg-fastener { display: none; }
+
+/* ---------- picture styles ---------- */
+/* Objects: books stand like real books (spine, page edges); photos are prints, clipped or taped */
+.apg--objects .apg-item--book .apg-frame {
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: -6px 10px 18px -6px rgba(30, 20, 30, 0.35), 2px 2px 0 #f3efe6, 4px 4px 0 #e6e0d2, 6px 6px 10px rgba(0, 0, 0, 0.18);
+}
+.apg--objects .apg-item--book .apg-frame > img:first-child { border-radius: 2px 4px 4px 2px; }
+.apg--objects .apg-item--book .apg-frame::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 9%; z-index: 1; border-radius: 2px 0 0 2px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.18) 55%, rgba(0, 0, 0, 0.12));
+}
+.apg.apg--objects .apg-item--photo .apg-frame { padding: 5%; background: var(--apg-paper); box-shadow: 0 2px 4px rgba(40, 50, 70, 0.08), 0 14px 28px -10px rgba(40, 50, 70, 0.28); }
+/* Prints: everything as an instant print with a wide bottom border */
+.apg.apg--prints .apg-frame { padding: 6% 6% 20%; background: var(--apg-paper); box-shadow: 0 2px 4px rgba(40, 50, 70, 0.08), 0 16px 30px -12px rgba(40, 50, 70, 0.3); }
+/* Clean: plain rounded images */
+.apg--clean .apg-frame > img:first-child { border-radius: 10px; }
+.apg--clean .apg-frame { border-radius: 10px; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35); }
+
+/* ---------- folders on the desk (pictures inside) ---------- */
+.apg .apg-item--folder { z-index: 6; }
+.apg .apg-item--folder.is-out { z-index: 40; }
+.apg .apg-folder { position: relative; z-index: 2; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; transform: rotate(var(--r, 0deg)); -webkit-tap-highlight-color: transparent; }
+.apg-folder img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(40, 40, 60, 0.18)); user-select: none; }
+.apg .apg-folder-label { display: block; margin-top: 6px; font: 500 13px/1.2 "Inter", system-ui, sans-serif; color: var(--apg-ink); text-align: center; }
+.apg .apg-book { position: absolute; left: 22%; top: 8%; z-index: 1; width: 56%; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; }
+.apg-item--folder.is-out .apg-book { z-index: 3; cursor: zoom-in; }
+/* with the pictures fanned out above, the folder's note shows underneath it instead */
+.apg .apg-item--folder.is-out .apg-folder .apg-note { bottom: auto; top: calc(100% + 34px); }
+/* photos in a folder come out as prints */
+.apg.apg .apg-book--photo .apg-frame { padding: 6% 6% 18%; background: var(--apg-paper); box-shadow: 0 2px 4px rgba(40, 50, 70, 0.08), 0 16px 30px -12px rgba(40, 50, 70, 0.3); }
+.apg-book--book .apg-frame { border-radius: 2px 5px 5px 2px; box-shadow: -6px 10px 18px -6px rgba(30, 20, 30, 0.35), 2px 2px 0 #f3efe6, 4px 4px 0 #e6e0d2, 6px 6px 10px rgba(0, 0, 0, 0.18); }
+.apg-book--book .apg-frame::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 9%; z-index: 1; border-radius: 2px 0 0 2px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.18) 55%, rgba(0, 0, 0, 0.12));
+}
+.apg-book .apg-frame > img:first-child { display: block; width: 100%; height: auto; }
+.apg-book--book .apg-frame > img:first-child { border-radius: 2px 4px 4px 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .apg-folder:hover .apg-note, .apg-item--folder.is-out .apg-book:hover .apg-note { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---------- grid ---------- */
+.apg--grid .apg-canvas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 44px 24px; aspect-ratio: auto; }
+.apg--grid .apg-item { position: relative; left: auto; top: auto; width: auto; display: flex; align-items: center; justify-content: center; min-height: 180px; }
+.apg--grid .apg-item .apg-tilt { width: auto; }
+.apg--grid .apg-item:not(.apg-item--ipod) .apg-frame > img:first-child, .apg--grid .apg-ghost { width: auto; max-width: 100%; height: 150px; object-fit: contain; }
+.apg--grid .apg-item--ipod { grid-row: span 2; }
+.apg--grid .apg-item--ipod .apg-tilt { width: min(100%, 200px); }
+
+/* ---------- notebook: a spiral notebook page with tabs ---------- */
+.apg--notebook .apg-canvas {
+  border-radius: 10px 18px 18px 10px; background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 24px 60px -24px rgba(30, 30, 40, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  margin-right: 74px; width: calc(100% - 74px);
+}
+@media (prefers-color-scheme: dark) { .apg--notebook .apg-canvas { background: #1f1f21; } }
+.apg-spiral {
+  position: absolute; left: -10px; top: 3%; bottom: 3%; width: 34px; z-index: 5;
+  background: radial-gradient(circle at 60% 50%, #1d1d1f 0 4px, transparent 4.5px) 0 0 / 34px 30px repeat-y,
+    linear-gradient(90deg, transparent 0 4px, #c9c9cd 4px 8px, transparent 8px) 0 0 / 34px 30px repeat-y;
+}
+.apg .apg-page-title {
+  position: absolute; left: 50%; top: 3.5%; transform: translateX(-50%);
+  padding: 6px 18px; border-radius: 4px; background: rgba(0, 0, 0, 0.05);
+  font: 400 15px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--apg-ink); letter-spacing: 0.02em; white-space: nowrap;
+}
+.apg-tabs { position: absolute; top: 8%; left: 100%; display: flex; flex-direction: column; gap: 4px; }
+.apg .apg-tabs button {
+  writing-mode: vertical-rl; padding: 14px 8px; border: 1px solid rgba(0, 0, 0, 0.08); border-left: 0; border-radius: 0 10px 10px 0;
+  background: #f4f3f0; color: #555; font: 500 12px/1 "Inter", system-ui, sans-serif; letter-spacing: 0.02em; cursor: pointer;
+  transition: background 200ms var(--apg-ease), color 200ms var(--apg-ease), transform 200ms var(--apg-ease);
+}
+.apg .apg-tabs button.is-on { background: #fff; color: #111; transform: translateX(4px); box-shadow: 4px 2px 10px rgba(0, 0, 0, 0.08); }
+@media (hover: hover) and (pointer: fine) { .apg .apg-tabs button:not(.is-on):hover { transform: translateX(2px); color: #111; } }
+.apg .apg-filename { display: block; margin-top: 8px; font: 500 11px/1.3 "Inter", system-ui, sans-serif; color: var(--apg-ink); text-align: center; }
+.apg-select { position: absolute; inset: -6px; border: 1.5px solid #3b82f6; pointer-events: none; }
+.apg-select i { position: absolute; width: 8px; height: 8px; border: 1.5px solid #3b82f6; border-radius: 50%; background: #fff; }
+.apg-select i:nth-child(1) { left: -5px; top: -5px; } .apg-select i:nth-child(2) { right: -5px; top: -5px; }
+.apg-select i:nth-child(3) { left: -5px; bottom: -5px; } .apg-select i:nth-child(4) { right: -5px; bottom: -5px; }
+.apg-cursor { position: absolute; right: -22px; bottom: -22px; }
+
+/* ---------- sentence: pictures tucked between words, pastel squares around ---------- */
+.apg .apg-sentence { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 48px; align-items: center; padding: 24px 0; }
+.apg-words { position: relative; z-index: 1; font: 400 clamp(26px, 3.4vw, 40px)/1.6 "Inter", system-ui, sans-serif; letter-spacing: -0.02em; color: var(--apg-ink); }
+.apg .apg-word { margin-right: 0.3em; }
+.apg .apg-pics { display: inline-flex; gap: 0.22em; margin-right: 0.3em; vertical-align: middle; }
+.apg .apg-item--inline { position: relative; left: auto; top: auto; width: auto; display: inline-block; }
+.apg .apg-item--inline .apg-tilt { font: inherit; } /* buttons don't inherit the font size, and the pictures are sized in em */
+.apg .apg-item--inline .apg-frame > img:first-child, .apg .apg-item--inline .apg-ghost { height: 1.35em; width: auto; }
+.apg.apg--objects .apg-item--inline.apg-item--photo .apg-frame, .apg.apg--prints .apg-item--inline .apg-frame { padding: 3px; }
+.apg .apg-item--inline .apg-fastener { display: none; }
+.apg-sentence .apg-item--ipod { position: relative; left: auto; top: auto; width: 100%; }
+.apg-square { position: absolute; width: 18px; height: 18px; border-radius: 3px; animation: apg-float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.7s); }
+@keyframes apg-float { 50% { transform: translateY(-8px) rotate(8deg); } }
+
+/* ---------- clothesline: pictures hang from strings by tape and sway ---------- */
+.apg-strings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.apg-strings path { fill: none; stroke: #b9b2a8; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.apg--clothesline .apg-swing { transform-origin: 50% -8px; animation: apg-sway var(--sway-dur, 3.4s) ease-in-out infinite alternate; animation-delay: var(--sway-delay, 0s); }
+@keyframes apg-sway { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+@media (hover: hover) and (pointer: fine) {
+  .apg--clothesline .apg-tilt:hover .apg-swing { animation-duration: 0.6s; }
+  .apg--clothesline .apg-item:not(.apg-item--ipod) .apg-tilt:hover { transform: rotate(0deg) scale(1.06); }
+}
+.apg--clothesline .apg-fastener--tape { width: 48%; transform: translate(-50%, -55%) rotate(-2deg); }
+.apg--clothesline .apg-tilt { transform-origin: 50% 0; }
+
+/* ---------- phones and small tablets: a loose two-column pile ---------- */
+@media (max-width: 760px) {
+  .apg-canvas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; aspect-ratio: auto; }
+  .apg-item { position: relative; left: auto; top: auto; width: auto; }
+  .apg-item--ipod { grid-column: 1 / -1; justify-self: center; width: min(70%, 240px); }
+  .apg-item:not(.apg-item--ipod):not(.apg-item--inline) .apg-tilt { width: 80%; margin: 0 auto; }
+  .apg .apg-item--folder { justify-self: center; width: 58%; margin: 110px 0 0; }
+  .apg-item--folder.is-out { margin-bottom: 40px; }
+  .apg--grid .apg-item { min-height: 0; }
+  .apg--grid .apg-item:not(.apg-item--ipod) .apg-frame > img:first-child, .apg--grid .apg-ghost { height: 140px; }
+  .apg--grid .apg-item--ipod { grid-row: auto; }
+  .apg.apg--notebook .apg-canvas { margin-right: 0; width: 100%; padding: 96px 16px 24px 30px; }
+  .apg-tabs { position: absolute; top: 44px; left: 30px; right: 8px; flex-direction: row; flex-wrap: wrap; }
+  .apg .apg-tabs button { writing-mode: horizontal-tb; padding: 6px 10px; border-left: 1px solid rgba(0, 0, 0, 0.08); border-radius: 999px; }
+  .apg .apg-tabs button.is-on { transform: none; }
+  .apg .apg-page-title { top: 12px; }
+  .apg-strings { display: none; }
+  .apg .apg-sentence { grid-template-columns: 1fr; gap: 28px; }
+  .apg-sentence .apg-item--ipod { width: min(70%, 220px); justify-self: center; }
+}
+
+/* ---------- opened picture ---------- */
+.apg-lightbox {
+  --apg-ink: #1d1d1f; --apg-muted: #8a8a8a;
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px;
+  background: rgba(250, 248, 250, 0.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); cursor: zoom-out;
+}
+@media (prefers-color-scheme: dark) { .apg-lightbox { --apg-ink: #f5f5f7; --apg-muted: #a1a1aa; background: rgba(20, 18, 20, 0.78); } }
+.apg-lightbox-fig { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; cursor: default; max-width: min(92vw, 900px); margin: 0; }
+.apg-lightbox-fig img { display: block; max-width: 100%; max-height: 72vh; width: auto; height: auto; border-radius: 12px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.45); }
+.apg-lightbox-fig figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; color: var(--apg-ink); font: 400 15px/1.45 "Inter", system-ui, sans-serif; }
+.apg-lightbox-fig figcaption strong { font-weight: 600; font-size: 17px; }
+.apg-cap-group { font: 500 11px/1.4 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--apg-muted); }
+.apg-lightbox .apg-close {
+  position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 0;
+  background: #fff; color: #1d1d1f; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- local-only options tab ---------- */
+.apg .apg-options {
+  position: fixed; left: 50%; bottom: 18px; z-index: 150; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none;
+  background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  font: 500 13px/1 "Inter", system-ui, sans-serif; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.apg .apg-options button { padding: 9px 12px; border: 0; border-radius: 999px; background: none; color: #555; cursor: pointer; font: inherit; white-space: nowrap; }
+.apg .apg-options button.is-on { background: #1d1d1f; color: #fff; }
+.apg .apg-options-label { padding: 0 6px 0 10px; color: #999; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.apg-options-sep { width: 1px; height: 20px; margin: 0 4px; background: rgba(0, 0, 0, 0.12); flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .apg *, .apg *::before, .apg *::after { transition-duration: 1ms !important; animation: none !important; }
+}

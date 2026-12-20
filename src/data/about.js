@@ -323,7 +323,7 @@ I previously designed for **4UM**, as their sole designer. Currently, I’m desi
                                       photoWidthPhone: 329,
                                       playGap: 64,
                                       playHint: ``,
-                                      playTitle: `Open a folder or press play!`,
+                                      playTitle: `Hover around, open a picture, or press play!`,
                                       radius: 12,
                                       resumeLink: e[0],
                                       sectionGap: 80,
