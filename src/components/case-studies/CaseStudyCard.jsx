@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { distance, stagger, transition, viewport } from "../../motion/tokens.js";
 
 // Image-first card: the screenshot sits on a soft tinted panel, then a small
@@ -18,8 +18,11 @@ function Arrow() {
   );
 }
 
+// image.animatedSrc: optional animated version, used unless Reduce Motion is on.
 function Preview({ image, sizes, hover = false }) {
+  const reduce = useReducedMotion();
   const { crop, width, height } = image;
+  const src = image.animatedSrc && !reduce ? image.animatedSrc : image.src;
   const zoom = crop && {
     inset: "auto",
     width: `${(width / crop.w) * 100}%`,
@@ -32,7 +35,7 @@ function Preview({ image, sizes, hover = false }) {
     <img
       style={zoom}
       className={hover ? "cs-img cs-img--hover" : "cs-img"}
-      src={image.src}
+      src={src}
       srcSet={image.srcSet}
       sizes={image.srcSet ? sizes : undefined}
       width={image.width}

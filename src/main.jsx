@@ -13,6 +13,7 @@ import Resume from "./pages/Resume.jsx";
 import FilmReel from "./pages/FilmReel.jsx";
 import TinuAI from "./pages/TinuAI.jsx";
 import Claws from "./pages/Claws.jsx";
+import Glinted from "./pages/Glinted.jsx";
 
 applyMotionCssVars();
 
@@ -30,6 +31,7 @@ function AnimatedRoutes() {
           <Route path="/filmreelpw" element={<FilmReel />} />
           <Route path="/tinu-ai" element={<TinuAI />} />
           <Route path="/claws" element={<Claws />} />
+          <Route path="/glinted" element={<Glinted />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </PageTransition>
