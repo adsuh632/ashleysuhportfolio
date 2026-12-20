@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { Sticker } from "./Stickers.jsx";
 import "./PhotoStack.css";
 
 // About page portrait: photo prints stacked like papers in a folder, with a flower
 // paper clip on top. Every click slides the top print out to the side, then
 // slides it back in underneath the others (it drops to the back as it returns).
+// Picture stickers (moved from the landing page) sit on the corners of the prints.
 
 const POSES = [
   { x: "0%", y: "0%", rotate: 0 },
@@ -63,6 +65,10 @@ export default function PhotoStack({ photos }) {
         })}
       </button>
       <img className="ps-clip" src="/images/about/about-paperclip.webp" width="147" height="400" alt="" aria-hidden="true" />
+      <Sticker name="notes" className="ps-stk ps-stk--notes" height="clamp(40px, 4.2vw, 60px)" tilt={10} delay={0.2} />
+      <Sticker name="globe" className="ps-stk ps-stk--globe" height="clamp(70px, 7.6vw, 108px)" tilt={6} delay={0.3} />
+      <Sticker name="runner" className="ps-stk ps-stk--runner" height="clamp(68px, 7.2vw, 102px)" tilt={-6} delay={0.4} />
+      <Sticker name="cilantro" className="ps-stk ps-stk--cilantro" height="clamp(58px, 6.2vw, 88px)" tilt={8} delay={0.5} />
     </div>
   );
 }

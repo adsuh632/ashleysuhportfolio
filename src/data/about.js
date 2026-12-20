@@ -13,7 +13,7 @@ export default {
 
 My background in **cognitive science** shapes how I work: I start with how people perceive, decide and learn, then design from there.
 
-I previously designed for **4um** and am currently with **CLAWS** designing for the **NASA Suits Challenge**`,
+I previously designed for **4UM**, as their sole designer. Currently, I’m designing for **CLAWS** working on the **NASA Suits Challenge**`,
                                       boldWeight: 600,
                                       darkColors: {
                                         background: `rgb(21, 21, 21)`,

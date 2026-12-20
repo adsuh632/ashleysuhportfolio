@@ -4,6 +4,7 @@ import { t as e } from "../shim/rt.js";
 import { A as t, C as n, I as r, P as i, R as a, _ as o, b as s, c as ee, j as c, l, o as u, p as d, s as f, w as p, y as m, } from "../shim/react.js";
 import { C as h, a as g, r as _, t as v } from "../shim/motion.js";
 import { B as y, C as b, E as x, F as te, N as ne, P as S, S as C, T as w, f as T, ft as re, mt as ie, nt as ae, o as E, pt as oe, st as se, u as ce, xt as le, y as D, } from "../shim/framer.jsx";
+import smoothScrollTo from "../motion/smoothScroll.js";
 
 function _e(e, t) {
   let n = {};
@@ -230,7 +231,7 @@ function Se(e) {
     }, [O, k]);
   let W = (e) => {
       let t = e.getBoundingClientRect().top + a.scrollY - K();
-      a.scrollTo({ top: Math.max(0, t), behavior: Pe() ? `auto` : `smooth` });
+      smoothScrollTo(t); // eased glide to the section (jumps with Reduce Motion)
     },
     G = (e, t = 0) => {
       let n = e.target.closest(`a[data-tab]`);
@@ -306,7 +307,7 @@ function Se(e) {
         N.current = !1;
       }, 500));
     let n = t.getBoundingClientRect().top + a.scrollY - K();
-    a.scrollTo({ top: Math.max(0, n), behavior: Pe() ? `auto` : `smooth` });
+    smoothScrollTo(n); // eased glide to the section (jumps with Reduce Motion)
   };
   m(() => {
     if (O) return;
