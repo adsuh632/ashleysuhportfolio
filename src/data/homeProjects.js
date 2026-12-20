@@ -4,7 +4,7 @@
 // company     eyebrow text, shown as "COMPANY · YEAR"
 // cta         link label, "View case study" unless set
 // accent      tile background tint
-// image       shown whole, never cropped
+// image       shown whole, never cropped. animatedSrc = optional animated version (still image with Reduce Motion)
 // hoverImage  optional second image. Leave null to lift the image instead.
 //             crop = the part to zoom into, in image pixels (keep it 16:9)
 
@@ -48,6 +48,24 @@ const projects = [
     hoverImage: { src: "/images/v85qi9PbJifi6exf1ynwrT4EIAY-2048.avif", width: 1920, height: 1080, crop: { x: 0, y: 160, w: 1376, h: 774 } },
   },
   {
+    id: "glinted",
+    title: "Replaying real conversations to say it better",
+    link: "/glinted/",
+    newTab: false,
+    tags: "AI, Web App, Designed and built solo",
+    year: "2026",
+    company: "Glinted",
+    span: "half",
+    accent: "#8cc63f",
+    image: {
+      src: "/images/glinted/card-demo-poster.webp",
+      animatedSrc: "/images/glinted/card-demo.webp", // the demo recording from the end of the case study
+      width: 1600,
+      height: 900,
+    },
+    hoverImage: null, // the recording plays on its own, so hover just lifts the image
+  },
+  {
     id: "filmreel",
     title: "COMING SOON - FilmReel",
     link: "/filmreelpw/",
@@ -55,7 +73,7 @@ const projects = [
     tags: "Product Design, Digital Media, Shipped 2026",
     year: "2026",
     company: "4um",
-    span: "full",
+    span: "half",
     cta: "Preview",
     accent: "#2f8f9d",
     image: {
