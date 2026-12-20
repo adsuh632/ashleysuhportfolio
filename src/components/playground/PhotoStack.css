@@ -30,3 +30,6 @@
 .ps-stk--globe { top: 40%; right: -5%; }
 .ps-stk--runner { bottom: 1%; left: -4%; }
 .ps-stk--cilantro { bottom: -3%; right: 8%; }
+
+/* a small line under the photos letting people know they can click through */
+.ps .ps-hint { margin-top: 18px; text-align: center; color: #8a8a8a; font: 400 13px/1.4 "Inter", system-ui, sans-serif; }
