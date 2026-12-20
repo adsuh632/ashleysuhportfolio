@@ -11,8 +11,8 @@
   --gl-surface: #f5f5f4;
   --gl-card: #fff;
   --gl-card-line: rgba(0, 0, 0, 0.07);
-  --gl-eyebrow: #c2457a; /* section labels and numbers: a deeper shade of the progress bar pink, readable on white */
-  --gl-pink: #f2a7c3; /* progress bar */
+  --gl-eyebrow: #2f7d32; /* section labels and numbers: Glinted green */
+  --gl-progress: #2f7d32; /* progress bar: Glinted green */
   --gl-accent: #2f7d32;
   --gl-tint: #ecf8dc;
   --gl-glow:
@@ -38,8 +38,8 @@
     --gl-surface: #1f1f1f;
     --gl-card: #1c1c1e;
     --gl-card-line: rgba(255, 255, 255, 0.08);
-    --gl-eyebrow: #f4a3c4;
-    --gl-pink: #e88fb1;
+    --gl-eyebrow: #a6dc6c;
+    --gl-progress: #a6dc6c;
     --gl-accent: #a6dc6c;
     --gl-tint: rgba(198, 236, 60, 0.12);
     --gl-glow:
@@ -84,8 +84,8 @@
   transition: transform 250ms var(--gl-ease);
 }
 @media (hover: hover) and (pointer: fine) { .gl-back:hover { transform: translateX(-2px); } }
-.gl-progress { width: 180px; height: 4px; margin-top: 24px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--gl-pink) 28%, transparent); }
-.gl-progress span { display: block; height: 100%; background: var(--gl-pink); transform-origin: left; transition: transform 120ms linear; }
+.gl-progress { width: 180px; height: 4px; margin-top: 24px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--gl-progress) 16%, transparent); }
+.gl-progress span { display: block; height: 100%; background: var(--gl-progress); transform-origin: left; transition: transform 120ms linear; }
 .gl-progress-label { margin-top: 8px; color: var(--gl-body); }
 .gl-toc { margin-top: 36px; display: grid; gap: 10px; }
 .gl-toc a {
