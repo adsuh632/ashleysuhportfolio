@@ -267,8 +267,10 @@ function Ipod({ ipod, layout }) {
 
 export default function AboutPlayground({ ipod }) {
   const [params, setParams] = useSearchParams();
-  const layout = LAYOUTS.some(([v]) => v === params.get("pl")) ? params.get("pl") : "desk";
-  const style = STYLES.some(([v]) => v === params.get("ps")) ? params.get("ps") : "prints";
+  // The live site always shows the messy desk with prints; the options only work in local preview.
+  const dev = import.meta.env.DEV;
+  const layout = dev && LAYOUTS.some(([v]) => v === params.get("pl")) ? params.get("pl") : "desk";
+  const style = dev && STYLES.some(([v]) => v === params.get("ps")) ? params.get("ps") : "prints";
   const [openId, setOpenId] = useState(null);
   const [tab, setTab] = useState("All");
   const set = (key, v) => {
