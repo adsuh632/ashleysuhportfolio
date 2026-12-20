@@ -1,123 +1,136 @@
-/* Landing hero. Pink headline: #E384AD in light mode (lighter, ~2.3:1 on the halftone),
-   the user's soft #F7B6CE with a faint glow in dark mode, with soft Parisienne script capitals
-   on the halftone photo from the original hero (light image in light mode, the
-   greyer one in dark mode; both are light, so text stays pink in both;
-   dark mode deepens it because that photo is greyer).
-   Dark mode uses prefers-color-scheme, which the nav toggle rewrites. */
+/* Landing hero: intro line, the pastel dotted bunnies hopping on a dotted line, and a soft
+   rounded Nunito headline, on the halftone photo background.
+   Dark mode uses prefers-color-scheme, which the nav toggle rewrites; nested queries stay inside it. */
 .ph {
-  --ph-accent: #3a3a3c;
-  --ph-script-color: #3a3a3c;
-  --ph-text: #3a3a3c;
-  --ph-glow: none;
-  --ph-spark: #ffe680;
+  --ph-text: #2f2f31;
+  --ph-muted: #6b6b70;
+  --ph-script-color: #2f2f31;
+  --ph-pink: #f4b3c9; /* light pastel pink: bunnies, highlight, dot */
   --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-2048.avif");
   --ph-dim: rgba(0, 0, 0, 0);
   --ph-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ph-sans: "Inter Display", "Inter", system-ui, sans-serif;
+  --ph-round: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
   --ph-script: "Parisienne", "Snell Roundhand", cursive;
+  --bunny-color: var(--ph-pink);
 
+  position: relative;
   width: 100%;
-  min-height: 100vh;
-  padding: 104px 24px 48px;
+  min-height: 100vh; /* fills the screen; content stays grouped in the middle */
+  min-height: 100svh;
+  padding: 120px clamp(32px, 8vw, 144px) 80px; /* roomy sides that grow with the screen */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
   background:
     linear-gradient(var(--ph-dim), var(--ph-dim)),
     #f4f4f4 var(--ph-bg-img) center / cover no-repeat;
   color: var(--ph-text);
-  font-family: Inter, "Inter Placeholder", sans-serif;
+  font-family: var(--ph-round);
 }
 @media (max-width: 809.98px) {
   .ph { --ph-bg-img: url("/images/Cfb74K56f4IPY8zKfxPDSaICPCc-1024.avif"); }
 }
-/* phone size nested inside, since the nav toggle replaces the outer query text */
 @media (prefers-color-scheme: dark) {
   .ph {
     --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-2048.webp"); background-color: #c9c9c9;
-    /* dimmed so the soft white text stays readable */
-    --ph-dim: rgba(30, 26, 29, 0.78); --ph-text: #e6e6e8;
-    --ph-accent: #e6e6e8; --ph-script-color: #e6e6e8; --ph-glow: none; --ph-spark: #ffe680;
+    --ph-dim: rgba(30, 26, 29, 0.78);
+    --ph-text: #ececee; --ph-muted: #b4b4ba; --ph-script-color: #ececee; --ph-pink: #f6bcd0;
   }
-  .ph .ph-tip { background: rgba(40, 36, 40, 0.92); color: #f5f5f7; border-color: rgba(255, 255, 255, 0.1); }
   @media (max-width: 809.98px) {
     .ph { --ph-bg-img: url("/images/Ik0Mz4Eif1u4R0diddyUZYHxT4-1024.webp"); }
   }
 }
 
-.ph-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.ph button:focus-visible { outline: 2px solid var(--ph-accent); outline-offset: 2px; }
-
-/* ---------- layout ---------- */
-.ph-inner { width: fit-content; max-width: 100%; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); }
-
-
-/* ---------- headline ---------- */
+/* ---------- shared text ---------- */
 .ph-h1 {
   margin: 0;
-  display: flex; flex-direction: column; gap: 0.16em;
-  font-family: var(--ph-sans);
-  font-weight: 500;
-  font-size: clamp(24px, 5.6vw, 84px);
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--ph-accent);
-  text-shadow: var(--ph-glow);
+  display: flex; flex-direction: column;
+  isolation: isolate;
+  font-family: var(--ph-round);
+  font-weight: 400;
+  font-size: clamp(40px, 5.8vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ph-text);
 }
-.ph-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.28em; row-gap: 0.12em; }
-.ph-word { display: inline-flex; white-space: nowrap; }
+/* each line slides up from behind its own mask; the extra padding keeps descenders in view */
+.ph-mask { display: block; overflow: hidden; padding: 0.06em 0 0.12em; margin: -0.06em 0 -0.12em; }
+.ph-mask.is-landed { overflow: visible; }
+.ph-line { display: flex; flex-wrap: wrap; column-gap: 0.24em; will-change: transform; }
+.ph-word { position: relative; display: inline-flex; white-space: nowrap; }
+.ph-intro {
+  display: inline-flex; align-items: center; gap: 10px;
+  max-width: 34em; margin: 0;
+  color: var(--ph-muted);
+  font-family: var(--ph-round);
+  font-size: clamp(18px, 1.75vw, 25px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+/* a small pastel dot that breathes, like a status light */
+.ph-dot { flex: none; width: 0.42em; height: 0.42em; border-radius: 50%; background: var(--ph-pink); animation: ph-breathe 2.8s ease-in-out infinite; }
+@keyframes ph-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ph-pink) 70%, transparent); transform: scale(1); }
+  50% { box-shadow: 0 0 0 0.32em transparent; transform: scale(0.86); }
+}
 
+/* pastel highlight that sweeps under "details." once the headline lands */
+.ph-hl::before {
+  content: ""; position: absolute; z-index: -1; left: -0.06em; right: -0.04em; bottom: 0.1em; height: 0.34em;
+  border-radius: 0.12em; background: var(--ph-pink); opacity: 0.75;
+  transform: scaleX(0); transform-origin: left;
+  animation: ph-sweep 0.8s 1.25s var(--ph-ease) forwards;
+}
+@keyframes ph-sweep { to { transform: scaleX(1); } }
+
+/* letters swap to script on hover or tap */
 .ph-l { position: relative; display: inline-block; cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
 .ph-l-base { display: inline-block; transition: opacity 180ms var(--ph-ease), transform 220ms var(--ph-ease); }
 .ph-l-alt {
   position: absolute; left: 50%; top: 50%;
-  font-family: var(--ph-script); font-weight: 400; font-size: 1.24em; line-height: 1; color: var(--ph-script-color);
+  font-family: var(--ph-script); font-weight: 400; font-size: 1.2em; line-height: 1; color: var(--ph-script-color);
   transform: translate(-50%, -46%) scale(0.6); opacity: 0;
   transition: opacity 180ms var(--ph-ease), transform 260ms var(--ph-ease);
   pointer-events: none;
 }
 .ph-l.is-on .ph-l-base { opacity: 0; transform: scale(0.7); }
 .ph-l.is-on .ph-l-alt { opacity: 1; transform: translate(-50%, -46%) scale(1); }
-.ph-l--script {
-  font-family: var(--ph-script); font-weight: 400; color: var(--ph-script-color);
-  font-size: 1.24em; line-height: 0.7;
-  margin: 0 0.02em 0 0.04em;
-  transform: translateY(0.06em);
+
+/* ---------- layout: intro, bunnies on a dotted line, headline ---------- */
+.ph { align-items: stretch; }
+.ph-inner {
+  position: relative; width: min(100%, 1320px); margin: 0 auto;
+  display: flex; flex-direction: column; gap: clamp(18px, 2.6vh, 28px); /* intro sits right above */
 }
-
-/* ---------- pictures ---------- */
-.ph-pic { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ph-pic img { display: block; width: auto; user-select: none; -webkit-user-drag: none; }
-.ph-pic--notes img { height: 1.25em; margin: -0.1em 0; filter: drop-shadow(0 3px 5px rgba(40, 40, 60, 0.18)); }
-.ph-pic--runner img { height: 1.5em; margin: -0.15em 0; }
-.ph-pic--cilantro img { height: 1.35em; margin: -0.1em 0; }
-.ph-pic--globe img { height: 1.6em; margin: -0.25em 0; filter: drop-shadow(0 3px 5px rgba(40, 40, 60, 0.18)); }
-
-/* hover note: sits above the picture, outside its transform so it stays level */
-.ph-pic-wrap { position: relative; display: inline-flex; }
-.ph-pic-wrap.is-tip { z-index: 5; }
-.ph-tip-anchor { position: absolute; left: 50%; bottom: calc(100% + 0.2em); width: 0; display: flex; justify-content: center; pointer-events: none; }
-.ph-tip {
-  flex: none; width: max-content; max-width: min(340px, 70vw);
-  padding: 8px 12px; border-radius: 12px;
-  background: rgba(255, 255, 255, 0.92); color: #2b2b2e;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 8px 24px rgba(40, 30, 50, 0.14), 0 1px 3px rgba(40, 30, 50, 0.08);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  font: 500 14px/1.35 "Inter", system-ui, sans-serif; letter-spacing: 0; text-transform: none;
-  text-shadow: none; text-align: center; white-space: normal;
+.ph-h1 { font-size: clamp(36px, 6vw, 92px); line-height: 1; letter-spacing: -0.03em; }
+.ph-stage { display: flex; flex-direction: column; gap: 14px; }
+.ph-bunnies { --bunny-w: clamp(140px, 13vw, 200px); max-width: 720px; }
+/* very large screens: let the content, headline and bunnies grow a little */
+@media (min-width: 1921px) {
+  .ph-inner { width: min(100%, 1640px); }
+  .ph-h1 { font-size: clamp(92px, 4.8vw, 128px); }
+  .ph-bunnies { --bunny-w: clamp(200px, 10vw, 280px); max-width: 960px; }
+  .ph-intro { font-size: clamp(25px, 1.25vw, 32px); }
 }
-.ph-burst { position: absolute; left: 50%; top: 50%; z-index: 2; display: grid; place-items: center; color: var(--ph-spark); pointer-events: none; filter: drop-shadow(0 0 2px rgba(255, 200, 60, 0.9)) drop-shadow(0 0 6px rgba(255, 230, 128, 0.8)); }
-.ph-burst svg { width: 100%; height: 100%; }
-
+.ph-cue {
+  position: absolute; right: 0; bottom: 0.4em; display: inline-flex; gap: 8px; align-items: center;
+  color: var(--ph-muted); font-size: 15px; text-decoration: none; letter-spacing: 0.02em;
+  transition: color 200ms var(--ph-ease);
+}
+.ph-cue span { display: inline-block; animation: ph-bob 2.4s ease-in-out infinite; }
+@keyframes ph-bob { 50% { transform: translateY(4px); } }
+@media (hover: hover) and (pointer: fine) { .ph-cue:hover { color: var(--ph-text); } }
+@media (max-width: 699.98px) { .ph-cue { display: none; } }
 
 @media (max-width: 699.98px) {
-  .ph { min-height: auto; padding: 88px 14px 36px; }
-  .ph-h1 { font-size: clamp(22px, 7.4vw, 44px); }
+  .ph { padding: 112px 28px 56px; justify-content: center; }
+  /* phones: scale the headline with the screen so "Curious, caffeinated," stays on one line */
+  .ph-h1 { font-size: clamp(28px, calc((100vw - 56px) / 8.6), 36px); }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .ph, .ph * { transition-duration: 1ms !important; }
+  .ph-dot, .ph-cue span { animation: none; }
+  .ph-hl::before { animation: none; transform: none; }
 }
