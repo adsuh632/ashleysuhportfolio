@@ -6,3 +6,7 @@
   .home-col { flex: none; width: 100%; }
   .home-hero { height: 112.40208877284594vh; }
 }
+/* dark mode: no light divider line between the landing page and the work section */
+@media (prefers-color-scheme: dark) {
+  .home .divider { display: none; }
+}

@@ -4,6 +4,7 @@ import SiteNav from "../components/SiteNav.jsx";
 import Footer from "../components/Footer.jsx";
 import navProps from "../data/navAbout.js";
 import aboutProps from "../data/about.js";
+import "./About.css";
 
 export default function About() {
   useBodyBackground("rgb(245, 251, 255)", "rgb(255, 255, 255)");

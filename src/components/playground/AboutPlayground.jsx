@@ -235,6 +235,19 @@ function Lightbox({ item, onClose }) {
   );
 }
 
+// A small note with an arrow pointing up at the iPod (on the desk it sits right under it).
+function Hint({ text }) {
+  return (
+    <p className="apg-hint">
+      <svg className="apg-hint-arrow" width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true">
+        <path d="M6 28c-3-8 0-17 12-22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M12 4.5l6.5 1.2-2.6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {text}
+    </p>
+  );
+}
+
 // Local-only options tab (never shown on the live site).
 function Options({ layout, style, set }) {
   return (
@@ -265,7 +278,7 @@ function Ipod({ ipod, layout }) {
   );
 }
 
-export default function AboutPlayground({ ipod }) {
+export default function AboutPlayground({ ipod, hint }) {
   const [params, setParams] = useSearchParams();
   // The live site always shows the messy desk with prints; the options only work in local preview.
   const dev = import.meta.env.DEV;
@@ -328,6 +341,7 @@ export default function AboutPlayground({ ipod }) {
               </svg>
             ) : null}
             <Ipod ipod={ipod} layout={layout} />
+            {hint ? <Hint text={hint} /> : null}
             {layout === "desk" ? FOLDERS.map((f) => <Folder key={f.id} folder={f} openId={openId} onOpen={setOpenId} />) : null}
             {PLAYGROUND.filter((it) => !(layout === "desk" && IN_FOLDER.has(it.id))).map((it) => (
               <Item key={it.id} {...itemProps(it)} dim={layout === "notebook" && tab !== "All" && it.group !== tab} selected={layout === "notebook" && it.id === "matcha"} />

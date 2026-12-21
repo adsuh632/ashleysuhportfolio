@@ -1,0 +1,23 @@
+/* About page: the header and bio use Nunito, the same soft rounded face as the landing page.
+   Doubled classes so they win over the ported page's own styles. */
+.about-page .ab .ab-headline {
+  font-family: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 22px;
+}
+.about-page .ab .ab-bio {
+  font-family: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  letter-spacing: -0.003em;
+}
+.about-page .ab .ab-bio strong, .about-page .ab .ab-headline strong { font-weight: 700; }
+@media (max-width: 809.98px) {
+  .about-page .ab .ab-headline { font-size: 34px; }
+  .about-page .ab .ab-bio { font-size: 17px; }
+}
+/* the playground's heading line moved into the playground itself (a note under the iPod) */
+.about-page .ab .pg-head { display: none; }

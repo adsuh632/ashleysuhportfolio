@@ -249,7 +249,8 @@ function ve(e) {
               ],
             }),
             // the folders are gone: the pictures and the iPod now live in the playground
-            /*#__PURE__*/ f(AboutPlayground, { ipod: e.ipod }),
+            // the "Hover around…" line now lives inside the playground, under the iPod
+            /*#__PURE__*/ f(AboutPlayground, { ipod: e.ipod, hint: e.playTitle }),
           ],
         }),
       ],

@@ -6,7 +6,7 @@ const e = ["/","/#work","/aboutme/","/resume/","/","/#work","/aboutme/","/resume
 export default {
                             background: `rgb(255, 255, 255)`,
                             darkColors: {
-                              background: `rgb(21, 21, 21)`,
+                              background: `rgb(28, 28, 28)`, // same as the work section in dark mode
                               icon: `rgb(142, 142, 147)`,
                               muted: `rgb(161, 161, 170)`,
                               name: `rgb(245, 245, 247)`,
