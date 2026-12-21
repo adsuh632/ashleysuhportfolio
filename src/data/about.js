@@ -16,7 +16,7 @@ My background in **cognitive science** shapes how I work: I start with how peopl
 I previously designed for **4UM**, as their sole designer. Currently, I’m designing for **CLAWS** working on the **NASA Suits Challenge**`,
                                       boldWeight: 600,
                                       darkColors: {
-                                        background: `rgb(21, 21, 21)`,
+                                        background: `rgb(28, 28, 28)`, // same as the work section in dark mode
                                         divider: `rgb(44, 44, 46)`,
                                         muted: `rgb(161, 161, 170)`,
                                         placeholder: `rgb(31, 31, 31)`,

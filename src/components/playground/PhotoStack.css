@@ -31,5 +31,9 @@
 .ps-stk--runner { bottom: 1%; left: -4%; }
 .ps-stk--cilantro { bottom: -3%; right: 8%; }
 
-/* a small line under the photos letting people know they can click through */
-.ps .ps-hint { margin-top: 18px; text-align: center; color: #8a8a8a; font: 400 13px/1.4 "Inter", system-ui, sans-serif; }
+/* a small note under the photos, left-aligned, with an arrow pointing up at them */
+.ps .ps-hint {
+  display: flex; align-items: flex-end; gap: 8px; margin-top: 46px; padding-left: 7%; /* clear of the stickers on the corners */
+  color: #8a8a8a; font: 400 14px/1.4 "Nunito", ui-rounded, system-ui, sans-serif; text-align: left;
+}
+.ps-hint-arrow { flex: none; margin-bottom: 2px; }
