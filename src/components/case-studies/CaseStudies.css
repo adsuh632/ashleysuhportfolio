@@ -27,7 +27,7 @@
 
 .cs-grid {
   display: grid;
-  max-width: 1232px;
+  max-width: 1600px;
   grid-template-columns: minmax(0, 1fr);
   gap: 44px 28px;
   margin: 0 auto;
@@ -107,9 +107,13 @@
   .cs-card--full .cs-text { padding: 0 2px 4px; }
   .cs-title { font-size: 19px; }
 }
+/* desktop: like haoliu.design, the grid fills 90% of the window (5% each side), up to 1600px */
 @media (min-width: 1024px) {
-  .cs-section { padding: 56px 40px 80px; }
-  .cs-title { font-size: 20px; }
+  .cs-section { padding: 56px 5% 96px; }
+  .cs-grid { gap: 64px 40px; }
+  .cs-eyebrow { font-size: 13px; }
+  .cs-title { margin-top: 8px; font-size: 24px; }
+  .cs-tags { margin-top: 6px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-section { --cs-move: 0; }

@@ -6,7 +6,7 @@
   color: var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47));
 }
 .ft p { margin: 0; }
-.ft-top { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 208px; width: 100%; max-width: 1232px; }
+.ft-top { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 208px; width: 100%; max-width: 1600px; }
 .ft-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 51px; flex: 1 0 0px; }
 .ft-col { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 41px; width: 100%; }
 .ft-row10 { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 10px; width: 100%; }
@@ -36,12 +36,12 @@
   font-weight: 500; line-height: 1.4; color: rgb(102, 102, 102); position: relative; z-index: 1;
 }
 
-/* Same side padding and 1232px column as the landing page Work grid, so the edges line up */
+/* Same side padding and column as the landing page Work grid, so the edges line up */
 @media (min-width: 768px) { .ft:not(.ft--phone) { padding-left: 28px; padding-right: 28px; } }
-@media (min-width: 1024px) { .ft:not(.ft--phone) { padding-left: 40px; padding-right: 40px; } }
+@media (min-width: 1024px) { .ft:not(.ft--phone) { padding-left: 5%; padding-right: 5%; } }
 
 /* Bottom row: the hopping bunny above the copyright */
-.ft-bottom { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 1232px; }
+.ft-bottom { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 1600px; }
 .ft-bottom--phone { width: 330px; max-width: 100%; }
 .ft-lane { position: relative; height: 40px; overflow: hidden; }
 .ft-lane-run { position: absolute; left: 0; bottom: 0; width: 100%; animation: ft-run 18s linear infinite; }

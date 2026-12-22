@@ -7,8 +7,8 @@ import { distance, stagger, transition, viewport } from "../../motion/tokens.js"
 // the case study's own color.
 
 const SIZES = {
-  half: "(min-width: 1380px) 560px, (min-width: 768px) 40vw, 90vw",
-  full: "(min-width: 1380px) 900px, (min-width: 768px) 70vw, 90vw",
+  half: "(min-width: 1780px) 780px, (min-width: 768px) 45vw, 90vw",
+  full: "(min-width: 1780px) 1600px, 90vw",
 };
 
 // image.animatedSrc: optional animated version, used unless Reduce Motion is on.

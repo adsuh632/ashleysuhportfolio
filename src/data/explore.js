@@ -1,21 +1,21 @@
 import projects from "./homeProjects.js";
 
-// "Explore more" at the bottom of each case study: the other three projects,
-// with the same titles and tags as the homepage Work section. Each page starts
-// from the project after it, so the order changes from page to page.
+// "Explore more" at the bottom of each case study: the other projects (FilmReel
+// is never suggested), with the same titles and tags as the homepage Work section.
+// Each page starts from the project after it, so the order changes from page to page.
+const HIDDEN = new Set(["filmreel"]);
 
 const IMAGES = {
   "nasa-suits": "/images/lYWZkhvg5z2sAa59HJViDy8Ci8-2048.avif",
   "tinu-ai": "/images/explore-tinuai.webp",
   glinted: "/images/glinted/card-demo-poster.webp",
-  filmreel: "/images/FxmLrjjA61CbHoJI5ZI15GQcY0-1024.avif",
 };
 
 const tagLine = (tags) => (Array.isArray(tags) ? tags : (tags || "").split(",")).map((t) => t.trim()).filter(Boolean).join(" · ");
 
 export function exploreFor(currentId) {
   const i = projects.findIndex((p) => p.id === currentId);
-  const others = [...projects.slice(i + 1), ...projects.slice(0, Math.max(i, 0))].filter((p) => p.id !== currentId);
+  const others = [...projects.slice(i + 1), ...projects.slice(0, Math.max(i, 0))].filter((p) => p.id !== currentId && !HIDDEN.has(p.id));
   return others.map((p) => ({ id: p.id, title: p.title, subtitle: tagLine(p.tags), to: p.link, image: IMAGES[p.id] }));
 }
 
