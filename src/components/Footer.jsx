@@ -11,18 +11,9 @@ const EMAIL = "mailto:ashdsuh@gmail.com";
 const LINKEDIN = "https://linkedin.com/in/ashleydsuh";
 const TEXT = "var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47))";
 
-// The pixel bunny from the favicon hops back and forth above the footer's first line.
-// CSS only (transform), pauses on hover, sits still with Reduce Motion.
-function BunnyLane() {
-  return (
-    <div className="ft-lane" aria-hidden="true">
-      <div className="ft-lane-run">
-        <div className="ft-lane-face">
-          <img className="ft-bunny" src="/favicon.svg" width="28" height="28" alt="" />
-        </div>
-      </div>
-    </div>
-  );
+// The pixel bunny from the favicon, shown beside the copyright on the landing page.
+function Bunny() {
+  return <img className="ft-bunny" src="/favicon.svg" width="24" height="24" alt="" />;
 }
 
 // Hover on the portrait link: spring scale to 0.9 (Framer whileHover)
@@ -37,14 +28,13 @@ function TextLink({ href, internal, children, newTab }) {
   );
 }
 
-export default function Footer() {
+export default function Footer({ bunny = false }) {
   const bp = useBreakpoint();
 
   if (bp === "phone") {
     return (
       <footer className="ft ft--phone" data-no-reveal>
         <div className="ft-phone-nav">
-          <BunnyLane />
           <p className="ft-title-phone">So many ideas, so little time…</p>
           <div className="ft-phone-links">
             <div className="ft-row5">
@@ -55,14 +45,14 @@ export default function Footer() {
               <p className="ft-linktext ft-14"><span className="ft-link">Connect on LinkedIn</span></p>
               <ArrowUpRight color={TEXT} />
             </a>
-            <img className="ft-portrait" src={PORTRAIT} srcSet={PORTRAIT_SET} sizes="100px" alt="" style={{ width: 100, height: 100 }} />
+            <img className="ft-portrait" src={PORTRAIT} srcSet={PORTRAIT_SET} sizes="137px" alt="" style={{ width: 137, height: 100 }} />
             <a className="ft-row5" href={LINKEDIN} target="_blank" rel="noopener">
               <p className="ft-linktext ft-14"><span className="ft-link">More about me</span></p>
               <ArrowUpRight color={TEXT} />
             </a>
           </div>
         </div>
-        <p className="ft-copy ft-copy--phone">Copyright © 2026 Ashley Suh</p>
+        <p className="ft-copy ft-copy--phone">{bunny ? <Bunny /> : null}Copyright © 2026 Ashley Suh</p>
       </footer>
     );
   }
@@ -74,9 +64,8 @@ export default function Footer() {
       <div className="ft-top">
         <div className="ft-nav">
           <div className="ft-col">
-            <div className="ft-row10 ft-row-end">
+            <div className="ft-row10">
               <div className="ft-left">
-                <BunnyLane />
                 <p className="ft-title">So many ideas, so little time…</p>
                 <div className="ft-links">
                   <div className="ft-row5">
@@ -95,9 +84,9 @@ export default function Footer() {
                     className="ft-portrait"
                     src={PORTRAIT}
                     srcSet={PORTRAIT_SET}
-                    sizes={tablet ? "119px" : "140px"}
+                    sizes={tablet ? "174px" : "213px"}
                     alt=""
-                    style={tablet ? { width: 119, height: 119 } : { width: 140, height: 140 }}
+                    style={tablet ? { width: 174, height: 119 } : { width: 213, height: 140 }}
                   />
                   <div className="ft-row5 ft-stretch">
                     <p className="ft-linktext ft-16"><span className="ft-link">More about me</span></p>
@@ -109,7 +98,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <p className="ft-copy">Copyright © 2026 Ashley Suh</p>
+      <p className="ft-copy">{bunny ? <Bunny /> : null}Copyright © 2026 Ashley Suh</p>
     </footer>
   );
 }
