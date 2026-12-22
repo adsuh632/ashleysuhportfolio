@@ -11,6 +11,11 @@ const EMAIL = "mailto:ashdsuh@gmail.com";
 const LINKEDIN = "https://linkedin.com/in/ashleydsuh";
 const TEXT = "var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47))";
 
+// The pixel bunny from the favicon, shown beside the copyright on the landing page.
+function Bunny() {
+  return <img className="ft-bunny" src="/favicon.svg" width="24" height="24" alt="" />;
+}
+
 // Hover on the portrait link: spring scale to 0.9 (Framer whileHover)
 const hoverScale = { scale: 0.9, transition: { type: "spring", bounce: 0.2, duration: 0.4 } };
 
@@ -23,7 +28,7 @@ function TextLink({ href, internal, children, newTab }) {
   );
 }
 
-export default function Footer() {
+export default function Footer({ bunny = false }) {
   const bp = useBreakpoint();
 
   if (bp === "phone") {
@@ -47,7 +52,7 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <p className="ft-copy ft-copy--phone">Copyright © 2026 Ashley Suh</p>
+        <p className="ft-copy ft-copy--phone">{bunny ? <Bunny /> : null}Copyright © 2026 Ashley Suh</p>
       </footer>
     );
   }
@@ -93,7 +98,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <p className="ft-copy">Copyright © 2026 Ashley Suh</p>
+      <p className="ft-copy">{bunny ? <Bunny /> : null}Copyright © 2026 Ashley Suh</p>
     </footer>
   );
 }

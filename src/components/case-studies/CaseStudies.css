@@ -6,8 +6,6 @@
   --cs-muted: #6b6b70;
   --cs-panel-base: #fff;
   --cs-panel-mix: 13%;
-  --cs-link: #3a3a3c; /* soft black, same as the landing text */
-  --cs-link-on: #111; /* darker on hover */
   --cs-time: 360ms;
   --cs-ease: var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
   --cs-move: 1;
@@ -23,9 +21,8 @@
     --cs-muted: #a1a1aa;
     --cs-panel-base: #1c1c1e;
     --cs-panel-mix: 22%;
-    --cs-link: #d4d4d8; /* soft white, same family as the landing text */
-    --cs-link-on: #fff;
   }
+  .cs-section .cs-card { --hover: var(--hover-dark); }
 }
 
 .cs-grid {
@@ -42,6 +39,7 @@
 /* --on: 0 resting, 1 hover / keyboard focus */
 .cs-card {
   --on: 0;
+  --hover: var(--hover-light);
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -51,16 +49,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) and (pointer: fine) {
-  .cs-card:hover { --on: 1; --cs-link: var(--cs-link-on); --cs-link-weight: 700; }
+  .cs-card:hover { --on: 1; }
 }
 .cs-card:focus { outline: none; }
-.cs-card:focus-visible { --on: 1; --cs-link: var(--cs-link-on); --cs-link-weight: 700; outline: 2px solid currentColor; outline-offset: 6px; border-radius: 18px; }
+.cs-card:focus-visible { --on: 1; outline: 2px solid currentColor; outline-offset: 6px; border-radius: 12px; }
 
 /* Image: fills the whole tile, shown at its own proportions (never cropped) */
 .cs-panel {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 10px;
   background: color-mix(in srgb, var(--accent) var(--cs-panel-mix), var(--cs-panel-base));
 }
 .cs-frame {
@@ -91,24 +89,14 @@
   line-height: 1.3;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  transition: color var(--cs-time) var(--cs-ease);
+}
+/* hover / focus: the title takes the case study's own color */
+.cs-card:focus-visible .cs-title { color: var(--hover, inherit); }
+@media (hover: hover) and (pointer: fine) {
+  .cs-card:hover .cs-title { color: var(--hover, inherit); }
 }
 .cs-tags { margin-top: 4px; color: var(--cs-muted); font-size: 13px; line-height: 1.45; }
-.cs-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  color: var(--cs-link);
-  transition: color var(--cs-time) var(--cs-ease);
-  font-size: 14px;
-  font-weight: var(--cs-link-weight, 500);
-  line-height: 1.4;
-}
-/* an invisible bold copy reserves the width, so the link doesn't shift when it turns bold */
-.cs-cta-label { display: grid; }
-.cs-cta-label::after { content: attr(data-label) / ""; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
-.cs-arrow path { stroke-width: calc(1.6px + (var(--cs-link-weight, 500) - 500) * 0.004px); }
-.cs-arrow { transform: translateX(calc(var(--on) * var(--cs-move) * 4px)); transition: transform var(--cs-time) var(--cs-ease); }
 
 @media (min-width: 768px) {
   .cs-section { padding: 48px 28px 72px; }

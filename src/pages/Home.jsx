@@ -18,7 +18,7 @@ export default function Home() {
           <PlayHero line1={heroProps.line1} line2={heroProps.line2} />
           <div className="divider" />
           <CaseStudies projects={projects} />
-          <Footer />
+          <Footer bunny />
         </div>
       </div>
     </div>

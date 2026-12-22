@@ -3,20 +3,13 @@ import { motion, useReducedMotion } from "framer-motion";
 import { distance, stagger, transition, viewport } from "../../motion/tokens.js";
 
 // Image-first card: the screenshot sits on a soft tinted panel, then a small
-// eyebrow, the title, the tags as one quiet line, and a text link.
+// eyebrow, the title and the tags as one quiet line. On hover the title takes
+// the case study's own color.
 
 const SIZES = {
   half: "(min-width: 1380px) 560px, (min-width: 768px) 40vw, 90vw",
   full: "(min-width: 1380px) 900px, (min-width: 768px) 70vw, 90vw",
 };
-
-function Arrow() {
-  return (
-    <svg className="cs-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 // image.animatedSrc: optional animated version, used unless Reduce Motion is on.
 function Preview({ image, sizes, hover = false }) {
@@ -48,7 +41,7 @@ function Preview({ image, sizes, hover = false }) {
 }
 
 export default function CaseStudyCard({ project, index = 0 }) {
-  const { title, company, year, link, newTab, accent, tags, image, hoverImage, cta = "View case study" } = project;
+  const { title, company, year, link, newTab, accent, hoverColor, tags, image, hoverImage } = project;
   const span = project.span === "full" ? "full" : "half";
   const tagList = (Array.isArray(tags) ? tags : (tags || "").split(",")).map((t) => t.trim()).filter(Boolean);
   return (
@@ -64,7 +57,7 @@ export default function CaseStudyCard({ project, index = 0 }) {
         to={link}
         {...(newTab ? { target: "_blank", rel: "noopener" } : {})}
         className={`cs-card cs-card--${span}${hoverImage ? "" : " cs-card--lift"}`}
-        style={{ "--accent": accent }}
+        style={{ "--accent": accent, "--hover-light": hoverColor?.light, "--hover-dark": hoverColor?.dark }}
       >
         <div className="cs-panel">
           <div className="cs-frame" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
@@ -76,7 +69,6 @@ export default function CaseStudyCard({ project, index = 0 }) {
           <p className="cs-eyebrow">{[company, year].filter(Boolean).join(" · ")}</p>
           <h2 className="cs-title">{title}</h2>
           {tagList.length ? <p className="cs-tags">{tagList.join(" · ")}</p> : null}
-          <span className="cs-cta"><span className="cs-cta-label" data-label={cta}>{cta}</span><Arrow /></span>
         </div>
       </Link>
     </motion.li>
