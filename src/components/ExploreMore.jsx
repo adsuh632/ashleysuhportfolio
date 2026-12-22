@@ -29,11 +29,11 @@ function useFilmTheme() {
   return theme;
 }
 
-export default function ExploreMore({ heading = "Explore more", projects }) {
+export default function ExploreMore({ heading = "Explore more", projects, wide = false }) {
   const c = useFilmTheme() === "dark" ? DARK : LIGHT;
   return (
     <section
-      className="explore"
+      className={wide ? "explore explore--wide" : "explore"}
       style={{
         background: c.bg,
         "--ex-divider": c.divider,

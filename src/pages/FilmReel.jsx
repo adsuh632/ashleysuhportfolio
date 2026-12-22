@@ -24,7 +24,7 @@ export default function FilmReel() {
       <div className="full">
         <FilmReelBody {...filmProps} {...overrides} style={{ width: "100%" }} />
       </div>
-      <ExploreMore projects={EXPLORE} />
+      <ExploreMore projects={EXPLORE} wide />
       <Footer />
     </div>
   );

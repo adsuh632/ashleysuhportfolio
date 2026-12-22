@@ -90,7 +90,7 @@ I owned the product end to end, from writing the PRD and running user research t
                               lockText: `This project includes work that isn't public yet and requires a four-digit code. If you're a hiring manager or recruiter and would like to see more, email me at {email} to request access.`,
                               lockTitle: `The design process is password-protected`,
                               password: `3123`,
-                              showLock: !0,
+                              showLock: false, // password-protected section removed
                               style: { width: `100%` },
                               themeMode: `auto`,
                               title: `FilmReel: A curator-led home for independent film`,

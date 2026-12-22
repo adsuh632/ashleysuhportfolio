@@ -1,12 +1,12 @@
 /* Elements / Footer — values from the Framer component (oHWy2) */
 .ft {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 50px; padding: 80px 60px; width: 100%; overflow: hidden; position: relative; flex: none;
+  gap: 50px; padding: 80px 20px; width: 100%; overflow: hidden; position: relative; flex: none;
   background-color: var(--token-4408bbc7-5082-4eea-815c-db8a764eb59a, rgb(250, 250, 250));
   color: var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47));
 }
 .ft p { margin: 0; }
-.ft-top { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 208px; width: 100%; }
+.ft-top { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 208px; width: 100%; max-width: 1232px; }
 .ft-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 51px; flex: 1 0 0px; }
 .ft-col { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 41px; width: 100%; }
 .ft-row10 { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 10px; width: 100%; }
@@ -36,8 +36,35 @@
   font-weight: 500; line-height: 1.4; color: rgb(102, 102, 102); position: relative; z-index: 1;
 }
 
-/* landing page: the pixel bunny sits just before the copyright */
-.ft-bunny { display: inline-block; width: 24px; height: 24px; margin-right: 8px; vertical-align: -7px; image-rendering: pixelated; }
+/* Same side padding and 1232px column as the landing page Work grid, so the edges line up */
+@media (min-width: 768px) { .ft:not(.ft--phone) { padding-left: 28px; padding-right: 28px; } }
+@media (min-width: 1024px) { .ft:not(.ft--phone) { padding-left: 40px; padding-right: 40px; } }
+
+/* Bottom row: the hopping bunny above the copyright */
+.ft-bottom { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 1232px; }
+.ft-bottom--phone { width: 330px; max-width: 100%; }
+.ft-lane { position: relative; height: 40px; overflow: hidden; }
+.ft-lane-run { position: absolute; left: 0; bottom: 0; width: 100%; animation: ft-run 18s linear infinite; }
+.ft-lane-face { width: 28px; animation: ft-face 18s step-end infinite; }
+.ft-bunny { display: block; width: 28px; height: 28px; image-rendering: pixelated; animation: ft-hop 0.6s cubic-bezier(0.33, 0, 0.67, 1) infinite; }
+.ft-lane:hover .ft-lane-run, .ft-lane:hover .ft-lane-face, .ft-lane:hover .ft-bunny { animation-play-state: paused; }
+/* across and back; the bunny faces left, so it flips while going right */
+@keyframes ft-run {
+  0%, 2% { transform: translateX(0); }
+  48%, 52% { transform: translateX(calc(100% - 28px)); }
+  98%, 100% { transform: translateX(0); }
+}
+@keyframes ft-face {
+  0% { transform: scaleX(-1); }
+  50% { transform: scaleX(1); }
+}
+@keyframes ft-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-lane-run, .ft-lane-face, .ft-bunny { animation: none; }
+}
 
 /* phone variant */
 .ft--phone { gap: 20px; padding: 60px 30px; }

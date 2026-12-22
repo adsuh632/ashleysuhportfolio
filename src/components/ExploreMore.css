@@ -56,6 +56,10 @@
   .explore-title { font-size: 15px; }
   .explore-sub { font-size: 12px; }
 }
+/* wide: spans the page like the CLAWS / TinuAI case studies (1140px, centered) */
+.explore--wide .explore-inner { max-width: 1140px; }
+@media (min-width: 810px) and (max-width: 1199.98px) { .explore--wide { padding-left: 40px; padding-right: 40px; } }
+
 @media (prefers-reduced-motion: reduce) {
   .explore-card:hover .explore-title-text,
   .explore-card:focus-visible .explore-title-text { transform: none; }

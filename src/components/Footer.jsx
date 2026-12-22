@@ -11,9 +11,18 @@ const EMAIL = "mailto:ashdsuh@gmail.com";
 const LINKEDIN = "https://linkedin.com/in/ashleydsuh";
 const TEXT = "var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47))";
 
-// The pixel bunny from the favicon, shown beside the copyright on the landing page.
-function Bunny() {
-  return <img className="ft-bunny" src="/favicon.svg" width="24" height="24" alt="" />;
+// The pixel bunny from the favicon hops back and forth along the bottom of the footer.
+// CSS only (transform), pauses on hover, sits still with Reduce Motion.
+function BunnyLane() {
+  return (
+    <div className="ft-lane" aria-hidden="true">
+      <div className="ft-lane-run">
+        <div className="ft-lane-face">
+          <img className="ft-bunny" src="/favicon.svg" width="28" height="28" alt="" />
+        </div>
+      </div>
+    </div>
+  );
 }
 
 // Hover on the portrait link: spring scale to 0.9 (Framer whileHover)
@@ -28,7 +37,7 @@ function TextLink({ href, internal, children, newTab }) {
   );
 }
 
-export default function Footer({ bunny = false }) {
+export default function Footer() {
   const bp = useBreakpoint();
 
   if (bp === "phone") {
@@ -52,7 +61,10 @@ export default function Footer({ bunny = false }) {
             </a>
           </div>
         </div>
-        <p className="ft-copy ft-copy--phone">{bunny ? <Bunny /> : null}Copyright © 2026 Ashley Suh</p>
+        <div className="ft-bottom ft-bottom--phone">
+          <BunnyLane />
+          <p className="ft-copy ft-copy--phone">Copyright © 2026 Ashley Suh</p>
+        </div>
       </footer>
     );
   }
@@ -98,7 +110,10 @@ export default function Footer({ bunny = false }) {
           </div>
         </div>
       </div>
-      <p className="ft-copy">{bunny ? <Bunny /> : null}Copyright © 2026 Ashley Suh</p>
+      <div className="ft-bottom">
+        <BunnyLane />
+        <p className="ft-copy">Copyright © 2026 Ashley Suh</p>
+      </div>
     </footer>
   );
 }
