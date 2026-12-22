@@ -36,6 +36,9 @@
   font-weight: 500; line-height: 1.4; color: rgb(102, 102, 102); position: relative; z-index: 1;
 }
 
+/* landing page: the pixel bunny sits just before the copyright */
+.ft-bunny { display: inline-block; width: 24px; height: 24px; margin-right: 8px; vertical-align: -7px; image-rendering: pixelated; }
+
 /* phone variant */
 .ft--phone { gap: 20px; padding: 60px 30px; }
 .ft-phone-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 29px; padding: 40px 0; width: 100%; position: relative; z-index: 1; }

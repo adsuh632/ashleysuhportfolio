@@ -413,11 +413,9 @@
   .gl-qchips li { opacity: 1; transform: none; }
 }
 
-/* Explore more lines up with the case study's reading column, not the page center */
+/* Explore more spans the full case study width, like CLAWS and TinuAI (1140px, centered) */
 .gl-explore { width: 100%; }
 .gl-explore .explore { padding-left: 20px; padding-right: 20px; }
-.gl-explore .explore-inner { max-width: 880px; }
+.gl-explore .explore-inner { max-width: 1140px; }
 @media (min-width: 810px) { .gl-explore .explore { padding-left: 40px; padding-right: 40px; } }
-@media (min-width: 1100px) {
-  .gl-explore .explore-inner { max-width: 1140px; padding-left: 260px; box-sizing: border-box; }
-}
+@media (min-width: 1200px) { .gl-explore .explore { padding-left: 64px; padding-right: 64px; } }

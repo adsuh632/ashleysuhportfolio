@@ -4,7 +4,7 @@ import { css, duration, scale } from "../motion/tokens.js";
 import "./ExploreMore.css";
 
 // "Explore more" block, matching the one at the bottom of the case studies
-// (same divider, heading, 16:10 cards, title/subtitle styles and hover).
+// (same divider, heading, 16:9 cards, title/subtitle styles and hover).
 // Used on FilmReel, so it follows FilmReel's theme rule: the site toggle if set,
 // otherwise the system light/dark setting.
 
@@ -29,11 +29,11 @@ function useFilmTheme() {
   return theme;
 }
 
-export default function ExploreMore({ heading = "Explore more", projects }) {
+export default function ExploreMore({ heading = "Explore more", projects, wide = false }) {
   const c = useFilmTheme() === "dark" ? DARK : LIGHT;
   return (
     <section
-      className="explore"
+      className={wide ? "explore explore--wide" : "explore"}
       style={{
         background: c.bg,
         "--ex-divider": c.divider,

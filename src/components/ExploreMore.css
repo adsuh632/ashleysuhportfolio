@@ -11,7 +11,7 @@
 .explore-grid { display: grid; grid-template-columns: repeat(var(--ex-cols), minmax(0, 1fr)); gap: 16px; }
 
 .explore-card { display: block; text-decoration: none; color: inherit; border-radius: 16px; }
-.explore-media { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--ex-surface); }
+.explore-media { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--ex-surface); }
 .explore-media img {
   display: block; width: 100%; height: 100%; object-fit: cover;
   transition: transform var(--ex-zoom-dur) var(--ex-ease);
@@ -56,6 +56,10 @@
   .explore-title { font-size: 15px; }
   .explore-sub { font-size: 12px; }
 }
+/* wide: spans the page like the CLAWS / TinuAI case studies (1140px, centered) */
+.explore--wide .explore-inner { max-width: 1140px; }
+@media (min-width: 810px) and (max-width: 1199.98px) { .explore--wide { padding-left: 40px; padding-right: 40px; } }
+
 @media (prefers-reduced-motion: reduce) {
   .explore-card:hover .explore-title-text,
   .explore-card:focus-visible .explore-title-text { transform: none; }
