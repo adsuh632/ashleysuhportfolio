@@ -11,7 +11,7 @@ const EMAIL = "mailto:ashdsuh@gmail.com";
 const LINKEDIN = "https://linkedin.com/in/ashleydsuh";
 const TEXT = "var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47))";
 
-// The pixel bunny from the favicon, shown beside the copyright on the landing page.
+// The pixel bunny from the favicon, shown beside the copyright on every page.
 function Bunny() {
   return <img className="ft-bunny" src="/favicon.svg" width="24" height="24" alt="" />;
 }
@@ -28,7 +28,7 @@ function TextLink({ href, internal, children, newTab }) {
   );
 }
 
-export default function Footer({ bunny = false }) {
+export default function Footer({ bunny = true }) {
   const bp = useBreakpoint();
 
   if (bp === "phone") {
