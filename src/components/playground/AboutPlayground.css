@@ -84,13 +84,12 @@
 .apg--clean .apg-frame { border-radius: 10px; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35); }
 
 /* ---------- the "Hover around…" note ---------- */
+/* sits above the playground (never on top of it), arrow pointing down at it */
 .apg .apg-hint {
-  display: flex; align-items: flex-end; gap: 8px; margin-bottom: 20px;
+  display: flex; align-items: flex-start; gap: 8px; margin: 0 0 12px;
   color: var(--apg-muted); font: 400 14px/1.4 "Nunito", ui-rounded, system-ui, sans-serif;
 }
-.apg-hint-arrow { flex: none; margin-bottom: 2px; }
-/* on the desk: right under the iPod, pointing up at it */
-.apg--desk .apg-hint { position: absolute; left: 4%; top: 78%; width: 24%; margin: 0; }
+.apg-hint-arrow { flex: none; margin-top: 6px; transform: scaleY(-1); }
 
 /* ---------- folders on the desk (pictures inside) ---------- */
 .apg .apg-item--folder { z-index: 6; }
@@ -186,7 +185,6 @@
   .apg-canvas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; aspect-ratio: auto; }
   .apg-item { position: relative; left: auto; top: auto; width: auto; }
   .apg-item--ipod { grid-column: 1 / -1; justify-self: center; width: min(70%, 240px); }
-  .apg .apg-hint, .apg--desk .apg-hint { position: static; grid-column: 1 / -1; order: 0; justify-self: center; width: auto; margin: -16px 0 8px; }
   .apg-item:not(.apg-item--ipod):not(.apg-item--inline) .apg-tilt { width: 80%; margin: 0 auto; }
   .apg .apg-item--folder { justify-self: center; width: 58%; margin: 110px 0 0; }
   .apg-item--folder.is-out { margin-bottom: 40px; }

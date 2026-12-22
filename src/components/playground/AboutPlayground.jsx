@@ -235,7 +235,7 @@ function Lightbox({ item, onClose }) {
   );
 }
 
-// A small note with an arrow pointing up at the iPod (on the desk it sits right under it).
+// A small note above the playground, with an arrow pointing down at it.
 function Hint({ text }) {
   return (
     <p className="apg-hint">
@@ -303,6 +303,7 @@ export default function AboutPlayground({ ipod, hint }) {
   return (
     <LayoutGroup>
       <div className={`apg apg--${layout} apg--${style}`}>
+        {hint ? <Hint text={hint} /> : null}
         {layout === "sentence" ? (
           <div className="apg-sentence">
             {SQUARES.map(([x, y, c], i) => <span key={i} className="apg-square" style={{ left: `${x}%`, top: `${y}%`, background: c, "--i": i }} />)}
@@ -341,7 +342,6 @@ export default function AboutPlayground({ ipod, hint }) {
               </svg>
             ) : null}
             <Ipod ipod={ipod} layout={layout} />
-            {hint ? <Hint text={hint} /> : null}
             {layout === "desk" ? FOLDERS.map((f) => <Folder key={f.id} folder={f} openId={openId} onOpen={setOpenId} />) : null}
             {PLAYGROUND.filter((it) => !(layout === "desk" && IN_FOLDER.has(it.id))).map((it) => (
               <Item key={it.id} {...itemProps(it)} dim={layout === "notebook" && tab !== "All" && it.group !== tab} selected={layout === "notebook" && it.id === "matcha"} />
