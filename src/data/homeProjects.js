@@ -4,7 +4,7 @@
 // company     eyebrow text, shown as "COMPANY · YEAR"
 // accent      tile background tint
 // hoverColor  title color on hover: the case study's own color, light and dark mode
-// image       shown whole, never cropped. animatedSrc = optional animated version (still image with Reduce Motion)
+// image       fills a 5:3 tile (cropped to fit). animatedSrc = optional animated version (still image with Reduce Motion)
 // hoverImage  optional second image. Leave null to lift the image instead.
 //             crop = the part to zoom into, in image pixels (keep it 16:9)
 
