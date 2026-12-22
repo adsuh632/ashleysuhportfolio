@@ -55,7 +55,7 @@ export default function Footer() {
               <p className="ft-linktext ft-14"><span className="ft-link">Connect on LinkedIn</span></p>
               <ArrowUpRight color={TEXT} />
             </a>
-            <img className="ft-portrait" src={PORTRAIT} srcSet={PORTRAIT_SET} sizes="137px" alt="" style={{ width: 137, height: 100 }} />
+            <img className="ft-portrait" src={PORTRAIT} srcSet={PORTRAIT_SET} sizes="100px" alt="" style={{ width: 100, height: 100 }} />
             <a className="ft-row5" href={LINKEDIN} target="_blank" rel="noopener">
               <p className="ft-linktext ft-14"><span className="ft-link">More about me</span></p>
               <ArrowUpRight color={TEXT} />
@@ -74,7 +74,7 @@ export default function Footer() {
       <div className="ft-top">
         <div className="ft-nav">
           <div className="ft-col">
-            <div className="ft-row10">
+            <div className="ft-row10 ft-row-end">
               <div className="ft-left">
                 <BunnyLane />
                 <p className="ft-title">So many ideas, so little time…</p>
@@ -95,9 +95,9 @@ export default function Footer() {
                     className="ft-portrait"
                     src={PORTRAIT}
                     srcSet={PORTRAIT_SET}
-                    sizes={tablet ? "174px" : "213px"}
+                    sizes={tablet ? "119px" : "140px"}
                     alt=""
-                    style={tablet ? { width: 174, height: 119 } : { width: 213, height: 140 }}
+                    style={tablet ? { width: 119, height: 119 } : { width: 140, height: 140 }}
                   />
                   <div className="ft-row5 ft-stretch">
                     <p className="ft-linktext ft-16"><span className="ft-link">More about me</span></p>
