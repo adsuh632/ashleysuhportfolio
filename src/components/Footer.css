@@ -39,6 +39,10 @@
 /* Same side padding and column as the landing hero and Work grid, so every edge lines up */
 @media (min-width: 768px) { .ft:not(.ft--phone) { padding-left: 28px; padding-right: 28px; } }
 @media (min-width: 1024px) { .ft:not(.ft--phone) { padding-left: 5%; padding-right: 5%; } }
+/* the text block is centered on the portrait picture (not counting "More about me" under it:
+   10px gap + 22px line) */
+.ft-col > .ft-row10 { align-items: stretch; }
+.ft-col > .ft-row10 > .ft-left { padding-bottom: 32px; }
 /* copyright centered at the bottom */
 .ft .ft-copy { text-align: center; }
 
