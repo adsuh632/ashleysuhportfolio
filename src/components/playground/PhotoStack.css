@@ -26,10 +26,10 @@
 }
 
 /* picture stickers on the corners of the prints */
-.ps-stk--notes { top: 1%; right: 1%; }
+.ps-stk--notes { bottom: -1%; right: 10%; } /* music notes: bottom right (swapped with the cilantro) */
 .ps-stk--globe { top: 40%; right: -5%; }
 .ps-stk--runner { bottom: 1%; left: -4%; }
-.ps-stk--cilantro { bottom: -3%; right: 8%; }
+.ps-stk--cilantro { top: -2%; right: 0; } /* cilantro: top right */
 
 /* a small note under the photos, left-aligned, with an arrow pointing up at them.
    The top margin keeps it below the runner and cilantro stickers on the bottom corners. */
@@ -38,4 +38,4 @@
   display: flex; align-items: flex-end; gap: 8px; margin: 40px 0 0; padding-left: 7%;
   color: #8a8a8a; font: 400 14px/1.4 "Nunito", ui-rounded, system-ui, sans-serif; text-align: left;
 }
-.ps-hint-arrow { flex: none; margin-bottom: 2px; }
+.ps-hint-arrow { flex: none; margin-bottom: 2px; transform: scaleY(-1); }

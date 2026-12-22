@@ -235,15 +235,15 @@ function Lightbox({ item, onClose }) {
   );
 }
 
-// A small note right above the iPod, with an arrow pointing down at it.
+// A small note right above the iPod; the arrow after it curves back with its tip at the text.
 function Hint({ text }) {
   return (
     <p className="apg-hint">
+      {text}
       <svg className="apg-hint-arrow" width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true">
         <path d="M6 28c-3-8 0-17 12-22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <path d="M12 4.5l6.5 1.2-2.6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      {text}
     </p>
   );
 }

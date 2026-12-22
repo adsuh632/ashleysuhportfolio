@@ -1,12 +1,12 @@
 /* Elements / Footer — values from the Framer component (oHWy2) */
 .ft {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 50px; padding: 80px 60px; width: 100%; overflow: hidden; position: relative; flex: none;
+  gap: 50px; padding: 80px 20px; width: 100%; overflow: hidden; position: relative; flex: none;
   background-color: var(--token-4408bbc7-5082-4eea-815c-db8a764eb59a, rgb(250, 250, 250));
   color: var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47));
 }
 .ft p { margin: 0; }
-.ft-top { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 208px; width: 100%; }
+.ft-top { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 208px; width: 100%; max-width: 1600px; }
 .ft-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 51px; flex: 1 0 0px; }
 .ft-col { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 41px; width: 100%; }
 .ft-row10 { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 10px; width: 100%; }
@@ -36,7 +36,17 @@
   font-weight: 500; line-height: 1.4; color: rgb(102, 102, 102); position: relative; z-index: 1;
 }
 
-/* landing page: the pixel bunny sits just before the copyright */
+/* Same side padding and column as the landing hero and Work grid, so every edge lines up */
+@media (min-width: 768px) { .ft:not(.ft--phone) { padding-left: 28px; padding-right: 28px; } }
+@media (min-width: 1024px) { .ft:not(.ft--phone) { padding-left: 5%; padding-right: 5%; } }
+/* the text block is centered on the portrait picture (not counting "More about me" under it:
+   10px gap + 22px line) */
+.ft-col > .ft-row10 { align-items: stretch; }
+.ft-col > .ft-row10 > .ft-left { padding-bottom: 32px; }
+/* copyright centered at the bottom */
+.ft .ft-copy { text-align: center; }
+
+/* the pixel bunny sits just before the copyright */
 .ft-bunny { display: inline-block; width: 24px; height: 24px; margin-right: 8px; vertical-align: -7px; image-rendering: pixelated; }
 
 /* phone variant */
