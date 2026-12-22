@@ -35,10 +35,10 @@ export const SECTIONS = [
 ];
 
 export const META = [
-  { label: "Role", value: ["Product designer and builder", "Solo project"] },
-  { label: "Timeline", value: ["7 days, idea to live app"] },
-  { label: "Tools", value: ["Figma, Notion", "Claude, Claude Code"] },
-  { label: "Built with", value: ["Next.js, Vercel", "Anthropic API, Deepgram"] },
+  { label: "Role", value: ["Product designer", "Builder", "Solo project"] },
+  { label: "Timeline", value: ["7 days", "Idea to live app"] },
+  { label: "Tools", value: ["Figma", "Notion", "Claude", "Claude Code"] },
+  { label: "Built with", value: ["Next.js", "Vercel", "Anthropic API", "Deepgram"] },
 ];
 
 // Signal names, meanings and tag colors, as they appear in the app.

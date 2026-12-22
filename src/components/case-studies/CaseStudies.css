@@ -54,7 +54,7 @@
 .cs-card:focus { outline: none; }
 .cs-card:focus-visible { --on: 1; outline: 2px solid currentColor; outline-offset: 6px; border-radius: 10px; }
 
-/* Image: fills a 5:3 tile (596 x 357 at full width), cropped to fit */
+/* Image: shown whole at its own proportions, never cropped (596 x 335 for 16:9 at full width) */
 .cs-panel {
   position: relative;
   overflow: hidden;
@@ -64,7 +64,6 @@
 .cs-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 5 / 3;
   overflow: hidden;
   transition: transform var(--cs-time) var(--cs-ease);
 }
@@ -86,16 +85,16 @@
   margin-top: 6px;
   font-family: "Inter Display", "Inter", system-ui, sans-serif;
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.3;
   letter-spacing: -0.01em;
   text-wrap: balance;
   transition: color var(--cs-time) var(--cs-ease);
 }
 /* hover / focus: the title takes the case study's own color */
-.cs-card:focus-visible .cs-title { color: var(--hover, inherit); }
+.cs-card:focus-visible .cs-title { color: var(--hover, inherit); font-weight: 500; }
 @media (hover: hover) and (pointer: fine) {
-  .cs-card:hover .cs-title { color: var(--hover, inherit); }
+  .cs-card:hover .cs-title { color: var(--hover, inherit); font-weight: 500; }
 }
 .cs-tags { margin-top: 4px; color: var(--cs-muted); font-size: 13px; line-height: 1.45; }
 

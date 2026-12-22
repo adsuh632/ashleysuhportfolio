@@ -60,7 +60,7 @@ export default function CaseStudyCard({ project, index = 0 }) {
         style={{ "--accent": accent, "--hover-light": hoverColor?.light, "--hover-dark": hoverColor?.dark }}
       >
         <div className="cs-panel">
-          <div className="cs-frame">
+          <div className="cs-frame" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
             <Preview image={image} sizes={SIZES[span]} />
             {hoverImage ? <Preview image={hoverImage} sizes={SIZES[span]} hover /> : null}
           </div>
