@@ -11,7 +11,7 @@ const EMAIL = "mailto:ashdsuh@gmail.com";
 const LINKEDIN = "https://linkedin.com/in/ashleydsuh";
 const TEXT = "var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47))";
 
-// The pixel bunny from the favicon hops back and forth along the bottom of the footer.
+// The pixel bunny from the favicon hops back and forth above the footer's first line.
 // CSS only (transform), pauses on hover, sits still with Reduce Motion.
 function BunnyLane() {
   return (
@@ -44,6 +44,7 @@ export default function Footer() {
     return (
       <footer className="ft ft--phone" data-no-reveal>
         <div className="ft-phone-nav">
+          <BunnyLane />
           <p className="ft-title-phone">So many ideas, so little time…</p>
           <div className="ft-phone-links">
             <div className="ft-row5">
@@ -61,10 +62,7 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="ft-bottom ft-bottom--phone">
-          <BunnyLane />
-          <p className="ft-copy ft-copy--phone">Copyright © 2026 Ashley Suh</p>
-        </div>
+        <p className="ft-copy ft-copy--phone">Copyright © 2026 Ashley Suh</p>
       </footer>
     );
   }
@@ -78,6 +76,7 @@ export default function Footer() {
           <div className="ft-col">
             <div className="ft-row10">
               <div className="ft-left">
+                <BunnyLane />
                 <p className="ft-title">So many ideas, so little time…</p>
                 <div className="ft-links">
                   <div className="ft-row5">
@@ -110,10 +109,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="ft-bottom">
-        <BunnyLane />
-        <p className="ft-copy">Copyright © 2026 Ashley Suh</p>
-      </div>
+      <p className="ft-copy">Copyright © 2026 Ashley Suh</p>
     </footer>
   );
 }

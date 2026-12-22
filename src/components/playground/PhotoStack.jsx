@@ -34,6 +34,15 @@ export default function PhotoStack({ photos }) {
   };
 
   return (
+    <div className="ps-wrap">
+      <p className="ps-hint">
+        {/* a little hand-drawn arrow pointing down at the photos */}
+        <svg className="ps-hint-arrow" width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true">
+          <path d="M6 28c-3-8 0-17 12-22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M12 4.5l6.5 1.2-2.6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        Click the photos to flip through them
+      </p>
     <div className="ps">
       <button
         type="button"
@@ -64,19 +73,12 @@ export default function PhotoStack({ photos }) {
           );
         })}
       </button>
-      <p className="ps-hint">
-        {/* a little hand-drawn arrow pointing up at the photos */}
-        <svg className="ps-hint-arrow" width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true">
-          <path d="M6 28c-3-8 0-17 12-22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M12 4.5l6.5 1.2-2.6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        Click the photos to flip through them
-      </p>
       <img className="ps-clip" src="/images/about/about-paperclip.webp" width="147" height="400" alt="" aria-hidden="true" />
       <Sticker name="notes" className="ps-stk ps-stk--notes" height="clamp(40px, 4.2vw, 60px)" tilt={10} delay={0.2} />
       <Sticker name="globe" className="ps-stk ps-stk--globe" height="clamp(70px, 7.6vw, 108px)" tilt={6} delay={0.3} />
       <Sticker name="runner" className="ps-stk ps-stk--runner" height="clamp(68px, 7.2vw, 102px)" tilt={-6} delay={0.4} />
       <Sticker name="cilantro" className="ps-stk ps-stk--cilantro" height="clamp(58px, 6.2vw, 88px)" tilt={8} delay={0.5} />
+    </div>
     </div>
   );
 }

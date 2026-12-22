@@ -235,7 +235,7 @@ function Lightbox({ item, onClose }) {
   );
 }
 
-// A small note above the playground, with an arrow pointing down at it.
+// A small note right above the iPod, with an arrow pointing down at it.
 function Hint({ text }) {
   return (
     <p className="apg-hint">
@@ -265,12 +265,13 @@ function Options({ layout, style, set }) {
   );
 }
 
-function Ipod({ ipod, layout }) {
+function Ipod({ ipod, layout, hint }) {
   const reduce = useReducedMotion();
   const map = FREEFORM[layout];
   const style = map ? place(map, "ipod", IPOD_RATIO) : { "--r": "0deg" };
   return (
     <motion.div layout="position" className="apg-item apg-item--ipod" style={style} transition={{ layout: { duration: reduce ? 0 : 0.7, ease: ease.out } }}>
+      {hint ? <Hint text={hint} /> : null}
       <div className="apg-tilt apg-tilt--ipod">
         <div className="pg-ipod">{ipod}</div>
       </div>
@@ -303,7 +304,6 @@ export default function AboutPlayground({ ipod, hint }) {
   return (
     <LayoutGroup>
       <div className={`apg apg--${layout} apg--${style}`}>
-        {hint ? <Hint text={hint} /> : null}
         {layout === "sentence" ? (
           <div className="apg-sentence">
             {SQUARES.map(([x, y, c], i) => <span key={i} className="apg-square" style={{ left: `${x}%`, top: `${y}%`, background: c, "--i": i }} />)}
@@ -318,7 +318,7 @@ export default function AboutPlayground({ ipod, hint }) {
                 ),
               )}
             </p>
-            <Ipod ipod={ipod} layout={layout} />
+            <Ipod ipod={ipod} layout={layout} hint={hint} />
           </div>
         ) : (
           <div className="apg-canvas">
@@ -341,7 +341,7 @@ export default function AboutPlayground({ ipod, hint }) {
                 })}
               </svg>
             ) : null}
-            <Ipod ipod={ipod} layout={layout} />
+            <Ipod ipod={ipod} layout={layout} hint={hint} />
             {layout === "desk" ? FOLDERS.map((f) => <Folder key={f.id} folder={f} openId={openId} onOpen={setOpenId} />) : null}
             {PLAYGROUND.filter((it) => !(layout === "desk" && IN_FOLDER.has(it.id))).map((it) => (
               <Item key={it.id} {...itemProps(it)} dim={layout === "notebook" && tab !== "All" && it.group !== tab} selected={layout === "notebook" && it.id === "matcha"} />
