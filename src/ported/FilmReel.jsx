@@ -227,7 +227,7 @@ function B(e) {
                 lineHeight: 1.12,
                 letterSpacing: `-0.02em`,
                 margin: 0,
-                color: C.text,
+                color: C.title || C.text,
                 whiteSpace: k ? `normal` : `pre-line`,
                 maxWidth: 720,
               },

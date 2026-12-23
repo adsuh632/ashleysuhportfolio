@@ -15,6 +15,7 @@ export default {
                                 muted: `rgb(142, 142, 147)`,
                                 success: `rgb(68, 179, 201)`,
                                 text: `rgb(245, 245, 247)`,
+                                title: `rgb(68, 179, 201)`,
                               },
                               details: [
                                 {
@@ -86,6 +87,7 @@ I owned the product end to end, from writing the PRD and running user research t
                                 muted: `rgb(138, 139, 145)`,
                                 success: `rgb(2, 131, 131)`,
                                 text: `rgb(29, 29, 31)`,
+                                title: `rgb(2, 131, 131)`,
                               },
                               lockText: `This project includes work that isn't public yet and requires a four-digit code. If you're a hiring manager or recruiter and would like to see more, email me at {email} to request access.`,
                               lockTitle: `The design process is password-protected`,

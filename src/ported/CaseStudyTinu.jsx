@@ -81,7 +81,7 @@ function ye(e) {
       surface: t.surface,
       border: t.border,
     },
-    titleColor: t.heading,
+    titleColor: t.title || t.heading,
     headingColor: t.heading,
     subheadingColor: t.heading,
     quoteColor: t.heading,
