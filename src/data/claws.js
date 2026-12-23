@@ -1489,7 +1489,7 @@ Third item`,
                                     {
                                       id: `default-item-2`,
                                       label: `Timeline`,
-                                      value: `Sep 2025 – 2026`,
+                                      value: `Sep 2025 - Present`,
                                     },
                                     {
                                       id: `default-item-3`,
