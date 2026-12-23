@@ -81,7 +81,7 @@ function we(e) {
       surface: t.surface,
       border: t.border,
     },
-    titleColor: t.heading,
+    titleColor: t.title || t.heading,
     headingColor: t.heading,
     subheadingColor: t.heading,
     quoteColor: t.heading,
@@ -2833,7 +2833,7 @@ UIA ingress and egress | A shortened subtask menu that shows only the current ta
           defaultValue: [
             { label: `Role`, value: `UX Designer (PR Dashboard)` },
             { label: `Organization`, value: `CLAWS @ UMich` },
-            { label: `Timeline`, value: `Sep 2025 – 2026` },
+            { label: `Timeline`, value: `Sep 2025 - Present` },
             { label: `Tools`, value: `Figma, Unity, HoloLens 2` },
           ],
         },

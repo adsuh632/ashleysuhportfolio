@@ -100,7 +100,7 @@
 /* Type */
 .gl-meta-label, .gl-caption { color: var(--gl-body); font-size: 13px; line-height: 1.4; }
 .gl-eyebrow { color: var(--gl-eyebrow); font-size: 13px; line-height: 1.4; }
-.gl-h1 { margin-top: 10px; font-size: 30px; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.gl-h1 { margin-top: 10px; color: var(--gl-accent); font-size: 30px; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 .gl-h2 { margin-top: 8px; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
 .gl-h3 { font-size: 17px; font-weight: 400; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
 .gl-h4 { font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: var(--gl-ink); }
