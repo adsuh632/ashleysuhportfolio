@@ -3,8 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { distance, stagger, transition, viewport } from "../../motion/tokens.js";
 
 // Image-first card: the screenshot sits on a soft tinted panel, then a small
-// eyebrow, the title and the tags as one quiet line. On hover the title takes
-// the case study's own color.
+// eyebrow, the title in the case study's own color, and the tags as one quiet line.
 
 const SIZES = {
   half: "(min-width: 1780px) 780px, (min-width: 768px) 45vw, 90vw",
@@ -41,7 +40,7 @@ function Preview({ image, sizes, hover = false }) {
 }
 
 export default function CaseStudyCard({ project, index = 0 }) {
-  const { title, company, year, link, newTab, accent, hoverColor, tags, image, hoverImage } = project;
+  const { title, company, year, link, newTab, accent, titleColor, tags, image, hoverImage } = project;
   const span = project.span === "full" ? "full" : "half";
   const tagList = (Array.isArray(tags) ? tags : (tags || "").split(",")).map((t) => t.trim()).filter(Boolean);
   return (
@@ -57,7 +56,7 @@ export default function CaseStudyCard({ project, index = 0 }) {
         to={link}
         {...(newTab ? { target: "_blank", rel: "noopener" } : {})}
         className={`cs-card cs-card--${span}${hoverImage ? "" : " cs-card--lift"}`}
-        style={{ "--accent": accent, "--hover-light": hoverColor?.light, "--hover-dark": hoverColor?.dark }}
+        style={{ "--accent": accent, "--title-light": titleColor?.light, "--title-dark": titleColor?.dark }}
       >
         <div className="cs-panel">
           <div className="cs-frame" style={{ aspectRatio: `${image.width} / ${image.height}` }}>

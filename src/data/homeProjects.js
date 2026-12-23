@@ -3,7 +3,7 @@
 // span        "half" or "full" (full = whole row from 768px up)
 // company     eyebrow text, shown as "COMPANY · YEAR"
 // accent      tile background tint
-// hoverColor  title color on hover: the case study's own color, light and dark mode
+// titleColor  title color: the case study's own color, light and dark mode
 // image       shown whole, never cropped. animatedSrc = optional animated version (still image with Reduce Motion)
 // hoverImage  optional second image. Leave null to lift the image instead.
 //             crop = the part to zoom into, in image pixels (keep it 16:9)
@@ -19,7 +19,7 @@ const projects = [
     company: "CLAWS",
     span: "half",
     accent: "#f2631c",
-    hoverColor: { light: "rgb(196, 40, 48)", dark: "rgb(245, 125, 125)" },
+    titleColor: { light: "rgb(196, 40, 48)", dark: "rgb(245, 125, 125)" },
     image: {
       src: "/images/tci0tetPHiIPUGUX7CcDdJiCpHk.avif",
       srcSet:
@@ -39,7 +39,7 @@ const projects = [
     company: "TinuAI",
     span: "half",
     accent: "#2d6cdf",
-    hoverColor: { light: "rgb(37, 96, 205)", dark: "rgb(96, 145, 240)" },
+    titleColor: { light: "rgb(37, 96, 205)", dark: "rgb(96, 145, 240)" },
     image: {
       src: "/images/qRmVWDJI2Rs1PP11we3TiYpMe4.avif",
       srcSet:
@@ -59,7 +59,7 @@ const projects = [
     company: "Glinted",
     span: "half",
     accent: "#8cc63f",
-    hoverColor: { light: "#2f7d32", dark: "#a6dc6c" },
+    titleColor: { light: "#2f7d32", dark: "#a6dc6c" },
     image: {
       src: "/images/glinted/card-demo-poster.webp",
       animatedSrc: "/images/glinted/card-demo.webp", // the demo recording from the end of the case study
@@ -78,7 +78,7 @@ const projects = [
     company: "4um",
     span: "half",
     accent: "#2f8f9d",
-    hoverColor: { light: "rgb(2, 131, 131)", dark: "rgb(68, 179, 201)" },
+    titleColor: { light: "rgb(2, 131, 131)", dark: "rgb(68, 179, 201)" },
     image: {
       src: "/images/FxmLrjjA61CbHoJI5ZI15GQcY0.avif",
       srcSet:
