@@ -46,10 +46,10 @@ export default function Footer({ bunny = true }) {
               <ArrowUpRight color={TEXT} />
             </a>
             <img className="ft-portrait" src={PORTRAIT} srcSet={PORTRAIT_SET} sizes="137px" alt="" style={{ width: 137, height: 100 }} />
-            <a className="ft-row5" href={LINKEDIN} target="_blank" rel="noopener">
+            <Link className="ft-row5" to="/aboutme/">
               <p className="ft-linktext ft-14"><span className="ft-link">More about me</span></p>
               <ArrowUpRight color={TEXT} />
-            </a>
+            </Link>
           </div>
         </div>
         <p className="ft-copy ft-copy--phone">{bunny ? <Bunny /> : null}Copyright © 2026 Ashley Suh</p>
@@ -78,7 +78,7 @@ export default function Footer({ bunny = true }) {
                   </div>
                 </div>
               </div>
-              <Link to="/resume/" className="ft-portrait-link">
+              <Link to="/aboutme/" className="ft-portrait-link">
                 <motion.div className="ft-portrait-wrap" whileHover={hoverScale}>
                   <img
                     className="ft-portrait"
