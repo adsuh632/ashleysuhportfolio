@@ -272,24 +272,22 @@
 .cl .cl-cockpits .cl-pic { margin-top: 0; }
 .cl .cl-cockpits img { aspect-ratio: 4 / 3; object-fit: cover; }
 @media (min-width: 640px) { .cl-cockpits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.cl-steps, .cl-steps ol { display: grid; gap: 20px; }
-.cl-steps { margin-top: 24px; }
-.cl-steps li { padding-left: 16px; border-left: 2px solid var(--gl-accent); }
-.cl .cl-steps button { display: grid; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: var(--gl-ink); text-align: left; cursor: pointer; }
-.cl-steps-num { color: var(--gl-accent); font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
-.cl-steps-title { font-size: 17px; line-height: 1.3; }
-.cl .cl-steps .gl-small { margin-top: 8px; } .cl-steps strong { color: var(--gl-ink); font-weight: 500; }
-@media (min-width: 810px) {
-  .cl-steps { gap: 24px; }
-  /* Tall enough for the longest line, so opening one never moves the page */
-  .cl-steps ol { display: flex; gap: 16px; min-height: 176px; }
-  .cl-steps ol + ol { min-height: 124px; }
-  .cl-steps li { flex: 1 1 0; min-width: 0; border-left-color: var(--gl-line); transition: flex-grow 350ms var(--gl-ease), border-color 200ms ease; }
-  .cl-steps li.is-on { flex-grow: 2; border-left-color: var(--gl-accent); }
-  .cl-steps li:not(.is-on) .cl-steps-num { opacity: 0.55; } .cl-steps li:not(.is-on) .cl-steps-title { color: var(--gl-body); }
-  .cl-steps li:not(.is-on) p { display: none; }
+/* NASA's three levels: the required ones fill the largest card */
+.cl-levels { display: grid; gap: 12px; margin-top: 24px; }
+.cl-levels section { padding: 22px; border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--gl-line); }
+.cl-levels section:first-child { background: var(--gl-surface); box-shadow: none; }
+.cl .cl-levels h4 { display: flex; align-items: baseline; gap: 10px; color: var(--gl-body); font-size: 14px; font-weight: 400; }
+.cl-levels b { color: var(--gl-accent); font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.cl-levels section:first-child b { font-size: 34px; }
+.cl-levels ul { display: grid; gap: 10px 20px; margin-top: 16px; }
+.cl-levels li { display: flex; align-items: flex-start; gap: 10px; color: var(--gl-ink); font-size: 15px; line-height: 1.35; }
+.cl-levels svg { flex: none; margin-top: 1px; color: var(--gl-accent); }
+@media (min-width: 640px) { .cl-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-levels section:first-child { grid-column: 1 / -1; } .cl-levels section:first-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .cl-levels { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+  .cl-levels section:first-child { grid-column: 1; grid-row: 1 / span 2; }
+  .cl-levels section:first-child ul { row-gap: 18px; margin-top: 24px; }
 }
-@media (min-width: 810px) and (max-width: 999px) { .cl-steps ol:first-child { min-height: 216px; } }
 .cl .cl-panels { margin-top: 20px; }
 .cl .cl-panels img { padding: 24px; border: 0; background: #f0f0f1; }
 .cl-paper { padding: 0 20px 20px; } .cl-paper img { display: block; width: 100%; height: auto; border-radius: 12px; }
@@ -327,6 +325,6 @@
   .vo-ring, .vo-item, .vo-glow, .vo-glints i, .vo-core::after { animation: none; }
   .cl .cl-asks button, .cl .cl-asks button.is-active svg, .cl-note { animation: none; transition: none; }
   .vo-ring { transform: translate(-50%, -50%) rotate(var(--a, 0deg)); }
-  .cl-steps li, .cl-more-art img, .cl-more-cue { transition: none; }
+  .cl-more-art img, .cl-more-cue { transition: none; }
   .cl-bar, .ld-move { animation: none; }
 }

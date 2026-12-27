@@ -58,15 +58,12 @@ export const OUTCOMES = [
   { big: "NASA", title: "Presented in Houston", body: "I designed the rover dashboard and worked with the AI and Web teams on bringing in live telemetry." },
 ];
 
-// NASA's SUITS requirements for the rover, as on the first version of this page. The first one is the core requirement.
+// NASA's rover requirements, section 4a of the 2025-26 SUITS mission description, shortened.
+// Turnaround estimates come from its rover scenario, in the same "should" wording.
 export const REQUIREMENTS = [
-  { t: "Live 2D map", d: "Crew locations and paths, the LTV search radius and pattern, shared points of interest, cautions and warnings, and mission timers in HH:MM:SS." },
-  { t: "Rover control", d: "Drive the rover in the virtual DUST environment." },
-  { t: "Spacesuit telemetry", d: "Suit state and crew biomedical data." },
-  { t: "LTV telemetry", d: "Beacon data from the lost vehicle." },
-  { t: "Task procedures", d: "Every procedure easy to reach." },
-  { t: "Autonomous navigation", d: "Best path, obstacles, speed and heading." },
-  { t: "Resource use", d: "Life support, power predictions and AI status updates." },
+  { level: "Shall", means: "Required", items: ["Live 2D map", "LTV search area and pattern", "Pins shared with the crew outside", "LTV beacon data", "Rover control in DUST", "Best path, avoiding obstacles", "Rover speed, angle and heading", "Spacesuit status", "Life support and power, with predictions", "Warnings for out-of-range readings", "Task procedures", "Mission timer"] },
+  { level: "Should", means: "Second priority", items: ["AI suggests steps for each warning", "Turnaround point estimates"] },
+  { level: "May", means: "Stretch goals", items: ["Crew health data", "Live crew locations", "Crew paths, planned and traveled"] },
 ];
 
 export const RESEARCH = [

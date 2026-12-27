@@ -1,11 +1,10 @@
 import {
-  MEDIA, META, NOW, PICS, RESEARCH, SECTIONS, VERSIONS,
+  MEDIA, META, NOW, PICS, REQUIREMENTS, RESEARCH, SECTIONS, VERSIONS,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
-import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard, Requirements } from "./demos.jsx";
+import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard } from "./demos.jsx";
 import { LearnedDrawings } from "./Learned.jsx";
-import Slot from "./Slot.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
@@ -28,6 +27,8 @@ function Pic({ media, alt, caption, className = "" }) {
     </figure>
   );
 }
+
+const Check = () => <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 const NOW_ICONS = {
   list: "M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11",
@@ -111,10 +112,19 @@ export default function ClawsCaseStudy() {
 
             <h3 className="gl-h3 cl-sub">What the PR had to support</h3>
             <p className="gl-body">
-              NASA&apos;s SUITS requirements define what&apos;s required for a minimum viable product (&quot;shall&quot;), what&apos;s a secondary
-              priority (&quot;should&quot;), and what&apos;s a stretch goal (&quot;may&quot;). The PR interface had to cover:
+              NASA&apos;s SUITS requirements come in three levels. Our proposal put several of them on one 2D map: crew locations, routes,
+              LTV signals, waypoints and mission time.
             </p>
-            <Slot id="requirements"><Requirements /></Slot>
+            <div className="cl-levels">
+              {REQUIREMENTS.map((g) => (
+                <section key={g.level}>
+                  <h4><b>{g.level}</b> {g.means}</h4>
+                  <ul>
+                    {g.items.map((t) => <li key={t}><Check />{t}</li>)}
+                  </ul>
+                </section>
+              ))}
+            </div>
 
             <h3 className="gl-h3 cl-sub">Nine questions a crew member asks</h3>
             <p className="gl-body">
@@ -222,7 +232,6 @@ export default function ClawsCaseStudy() {
               <Pic media={PICS.hud} alt="HoloLens view of UIA ingress, with the HUD bar on top, the task menu on the left and a line to the matching switch" caption="HUD overlay and shortened subtask menu during UIA ingress" />
             </div>
           </section>
-          <Slot id="reset" />
         </article>
       </div>
     </div>

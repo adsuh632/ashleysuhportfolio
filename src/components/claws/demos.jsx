@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useZoom } from "../Lightbox.jsx";
 import { Anim } from "../glinted/parts.jsx";
-import { CORVUS, DECISIONS, LOWFI, MEDIA, OUTCOMES, PICS, QUESTIONS, REQUIREMENTS } from "../../data/clawsRedesign.js";
+import { CORVUS, DECISIONS, LOWFI, MEDIA, OUTCOMES, PICS, QUESTIONS } from "../../data/clawsRedesign.js";
 
 // Arrow keys, Home and End move between tabs, as screen reader users expect.
 function useTabKeys(count, setIndex) {
@@ -153,31 +153,6 @@ function useSlides(times) {
 }
 
 const PlayButton = ({ s }) => (s.reduce ? null : <button type="button" className="cl-play" onClick={s.toggle}>{s.playing ? "Pause" : "Play"}</button>);
-
-// NASA's requirements as numbered columns, in two rows. The open one shows its line; on phones they are all open.
-export function Requirements() {
-  const [i, setI] = useState(0);
-  return (
-    <div className="cl-steps">
-      {[[0, 4], [4, 7]].map(([from, to]) => (
-        <ol key={from} start={from + 1}>
-          {REQUIREMENTS.slice(from, to).map((x, k) => {
-            const n = from + k;
-            return (
-              <li key={x.t} className={n === i ? "is-on" : ""} onPointerEnter={(e) => { if (e.pointerType === "mouse") setI(n); }}>
-                <button type="button" aria-expanded={n === i} onClick={() => setI(n)} onFocus={() => setI(n)}>
-                  <span className="cl-steps-num" aria-hidden="true">0{n + 1}</span>
-                  <span className="cl-steps-title">{x.t}</span>
-                </button>
-                <p className="gl-small">{n === 0 ? <strong>Core requirement. </strong> : null}{x.d}</p>
-              </li>
-            );
-          })}
-        </ol>
-      ))}
-    </div>
-  );
-}
 
 // The four features, laid out like Glinted's: text beside its own walkthrough, alternating sides.
 export function Decisions() {
