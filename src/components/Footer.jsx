@@ -9,6 +9,7 @@ const PORTRAIT_SET =
   "/images/4kGtKswWVxeUn5jZqbY1ioQrUSA-512.avif 512w,/images/4kGtKswWVxeUn5jZqbY1ioQrUSA.webp 800w";
 const EMAIL = "mailto:ashdsuh@gmail.com";
 const LINKEDIN = "https://linkedin.com/in/ashleydsuh";
+const GITHUB = "https://github.com/adsuh632";
 const TEXT = "var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47))";
 
 // The pixel bunny from the favicon, shown beside the copyright on every page.
@@ -45,6 +46,10 @@ export default function Footer({ bunny = true }) {
               <p className="ft-linktext ft-14"><span className="ft-link">Connect on LinkedIn</span></p>
               <ArrowUpRight color={TEXT} />
             </a>
+            <a className="ft-row5" href={GITHUB} target="_blank" rel="noopener">
+              <p className="ft-linktext ft-14"><span className="ft-link">See my GitHub</span></p>
+              <ArrowUpRight color={TEXT} />
+            </a>
             <img className="ft-portrait" src={PORTRAIT} srcSet={PORTRAIT_SET} sizes="137px" alt="" style={{ width: 137, height: 100 }} />
             <Link className="ft-row5" to="/aboutme/">
               <p className="ft-linktext ft-14"><span className="ft-link">More about me</span></p>
@@ -74,6 +79,10 @@ export default function Footer({ bunny = true }) {
                   </div>
                   <div className="ft-row10 ft-center">
                     <p className={`ft-linktext ${linkSize}`}><TextLink href={LINKEDIN} newTab>Connect on LinkedIn</TextLink></p>
+                    <ArrowUpRight color={TEXT} />
+                  </div>
+                  <div className="ft-row10 ft-center">
+                    <p className={`ft-linktext ${linkSize}`}><TextLink href={GITHUB} newTab>See my GitHub</TextLink></p>
                     <ArrowUpRight color={TEXT} />
                   </div>
                 </div>

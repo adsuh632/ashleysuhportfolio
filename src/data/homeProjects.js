@@ -28,10 +28,10 @@ const projects = [
       height: 1152,
     },
     hoverImage: {
-      src: "/images/claws/card-hover.webp", // the oxygen alert, zoomed in
-      srcSet: "/images/claws/card-hover-1024.webp 1024w,/images/claws/card-hover.webp 2048w",
-      width: 2048,
-      height: 1152,
+      src: "/images/claws/card-hover.webp", // zoomed into the dashboard: the route and Corvus asking first
+      srcSet: "/images/claws/card-hover-1024.webp 1024w,/images/claws/card-hover.webp 1900w",
+      width: 1900,
+      height: 1069,
     },
   },
   {

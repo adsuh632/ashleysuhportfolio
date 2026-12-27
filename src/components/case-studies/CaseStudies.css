@@ -111,9 +111,7 @@
 @media (min-width: 1024px) {
   .cs-section { padding: 56px 5% 96px; }
   .cs-grid { gap: 64px 40px; }
-  .cs-eyebrow { font-size: 13px; }
-  .cs-title { margin-top: 8px; font-size: 24px; }
-  .cs-tags { margin-top: 6px; font-size: 14px; }
+  .cs-title { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-section { --cs-move: 0; }
