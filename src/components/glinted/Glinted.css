@@ -372,13 +372,15 @@
 .gl-status { display: grid; gap: 12px; }
 @media (min-width: 810px) { .gl-status { grid-template-columns: 1.2fr 1fr 1fr; } }
 .gl-status > li { padding: 22px; border: 1px solid var(--gl-card-line); border-radius: 16px; background: var(--gl-card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); }
-.gl-status > li:first-child { border-color: color-mix(in srgb, var(--gl-accent) 30%, transparent); background: linear-gradient(180deg, var(--gl-tint), var(--gl-card) 70%); }
+.gl-status > li:first-child { border-color: color-mix(in srgb, var(--gl-accent) 30%, transparent); background: linear-gradient(180deg, var(--gl-now-top), var(--gl-card) 85%); --gl-now-top: color-mix(in srgb, #b6f0a0 18%, var(--gl-card)); }
 .gl-status ul { display: grid; gap: 14px; margin-top: 16px; }
-.gl-stage { display: inline-block; margin-bottom: 10px; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.gl-stage { display: inline-block; margin-bottom: 10px; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; box-shadow: var(--gl-stage-shade);
+  /* soft 3D shading: light from above, darker lower edge, small shadow below */
+  --gl-stage-shade: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6), inset 0 -3px 4px -1px rgba(0, 0, 0, 0.18), 0 1px 1px rgba(0, 0, 0, 0.08), 0 3px 6px -2px rgba(0, 0, 0, 0.22); }
 .gl-stage--now { background: var(--gl-tint); color: var(--gl-accent); }
 .gl-stage--next { background: color-mix(in srgb, #5cc2ff 16%, transparent); color: #1d7fb8; }
 .gl-stage--later { background: color-mix(in srgb, #8b5cf6 14%, transparent); color: #7444d6; }
-@media (prefers-color-scheme: dark) { .gl .gl-stage--next { color: #7fd0ff; } .gl .gl-stage--later { color: #b9a0ff; } }
+@media (prefers-color-scheme: dark) { .gl .gl-status > li:first-child { background: linear-gradient(180deg, var(--gl-tint), var(--gl-card) 70%); } .gl .gl-stage { --gl-stage-shade: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.28), inset 0 -3px 4px -1px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3), 0 3px 6px -2px rgba(0, 0, 0, 0.6); } .gl .gl-stage--next { color: #7fd0ff; } .gl .gl-stage--later { color: #b9a0ff; } }
 
 /* Reflection: three takeaways side by side, each led by a large statement */
 .gl-learned { display: grid; gap: 32px; }
