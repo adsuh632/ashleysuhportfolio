@@ -104,7 +104,7 @@
 }
 .cl-outcome { margin-top: 20px !important; padding-left: 16px; border-left: 2px solid var(--gl-accent); color: var(--gl-ink) !important; }
 
-.cl .cl-features { gap: 64px; margin-top: 56px; }
+.cl .cl-features { gap: 40px; margin-top: 40px; }
 .cl-feature .gl-body { margin-bottom: 20px; }
 
 /* Big numbers beside each design decision */
@@ -207,15 +207,36 @@
 .cl-hold-title { font-size: 18px; font-weight: 500; }
 .cl-hold-note { margin-top: 6px !important; color: #b9c3cc; font-size: 14px; line-height: 1.5; }
 
-/* Now: one color and one close-up per part of the AR work */
-.cl-now { display: grid; gap: 16px; margin-top: 24px; }
-.cl-now li { --c: #3d63d8; overflow: hidden; border-radius: 18px; background: color-mix(in srgb, var(--c) 11%, var(--gl-card)); border-top: 4px solid var(--c); }
+/* Now: the HUD beside its three parts, one color each */
+.cl-hud { display: grid; gap: 16px; margin-top: 28px; }
+.cl .cl-hud .cl-pic { margin-top: 0; }
+.cl-now { display: grid; gap: 10px; align-content: start; }
+.cl-now li { --c: #3d63d8; padding: 14px 16px 16px; border-radius: 14px; border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 11%, var(--gl-card)); }
 .cl-now .cl-now--overlay { --c: #7a4fd0; }
 .cl-now .cl-now--uia { --c: #0e8f8a; }
-.cl-now img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-.cl-now li > div { padding: 16px 18px 20px; }
-.cl-now .gl-small { margin-top: 6px; }
-@media (min-width: 810px) { .cl-now { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cl-now .gl-small { margin-top: 4px; }
+@media (min-width: 810px) { .cl-hud { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; } }
+
+/* Shorter layouts */
+.cl-trio { display: grid; gap: 14px; margin-top: 20px; }
+.cl .cl-trio .cl-pic { margin-top: 0; }
+.cl-trio img { aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 640px) { .cl-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cl .cl-peek .cl-pic { margin-top: 16px; }
+.cl .cl-peek img { height: 220px; object-fit: cover; object-position: top; }
+.cl-more { margin-top: 24px; border-top: 1px solid var(--gl-line); border-bottom: 1px solid var(--gl-line); }
+.cl-more summary { padding: 16px 0; color: var(--gl-ink); font-size: 15px; font-weight: 500; cursor: pointer; }
+.cl-more summary:focus-visible { outline: 2px solid var(--gl-accent); outline-offset: 2px; }
+.cl-more .cl-lowfi { padding: 8px 0 28px; }
+.cl-next { display: grid; gap: 20px; margin-top: 32px; }
+.cl .cl-next .cl-pic { margin-top: 0; }
+@media (min-width: 810px) {
+  .cl-next { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .cl .cl-features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  .cl-feature { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 8px; }
+  .cl .cl-feature .gl-body { margin: 0 0 8px; }
+  .cl .cl-feature .gl-panel { padding: 10px; border-radius: 16px; }
+}
 
 /* Results from the official project */
 .cl-wins { display: grid; gap: 14px; margin-top: 24px; }
@@ -226,18 +247,17 @@
 .cl-wins .gl-small { margin-top: 6px; }
 @media (min-width: 810px) { .cl-wins { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* Team lead feedback: what it looked like before and after */
-.cl-why { display: grid; gap: 16px; margin-top: 32px; }
-.cl-why li { display: grid; gap: 18px; padding: 18px; border-radius: 20px; background: var(--gl-surface); }
-.cl-why-said { margin: 6px 0 8px; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
-.cl-why-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.cl-why figure { position: relative; min-width: 0; }
+/* Team lead feedback: before and after */
+.cl-why { margin-top: 28px; }
+.cl-why-panel { margin-top: 16px; padding: 14px; border-radius: 20px; background: var(--gl-surface); }
+.cl-why-pair { display: grid; gap: 18px; }
 .cl-why img { display: block; width: 100%; height: auto; border: 1px solid #2c2e33; border-radius: 10px; }
 .cl-why .is-before img { filter: saturate(0.55) brightness(0.82); }
-.cl-why .is-after img { border-color: var(--gl-progress); box-shadow: 0 0 0 1px var(--gl-progress), 0 12px 28px -14px rgba(0, 0, 0, 0.5); }
-.cl-why figcaption { margin-top: 8px; color: var(--gl-body); font-size: 13px; }
-.cl-why .is-after figcaption { color: var(--gl-accent); font-weight: 500; }
-@media (min-width: 810px) { .cl-why li { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: 24px; align-items: center; padding: 22px; } }
+.cl-why .is-after img { border-color: var(--gl-progress); box-shadow: 0 0 0 1px var(--gl-progress); }
+.cl-why figcaption { display: grid; gap: 2px; margin-top: 12px; }
+.cl-why-label { color: var(--gl-body); font-size: 13px; }
+.cl-why .is-after .cl-why-label { color: var(--gl-accent); font-weight: 500; }
+@media (min-width: 640px) { .cl-why-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-why-panel { padding: 20px; } }
 
 /* Corvus header */
 .cl-corvus-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; padding: 14px 8px 26px; }

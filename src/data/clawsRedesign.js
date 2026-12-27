@@ -22,8 +22,6 @@ export const PICS = {
   structure: pic("structure", 1345, 670),
   whiteboard: pic("whiteboard", 756, 555),
   rig: pic("rig", 804, 392),
-  arizona: pic("roverArizona1", 614, 410),
-  jaxa: pic("roverJaxa1", 560, 421),
   v1Map: pic("v1-map", 1534, 793),
   v1Camera: pic("v1-camera", 1534, 863),
   v1Dash: pic("v1-dash", 771, 1187),
@@ -36,9 +34,7 @@ export const SECTIONS = [
   { id: "start", label: "Starting point" },
   { id: "why", label: "Why I went back" },
   { id: "research", label: "Research" },
-  { id: "process", label: "Mapping the problem" },
   { id: "iterations", label: "Iterations" },
-  { id: "lowfi", label: "Low-fidelity ideas" },
   { id: "design", label: "The design" },
   { id: "ai", label: "Building with AI" },
   { id: "reflection", label: "Reflection" },
@@ -74,10 +70,10 @@ export const THREE_PANELS = [
 ];
 
 export const REVIEW = [
-  { key: "nav", said: "Make it clickable, starting with navigation", did: "The crew can set a waypoint, compare three routes and drive. Each route shows its cost first." },
-  { key: "alert", said: "Show what happens when a reading goes wrong", did: "Oxygen drops to 0%. The crew sees the last good value, checks two other readings and decides." },
-  { key: "suits", said: "It’s unclear how the crew switches between EVA1 and EVA2", did: "Each astronaut got a designated screen, so nobody has to switch to find their own suit." },
-  { key: "corvus", said: "Bring in Corvus, our AI assistant", did: "Corvus sits beside the map. It answers questions and asks before it changes anything." },
+  { key: "nav", short: "Navigation", said: "Make it clickable, starting with navigation", did: "The crew can set a waypoint, compare three routes and drive. Each route shows its cost first." },
+  { key: "alert", short: "Wrong readings", said: "Show what happens when a reading goes wrong", did: "Oxygen drops to 0%. The crew sees the last good value, checks two other readings and decides." },
+  { key: "suits", short: "EVA1 and EVA2", said: "It’s unclear how the crew switches between EVA1 and EVA2", did: "Each astronaut got a designated screen, so nobody has to switch to find their own suit." },
+  { key: "corvus", short: "Corvus", said: "Bring in Corvus, our AI assistant", did: "Corvus sits beside the map. It answers questions and asks before it changes anything." },
 ];
 
 export const RESEARCH = [
@@ -154,10 +150,10 @@ export const LOWFI = [
 ];
 
 export const DECISIONS = [
-  { media: "route", title: "Show the cost before the crew commits", body: "The shortest route saves 7 minutes but crosses a steep hazard. The flattest one needs mission control’s approval. Time, slope and battery at return sit side by side, and the rover only moves after someone holds to approve.", alt: "Choosing between three routes, approving one, and the rover starting to drive" },
-  { media: "readings", title: "Open the detail, keep the map", body: "All 46 rover and suit readings open beside the map, never on top of it. Values stay neutral until one nears its limit, so a problem stands out without reading the numbers.", alt: "Opening all readings beside the map, with a few values turning amber and red" },
-  { media: "oxygen", title: "Give the crew evidence, not just an alarm", body: "Oxygen suddenly reads 0%. Is it a leak or a broken sensor? The crew sees the last good value and two steady pressures, then chooses: treat it as real, or check the backup. The alert’s space is always reserved, so nothing jumps when it appears.", alt: "An oxygen alert, the evidence beside it, and the crew switching to the backup sensor" },
-  { media: "pings", title: "Let the search explain itself", body: "Each ping shrinks the search area on the map. After three, the lost vehicle is located within 130 m. The crew can see why the rover is going where it’s going.", alt: "Three pings shrinking the search area until the vehicle is located" },
+  { media: "route", title: "Show the cost before the crew commits", body: "The shortest route saves 7 minutes but crosses a hazard. Time, slope and battery at return sit side by side, and nothing moves until someone holds to approve.", alt: "Choosing between three routes, approving one, and the rover starting to drive" },
+  { media: "readings", title: "Open the detail, keep the map", body: "All 46 readings open beside the map, never on top of it. Color appears only when a value nears its limit.", alt: "Opening all readings beside the map, with a few values turning amber and red" },
+  { media: "oxygen", title: "Give the crew evidence, not just an alarm", body: "Oxygen reads 0%. Leak or broken sensor? The crew sees the last good value and two steady pressures, then decides.", alt: "An oxygen alert, the evidence beside it, and the crew switching to the backup sensor" },
+  { media: "pings", title: "Let the search explain itself", body: "Each ping shrinks the search area. After three, the lost vehicle is located within 130 m.", alt: "Three pings shrinking the search area until the vehicle is located" },
 ];
 
 export const CORVUS = [
@@ -181,7 +177,7 @@ export const LEARNINGS = [
 ];
 
 export const NOW = [
-  { key: "tasks", title: "Tasks menu", body: "The AR task list that guides crew step by step through procedures.", alt: "Close-up of the UIA ingress task menu" },
-  { key: "overlay", title: "HUD overlay", body: "Keeps EVA time, O2 and the active step in view while the task menu is open.", alt: "Close-up of the HUD bar with battery, EVA time, oxygen and the active step" },
-  { key: "uia", title: "UIA ingress and egress", body: "Shows only the current task’s steps and points to the matching switch on the UIA panel.", alt: "Close-up of the highlighted oxygen switch on the UIA panel" },
+  { key: "tasks", title: "Tasks menu", body: "The AR task list that guides crew step by step through procedures." },
+  { key: "overlay", title: "HUD overlay", body: "Keeps EVA time, O2 and the active step in view while the task menu is open." },
+  { key: "uia", title: "UIA ingress and egress", body: "Shows only the current task’s steps and points to the matching switch on the UIA panel." },
 ];

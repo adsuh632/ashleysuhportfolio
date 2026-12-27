@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useZoom } from "../Lightbox.jsx";
 import { Anim } from "../glinted/parts.jsx";
-import { CORVUS, LOWFI, MEDIA, QUESTIONS, VERSIONS } from "../../data/clawsRedesign.js";
+import { CORVUS, LOWFI, MEDIA, REVIEW, QUESTIONS, VERSIONS } from "../../data/clawsRedesign.js";
 
 // Arrow keys, Home and End move between tabs, as screen reader users expect.
 function useTabKeys(count, setIndex) {
@@ -39,6 +39,34 @@ function Tabs({ id, label, items, index, setIndex, className = "" }) {
           {it}
         </button>
       ))}
+    </div>
+  );
+}
+
+// Team lead feedback, one point at a time: what it looked like before and after.
+export function WhyBack() {
+  const zoom = useZoom();
+  const [i, setI] = useState(0);
+  const x = REVIEW[i];
+  return (
+    <div className="cl-why">
+      <Tabs id="cl-w" label="Team lead feedback" items={REVIEW.map((r) => r.short)} index={i} setIndex={setI} />
+      <div role="tabpanel" id="cl-w-panel" aria-labelledby={`cl-w-tab-${i}`} className="cl-why-panel">
+        <div className="cl-why-pair">
+          {[["before", "Before", x.said], ["after", "After", x.did]].map(([k, label, text]) => {
+            const media = { src: `/images/claws/why-${x.key}-${k}.webp`, width: 1000, height: 688 };
+            return (
+              <figure key={k} className={`is-${k}`}>
+                <img src={media.src} width="1000" height="688" alt={`${label}: ${x.said}`} loading="lazy" decoding="async" {...zoom(media, `${label}: ${x.said}`)} />
+                <figcaption>
+                  <span className="cl-why-label">{k === "before" ? "Before. My team lead said:" : "After"}</span>
+                  <span className="gl-small gl-ink">{text}</span>
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

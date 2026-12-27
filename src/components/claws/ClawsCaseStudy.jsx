@@ -1,11 +1,11 @@
 import { useState } from "react";
 import {
-  BUILD, DECISIONS, LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, REVIEW, SECTIONS, THREE_PANELS, TITLES,
+  BUILD, DECISIONS, LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, SECTIONS, THREE_PANELS, TITLES,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
 import { Week } from "../glinted/demos.jsx";
-import { CorvusLab, LowFi, QuestionBoard, Versions } from "./demos.jsx";
+import { CorvusLab, LowFi, QuestionBoard, Versions, WhyBack } from "./demos.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
@@ -97,41 +97,18 @@ export default function ClawsCaseStudy() {
           {/* Why */}
           <section id="why" className="gl-section">
             <SectionHead eyebrow="Why I went back" title="Everything was visible. Not everything was clear.">
-              Looking back at my own design, the crew could see every module but still had to work out what mattered. Panels competed at the
-              same size, and a warning didn’t say what to do next. A review with my team lead made the gaps concrete.
+              Panels competed at the same size, and a warning didn’t say what to do next. A review with my team lead made the gaps concrete.
             </SectionHead>
-            <ol className="cl-why">
-              {REVIEW.map((x) => (
-                <li key={x.key}>
-                  <div className="cl-why-text">
-                    <p className="gl-kicker">Team lead</p>
-                    <h3 className="cl-why-said">{x.said}</h3>
-                    <p className="gl-small">{x.did}</p>
-                  </div>
-                  <div className="cl-why-pair">
-                    {[["before", "Before"], ["after", "After"]].map(([k, label]) => (
-                      <figure key={k} className={`is-${k}`}>
-                        <Img media={{ src: `/images/claws/why-${x.key}-${k}.webp`, width: 1000, height: 688 }} alt={`${label}: ${x.said}`} />
-                        <figcaption>{label}</figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <WhyBack />
             <p className="gl-caption cl-credit">Feedback is paraphrased from my review notes.</p>
           </section>
 
           {/* Research */}
           <section id="research" className="gl-section">
-            <SectionHead eyebrow="Research" title="Learning from real cockpits and control rooms">
-              Rover crews don’t exist yet, so I studied the closest things: the rovers NASA is testing for Artemis, published field tests,
-              and people who watch dense live data for a living.
+            <SectionHead eyebrow="Research" title="I organized everything around the crew’s questions">
+              Rover crews don’t exist yet, so I studied the closest things: NASA’s field tests, control rooms and people who watch dense
+              live data. Then I mapped the cabin and what the crew needs to know in it.
             </SectionHead>
-            <div className="cl-duo">
-              <Pic media={PICS.arizona} alt="A crew member driving a prototype rover in Arizona" caption="Prototype rover testing in Arizona" />
-              <Pic media={PICS.jaxa} alt="JAXA simulated rover driving at Johnson Space Center" caption="JAXA simulated driving at JSC" />
-            </div>
             <ol className="gl-people cl-people">
               {RESEARCH.map((r) => (
                 <li key={r.who}>
@@ -144,26 +121,17 @@ export default function ClawsCaseStudy() {
                 </li>
               ))}
             </ol>
-          </section>
-
-          {/* Process: FigJam */}
-          <section id="process" className="gl-section">
-            <SectionHead eyebrow="Mapping the problem" title="I organized the board around the crew’s questions">
-              My first board listed features. For the redesign I started from what the crew needs to know, and that moved the design from
-              equal modules to a layout led by the map.
-            </SectionHead>
-            <Pic media={PICS.structure} alt="Design structure of the rover cabin: windshields around two crew displays and a central display with camera views" caption="Design structure: where each display sits in the cabin, with references for what it could show" />
-            <div className="cl-duo cl-gap">
-              <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="Whiteboard: what belongs on each display" />
-              <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking the layout on the real three-screen setup" />
+            <div className="cl-trio">
+              <Pic media={PICS.structure} alt="Design structure of the rover cabin: windshields around two crew displays and a central display with camera views" caption="Design structure of the cabin" />
+              <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="What belongs on each display" />
+              <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking it on the real setup" />
             </div>
             <h3 className="gl-h3 gl-gap">Nine questions a crew member asks</h3>
             <p className="gl-body">
-              Each column starts with a question and ends with the
-              NASA requirement it covers. All 27 rover requirements have a place. Pick a question to follow it down.
+              Pick one to follow it from pain point to NASA requirement.
             </p>
             <QuestionBoard />
-            <Pic media={PICS.boardQuestions} alt="Second FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" />
+            <div className="cl-peek"><Pic media={PICS.boardQuestions} alt="Second FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" /></div>
           </section>
 
           {/* Iterations */}
@@ -172,15 +140,10 @@ export default function ClawsCaseStudy() {
               Each version answered one question and exposed the next. The first five belong to the official project. The rest came after it.
             </SectionHead>
             <Versions />
-          </section>
-
-          {/* Low fidelity */}
-          <section id="lowfi" className="gl-section">
-            <SectionHead eyebrow="Low-fidelity ideas" title="Sketching the options before choosing one">
-              With the layout settled, I wireframed 17 ideas for its three hardest parts. For each one I wrote down what it did well and what
-              it cost.
-            </SectionHead>
-            <LowFi />
+            <details className="cl-more">
+              <summary>See 17 low-fidelity ideas for the three hardest parts</summary>
+              <LowFi />
+            </details>
           </section>
 
           {/* Design */}
@@ -230,13 +193,16 @@ export default function ClawsCaseStudy() {
                 </li>
               ))}
             </ol>
-            <h3 className="gl-h3 gl-gap">What’s next</h3>
-            <p className="gl-body">
-              The redesign hasn’t been tested with users yet. Next I want people who supervise vehicles or dense live data, such as drone
-              pilots, to try it: can they name the rover’s status, the worst alert and the time left within five seconds? After that, I’d
-              design for two alerts at once and for losing contact with mission control.
-            </p>
-            <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
+            <div className="cl-next">
+              <div>
+                <h3 className="gl-h3">What’s next</h3>
+                <p className="gl-body">
+                  The redesign hasn’t been tested with users yet. Next I want drone pilots and others who watch live data to try it: can they
+                  name the rover’s status, the worst alert and the time left within five seconds?
+                </p>
+              </div>
+              <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
+            </div>
           </section>
 
           {/* Now */}
@@ -245,18 +211,17 @@ export default function ClawsCaseStudy() {
               With the PR project closed, I've moved to CLAWS' AR interfaces, designing what astronauts see in the HoloLens while they work
               through EVA procedures.
             </SectionHead>
-            <Pic media={PICS.hud} alt="HoloLens view of UIA ingress, with the HUD bar on top, the task menu on the left and a line to the matching switch" caption="My current iteration: the HUD overlay and a shortened subtask menu during UIA ingress." />
-            <ul className="cl-now">
-              {NOW.map((n) => (
-                <li key={n.key} className={`cl-now--${n.key}`}>
-                  <Img media={{ src: `/images/claws/hud-${n.key}.webp`, width: 640, height: 400 }} alt={n.alt} />
-                  <div>
+            <div className="cl-hud">
+              <Pic media={PICS.hud} alt="HoloLens view of UIA ingress, with the HUD bar on top, the task menu on the left and a line to the matching switch" caption="My current iteration, during UIA ingress." />
+              <ul className="cl-now">
+                {NOW.map((n) => (
+                  <li key={n.key} className={`cl-now--${n.key}`}>
                     <h3 className="gl-h4">{n.title}</h3>
                     <p className="gl-small">{n.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         </article>
       </div>
