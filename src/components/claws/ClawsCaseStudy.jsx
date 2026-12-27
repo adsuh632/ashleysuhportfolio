@@ -1,11 +1,10 @@
 import {
-  MEDIA, META, NOW, PICS, REQUIREMENTS, RESEARCH, SECTIONS, VERSIONS,
+  MEDIA, META, NOW, PICS, RESEARCH, SECTIONS, VERSIONS,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
-import { Constraints, CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard } from "./demos.jsx";
+import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard, Requirements } from "./demos.jsx";
 import { LearnedDrawings } from "./Learned.jsx";
-import Slot from "./Slot.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
@@ -54,9 +53,8 @@ export default function ClawsCaseStudy() {
             <p className="gl-meta-label">Presented at NASA SUITS 2026, then refined</p>
             <h1 className="gl-h1">GEMINI: Keeping a lunar rover crew aware without switching pages</h1>
             <p className="gl-body">
-              Two astronauts drive a pressurized rover across the Moon to find a lost vehicle, while watching their suits, battery and
-              oxygen. I designed the rover dashboard for CLAWS, our NASA SUITS team. After the official project ended, I kept refining it
-              and built it as a working prototype.
+              I designed the rover dashboard for CLAWS, our NASA SUITS team, then kept refining it into a working prototype after the
+              official project ended.
             </p>
             <dl className="gl-meta">
               {META.map((m) => (
@@ -89,15 +87,13 @@ export default function ClawsCaseStudy() {
               During an EVA, crew handle several time-sensitive tasks at once: driving across terrain, monitoring suit vitals, coordinating
               with the crew member outside, and managing autonomous systems.
             </p>
-          </section>
-
-          {/* Starting point */}
-          <section id="start" className="gl-section">
-            <SectionHead eyebrow="Starting point" title="From tabs to one view">
-              The 2024–25 dashboard split a mission across tabs, so crew had to change pages while driving. I proposed a dashboard with
-              no navigation, where critical information is always visible. Some features were removed to make that possible. The direction was approved, and our team brought it into the rover as three displays.
-            </SectionHead>
-            <Pic media={PICS.web2425} alt="Five screens of the 2024–25 rover dashboard, laid out side by side" caption="The 2024–25 PR web dashboard" />
+            <Pic media={PICS.web2425} alt="Five screens of the 2024–25 rover dashboard, laid out side by side" />
+            <h3 className="gl-h3 cl-under">From tabs to one view</h3>
+            <p className="gl-body">
+              The 2024–25 dashboard split a mission across tabs, so crew had to change pages while driving. I proposed a dashboard with no
+              navigation, where critical information is always visible. Messages, Connect and Samples were cut to make that possible. The
+              direction was approved, and our team brought it into the rover as three displays.
+            </p>
           </section>
 
           {/* Research */}
@@ -109,7 +105,6 @@ export default function ClawsCaseStudy() {
             </SectionHead>
             <div className="cl-cockpits">
               <Pic media={PICS.arizona} alt="A driver in a prototype rover cabin, looking out over the Arizona desert" caption="Prototype rover testing in Arizona" />
-              <Pic media={PICS.jscDriving} alt="A driver using a joystick in front of several stacked screens" caption="JAXA simulated driving at JSC" />
               <Pic media={PICS.jscCrew} alt="Two crew members in a rover cabin, with small displays under the windshield" caption="JAXA simulated driving at JSC" />
             </div>
 
@@ -118,23 +113,12 @@ export default function ClawsCaseStudy() {
               NASA&apos;s SUITS requirements define what&apos;s required for a minimum viable product (&quot;shall&quot;), what&apos;s a secondary
               priority (&quot;should&quot;), and what&apos;s a stretch goal (&quot;may&quot;). The PR interface had to cover:
             </p>
-            <ul className="cl-bento">
-              {REQUIREMENTS.map((x, n) => (
-                <li key={x.t}>
-                  {n === 0 ? <p className="gl-eyebrow">Core requirement</p> : null}
-                  <h4 className={n === 0 ? "gl-h3" : "gl-h4"}>{x.t}</h4>
-                  <p className="gl-small">{x.d}</p>
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="gl-h3 cl-sub">Designing under real mission constraints</h3>
-            <Constraints />
+            <Requirements />
 
             <h3 className="gl-h3 cl-sub">Nine questions a crew member asks</h3>
             <p className="gl-body">
-              I turned these requirements and constraints into design principles, grouped by what the crew needs to know. Pick a question to
-              follow it from pain point to NASA requirement.
+              I turned these requirements into design principles, grouped by what the crew needs to know. Pick a question to follow it from
+              pain point to NASA requirement.
             </p>
             <QuestionBoard />
             <Pic media={PICS.boardQuestions} alt="FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" />
@@ -207,9 +191,9 @@ export default function ClawsCaseStudy() {
           <section id="outcome" className="gl-section">
             <SectionHead eyebrow="Outcome" title="Presented at NASA, project complete" />
             <Orbit />
-            <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
             <h3 className="gl-h3 cl-sub">What I learned</h3>
-            <Slot id="learned"><LearnedDrawings /></Slot>
+            <LearnedDrawings />
+            <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
           </section>
 
           {/* Now */}
@@ -230,7 +214,6 @@ export default function ClawsCaseStudy() {
               <Pic media={PICS.hud} alt="HoloLens view of UIA ingress, with the HUD bar on top, the task menu on the left and a line to the matching switch" caption="HUD overlay and shortened subtask menu during UIA ingress" />
             </div>
           </section>
-          <Slot id="reset" />
         </article>
       </div>
     </div>

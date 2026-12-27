@@ -27,7 +27,6 @@ export const PICS = {
   web2425: sized("web-2425", 2600, 1080, 1200),
   arizona: pic("roverArizona1", 614, 410),
   jscCrew: sized("jsc-crew", 2048, 1363, 1200),
-  jscDriving: pic("jsc-driving", 1200, 900),
   modules: { src: "/images/7ficfr6JbymArm4Ve5O5ZJwgtFk-2048.avif", width: 2048, height: 615 },
   panels: { src: "/images/Zq4jLwH8f8kIoJB0i5oklJtqY.avif", width: 1892, height: 766 },
   sketch: pic("paper-sketch", 1800, 1155),
@@ -38,7 +37,6 @@ export const PICS = {
 
 export const SECTIONS = [
   { id: "overview", label: "Overview" },
-  { id: "start", label: "Starting point" },
   { id: "research", label: "Research" },
   { id: "ideation", label: "Ideation" },
   { id: "iterations", label: "Iterations" },
@@ -55,7 +53,7 @@ export const META = [
 ];
 
 export const OUTCOMES = [
-  { big: "1 of 12", title: "Universities selected", body: "Our U-M team was chosen for NASA SUITS 2026." },
+  { big: "1 of 12", title: "Universities selected", body: "Our U-M team was one of 12 chosen nationwide for NASA SUITS 2026." },
   { big: "1 of 2", title: "Teams for astronaut testing", body: "Astronaut Anne McClain tried our AR interface at Johnson Space Center and said it was easy and intuitive to use." },
   { big: "NASA", title: "Presented in Houston", body: "I designed the rover dashboard and worked with the AI and Web teams on bringing in live telemetry." },
 ];
@@ -69,13 +67,6 @@ export const REQUIREMENTS = [
   { t: "Task procedures", d: "Every procedure easy to reach." },
   { t: "Autonomous navigation", d: "Best path, obstacles, speed and heading." },
   { t: "Resource use", d: "Life support, power predictions and AI status updates." },
-];
-
-export const CONSTRAINTS = [
-  { t: "Time pressure", d: "Mission phases are time-critical, so decisions must be fast." },
-  { t: "Information density", d: "Key data must be reachable at any moment." },
-  { t: "Technical feasibility", d: "Everything had to be buildable in Unity with the dev team." },
-  { t: "Cognitive load", d: "NASA's goal is less load, so crew can focus on the task." },
 ];
 
 export const RESEARCH = [
