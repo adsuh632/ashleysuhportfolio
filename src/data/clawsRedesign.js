@@ -3,6 +3,8 @@
 // prototype are placeholders, so the page always calls it a concept with simulated data.
 
 const pic = (name, width, height) => ({ src: `/images/claws/${name}.webp`, width, height });
+// small: a narrower copy for phones and tablets, saved as name-{small}.webp
+const sized = (name, width, height, small) => ({ ...pic(name, width, height), srcSet: `/images/claws/${name}-${small}.webp ${small}w, /images/claws/${name}.webp ${width}w`, sizes: "(min-width: 1100px) 880px, 100vw" });
 const clip = (name, width = 1920, height = 1082) => ({ video: `/images/claws/${name}.mp4`, width, height, poster: `/images/claws/${name}-poster.webp` });
 
 export const MEDIA = {
@@ -18,12 +20,12 @@ export const MEDIA = {
 };
 
 export const PICS = {
-  boardQuestions: pic("board-questions", 2872, 2642),
+  pr2425: sized("pr-2425", 2855, 2560, 1200),
+  boardQuestions: sized("board-questions", 2872, 2642, 1200),
   structure: pic("structure", 1345, 670),
   whiteboard: pic("whiteboard", 756, 555),
   rig: pic("rig", 804, 392),
   v1Map: pic("v1-map", 1534, 793),
-  v1Camera: pic("v1-camera", 1534, 863),
   v1Dash: pic("v1-dash", 771, 1187),
   hud: pic("hud-ingress", 918, 598),
   team: { src: "/images/7oWuBF8AATJWwqbbcjbeeFP330-2048.avif", width: 2048, height: 1374 },
@@ -53,18 +55,40 @@ export const OUTCOMES = [
   { big: "NASA", title: "Presented in Houston", body: "I designed the rover dashboard and worked with the AI and Web teams on bringing in live telemetry." },
 ];
 
-// The three displays the official project ended with, left to right.
-export const THREE_PANELS = [
-  { key: "v1Map", label: "Left: route map", alt: "Route map with the last seen LTV, a danger zone and a suggested route" },
-  { key: "v1Camera", label: "Center: live camera", alt: "Camera view with the route drawn over the terrain, speed and heading" },
-  { key: "v1Dash", label: "Right: vitals and tasks", alt: "Vertical dashboard with turnaround estimate, key vitals and the current task" },
-];
-
+// Team lead feedback. Each image carries numbered pins (x and y in %), and each number is explained under it.
 export const REVIEW = [
-  { key: "nav", short: "Navigation", said: "Make it clickable, starting with navigation", did: "The crew can set a waypoint, compare three routes and drive. Each route shows its cost first." },
-  { key: "alert", short: "Wrong readings", said: "Show what happens when a reading goes wrong", did: "Oxygen drops to 0%. The crew sees the last good value, checks two other readings and decides." },
-  { key: "suits", short: "EVA1 and EVA2", said: "It’s unclear how the crew switches between EVA1 and EVA2", did: "Each astronaut got a designated screen, so nobody has to switch to find their own suit." },
-  { key: "corvus", short: "Corvus", said: "Bring in Corvus, our AI assistant", did: "Corvus sits beside the map. It answers questions and asks before it changes anything." },
+  {
+    key: "nav", short: "Navigation", said: "Make it clickable, starting with navigation",
+    did: "The crew sets a waypoint, compares routes and drives.",
+    sides: [
+      { label: "Before", media: pic("why-nav-before", 1000, 688), alt: "V1 route card beside the map", pins: [{ x: 41, y: 30, t: "The route was something to look at." }] },
+      { label: "After", media: pic("why2-nav-after", 1216, 840), alt: "Corvus listing three routes with their battery at return", pins: [{ x: 64, y: 38, t: "Three routes to compare, each with its battery at return." }, { x: 54, y: 89, t: "The crew starts the drive from here." }] },
+    ],
+  },
+  {
+    key: "alert", short: "Wrong readings", said: "Show what happens when a reading goes wrong",
+    did: "Is it a leak, or a broken sensor? The crew sees the evidence, then decides.",
+    sides: [
+      { label: "The alert", after: true, media: pic("why2-alert-1", 1216, 720), alt: "Vitals with an alert: oxygen storage reads 0%", pins: [{ x: 29, y: 61, t: "Oxygen drops to 0%." }] },
+      { label: "The choice", after: true, media: pic("why2-alert-2", 1216, 840), alt: "Corvus showing the evidence and two choices: treat as real, or use backup", pins: [{ x: 60, y: 45, t: "The last good value was 94.2%." }, { x: 60, y: 57, t: "Both pressures are steady, so it looks like a sensor fault." }, { x: 50, y: 72, t: "The crew treats it as real or uses the backup." }] },
+    ],
+  },
+  {
+    key: "suits", short: "EVA1 and EVA2", said: "It’s unclear how the crew switches between EVA1 and EVA2",
+    did: "Each astronaut got a designated screen, so nobody has to switch to find their own suit.",
+    sides: [
+      { label: "Before", media: pic("why2-vitals-before", 900, 654), alt: "V1 vitals: a battery alert above lists of support and thermal readings", pins: [{ x: 62, y: 38, t: "Small text, in panels of equal weight." }] },
+      { label: "After", media: pic("why2-vitals-after", 1216, 720), alt: "Rover and EVA1 vitals side by side in one card", pins: [{ x: 45, y: 24, t: "Rover and suit share one card." }, { x: 31, y: 34, t: "Bars show how much is left." }] },
+    ],
+  },
+  {
+    key: "corvus", short: "Corvus", said: "Bring in Corvus, our AI assistant",
+    did: "Corvus asks before it changes anything.",
+    sides: [
+      { label: "Before", media: pic("why-corvus-before", 1000, 688), alt: "An earlier page with a Talk To Corvus button", pins: [{ x: 73, y: 14, t: "Corvus was a button to start talking." }] },
+      { label: "After", media: pic("why2-corvus-after", 1216, 840), alt: "Corvus asking to drive the shortest route, with its distance, slope and battery at return", pins: [{ x: 38, y: 39, t: "It shows what will change." }, { x: 31, y: 50, t: "It shows the cost: distance, slope and battery." }, { x: 56, y: 87, t: "It waits until the crew holds to approve." }] },
+    ],
+  },
 ];
 
 export const RESEARCH = [
@@ -87,12 +111,12 @@ export const QUESTIONS = [
 ];
 
 export const VERSIONS = [
-  { key: "2425", tag: "2024–25", title: "Five tabs", media: pic("v-2425", 1400, 630), was: "Last year’s web dashboard split tasks, vitals, navigation, rover status and messages.", next: "Crew had to change pages mid-mission." },
-  { key: "v1", tag: "V1", title: "Modular dashboard", media: pic("v-v1", 1400, 788), was: "My dashboard design for the official project: map, systems, alerts and tasks at a glance.", next: "Small text, equal-weight panels, and warnings with no next step." },
+  { key: "v1", tag: "V1", title: "Modular dashboard", media: { ...sized("v-v1", 2400, 1350, 1200), phone: pic("v-v1-phone", 1400, 939) }, was: "My dashboard design for the official project: map, systems, alerts and tasks at a glance.", next: "Small text, equal-weight panels, and warnings with no next step." },
   { key: "left", tag: "V1, left screen", title: "The map on its own screen", media: PICS.v1Map, was: "In the rover, V1 became three displays. The left one held the route, the danger zone and the turn back radius.", next: "The map was clear, but it knew nothing about battery, oxygen or tasks." },
   { key: "right", tag: "V1, right screen", title: "Vitals and tasks on another", media: [PICS.v1Dash, pic("v1-health", 774, 1190), pic("v1-steps", 774, 1190)], was: "The right display opened into full pages for PR Health and Tasks.", next: "Opening one page hid the other, and planning a route meant looking across two displays." },
-  { key: "v20", tag: "v2.0", title: "Tabs for each suit", media: pic("v-20", 1400, 788), was: "Rover, EVA1 and EVA2 shared one panel behind tabs.", next: "Tabs hid one astronaut’s data behind another’s. I had rebuilt the original problem." },
-  { key: "systems", tag: "Final", title: "Systems", media: pic("v-systems", 1130, 637), was: "Rover and suit share one vitals card. Details open beside the map, never over it.", next: null },
+  { key: "v20", tag: "v2.0", title: "Tabs for each suit", zoom: { crop: pic("v20-zoom", 1216, 984), full: pic("v20-full", 1000, 562), panel: pic("v20-panel", 1216, 1824) }, was: "Rover, EVA1 and EVA2 shared one panel behind tabs.", next: "Tabs hid one astronaut’s data behind another’s. I had rebuilt the original problem." },
+  { key: "focus", tag: "Focus", title: "Sections that swap", media: sized("v-focus-open", 2400, 1350, 1200), was: "Any section could open into the main area while the map shrank. Here, the rover’s data is open.", next: "It showed every value, but opening one pushed the map aside." },
+  { key: "systems", tag: "Final", title: "Systems", zoom: { crop: pic("sys-zoom", 1216, 984), full: pic("sys-full", 1000, 562), panel: pic("sys-panel", 1216, 1824) }, was: "Rover and suit share one vitals card. Details open beside the map, never over it.", next: null },
 ];
 
 export const LOWFI = [

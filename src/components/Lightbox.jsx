@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import "./Lightbox.css";
 
 // Click any image or clip in a case study to see it large. Wrap the page in <Lightbox>,
-// then spread useZoom()(media, alt) onto the image, or onto the element around a clip.
+// pan: on small screens, wide images open larger than the screen and scroll sideways, so small text can be read.
+// Then spread useZoom()(media, alt) onto the image, or onto the element around a clip.
 const ZoomContext = createContext(null);
 
 export function useZoom() {
@@ -21,7 +22,7 @@ export function useZoom() {
   } : {};
 }
 
-export default function Lightbox({ children }) {
+export default function Lightbox({ children, pan = false }) {
   const [item, setItem] = useState(null);
   const dialog = useRef(null);
   const open = useCallback((next) => setItem(next), []);
@@ -38,7 +39,7 @@ export default function Lightbox({ children }) {
     <ZoomContext.Provider value={open}>
       {children}
       {item ? (
-        <dialog ref={dialog} className="lb" aria-label={item.alt} onClose={() => setItem(null)} onClick={close}>
+        <dialog ref={dialog} className={`lb${pan ? " lb--pan" : ""}`} aria-label={item.alt} onClose={() => setItem(null)} onClick={close}>
           <div className="lb-box" style={{ "--ratio": ratio }}>
             {item.media.video ? (
               <video src={item.media.video} poster={item.media.poster} aria-label={item.alt} autoPlay muted loop playsInline controls onClick={(e) => e.stopPropagation()} />

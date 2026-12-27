@@ -69,7 +69,7 @@ export function QuestionBoard() {
   );
 }
 
-const Chevron = ({ flip }) => (
+export const Chevron = ({ flip }) => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style={flip ? { transform: "scaleX(-1)" } : undefined}>
     <path d="m7.5 4 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
@@ -77,7 +77,7 @@ const Chevron = ({ flip }) => (
 
 // Shared by every slider on the page. It moves on by itself while on screen, and waits while someone is hovering or using it.
 // times: how long each slide stays, in ms.
-function useSlides(times) {
+export function useSlides(times) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const [i, setI] = useState(0);
@@ -121,7 +121,7 @@ function Arrows({ s, what }) {
   );
 }
 
-function Dots({ s, names }) {
+export function Dots({ s, names }) {
   return (
     <div className="cl-dots">
       {names.map((name, n) => (
@@ -132,36 +132,66 @@ function Dots({ s, names }) {
   );
 }
 
-const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
+export const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
 
 // Team lead feedback: one feature at a time, titled, before and after.
-const WHY_MS = REVIEW.map(() => 6000);
+// Every slide sits in the same grid cell, so the page below never moves when the slide changes.
+const WHY_MS = REVIEW.map((r) => 7000 + 1000 * r.sides.reduce((n, x) => n + x.pins.length, 0));
 export function WhyBack() {
   const zoom = useZoom();
   const s = useSlides(WHY_MS);
-  const x = REVIEW[s.i];
   return (
     <div className="cl-carousel cl-why" {...carousel("What changed after my team lead's feedback")} {...s.bind}>
-      <div className="cl-slide-head" aria-live={s.running ? "off" : "polite"}>
-        <h3>{x.short}</h3>
-        <p className="gl-small">Team lead: “{x.said}.”</p>
+      <div className="cl-why-stack" aria-live={s.running ? "off" : "polite"}>
+        {REVIEW.map((x, n) => (
+          <div key={x.key} className={`cl-why-slide${n === s.i ? " is-on" : ""}`} aria-hidden={n !== s.i}>
+            <div className="cl-slide-head">
+              <h3>{x.short}</h3>
+              <p className="gl-small">Team lead: “{x.said}.”</p>
+            </div>
+            <div className="cl-why-pair">
+              {x.sides.map((side, k) => {
+                const from = k ? x.sides[0].pins.length : 0;
+                return (
+                  <figure key={side.label} className={side.after || k ? "is-after" : "is-before"}>
+                    <div className="cl-why-shot">
+                      <img src={side.media.src} width={side.media.width} height={side.media.height} alt={`${side.label}: ${side.alt}`} loading="lazy" decoding="async" {...zoom(side.media, `${side.label}: ${side.alt}`)} />
+                      {side.pins.map((q, m) => <span key={q.t} className="cl-pin" style={{ left: `${q.x}%`, top: `${q.y}%` }} aria-hidden="true">{from + m + 1}</span>)}
+                    </div>
+                    <figcaption>
+                      <p className="cl-why-label">{side.label}</p>
+                      <ol>
+                        {side.pins.map((q, m) => <li key={q.t}><span className="cl-pin">{from + m + 1}</span>{q.t}</li>)}
+                      </ol>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+            <p className="gl-body cl-slide-note">{x.did}</p>
+          </div>
+        ))}
       </div>
-      <div className="cl-why-panel">
-        <div className="cl-why-pair">
-          {[["before", "Before"], ["after", "After"]].map(([k, label]) => {
-            const media = { src: `/images/claws/why-${x.key}-${k}.webp`, width: 1000, height: 688 };
-            return (
-              <figure key={x.key + k} className={`is-${k}`}>
-                <img src={media.src} width="1000" height="688" alt={`${label}: ${x.said}`} decoding="async" {...zoom(media, `${label}: ${x.said}`)} />
-                <figcaption>{label}</figcaption>
-              </figure>
-            );
-          })}
-        </div>
+      <div className="cl-why-nav">
         <Arrows s={s} what="feature" />
+        <Dots s={s} names={REVIEW.map((r) => r.short)} />
       </div>
-      <Dots s={s} names={REVIEW.map((r) => r.short)} />
-      <p className="gl-body cl-slide-note">{x.did}</p>
+    </div>
+  );
+}
+
+// The right panel up close, with a small full screen beside it that outlines where the panel sits.
+function Closeup({ x, on }) {
+  const zoom = useZoom();
+  const alt = `${x.tag}: ${x.title}`;
+  const tab = { tabIndex: on ? 0 : -1 };
+  return (
+    <div className="cl-closeup">
+      <img className="cl-closeup-crop" src={x.zoom.crop.src} width={x.zoom.crop.width} height={x.zoom.crop.height} alt={`${alt}, right panel up close`} loading="lazy" decoding="async" {...zoom(x.zoom.panel, `${alt}, the whole right panel`)} {...tab} />
+      <span className="cl-closeup-full">
+        <img src={x.zoom.full.src} width={x.zoom.full.width} height={x.zoom.full.height} alt={`${alt}, full screen`} loading="lazy" decoding="async" {...zoom(x.zoom.full, `${alt}, full screen`)} {...tab} />
+        <i aria-hidden="true" />
+      </span>
     </div>
   );
 }
@@ -173,13 +203,16 @@ export function Versions() {
   const s = useSlides(VERSION_MS);
   const v = VERSIONS[s.i];
   return (
-    <div className="cl-carousel" {...carousel("Design iterations")} {...s.bind}>
+    <div className="cl-carousel cl-versions" {...carousel("Design iterations")} {...s.bind}>
       <div className="cl-stage cl-slides">
         <div className="cl-track" style={{ transform: `translateX(${-100 * s.i}%)` }}>
           {VERSIONS.map((x, n) => (
             <div key={x.key} className="cl-slide" aria-hidden={n !== s.i}>
-              {[].concat(x.media).map((m) => (
-                <img key={m.src} src={m.src} width={m.width} height={m.height} alt={`${x.tag}: ${x.title}`} loading="lazy" decoding="async" {...zoom(m, `${x.tag}: ${x.title}`)} tabIndex={n === s.i ? 0 : -1} />
+              {x.zoom ? <Closeup x={x} on={n === s.i} /> : [].concat(x.media).map((m) => (
+                <picture key={m.src}>
+                  {m.phone ? <source media="(max-width: 639px)" srcSet={m.phone.src} width={m.phone.width} height={m.phone.height} /> : null}
+                  <img src={m.src} srcSet={m.srcSet} sizes={m.sizes} width={m.width} height={m.height} alt={`${x.tag}: ${x.title}`} loading="lazy" decoding="async" {...zoom(m, `${x.tag}: ${x.title}`)} tabIndex={n === s.i ? 0 : -1} />
+                </picture>
               ))}
             </div>
           ))}
@@ -212,7 +245,7 @@ export function Decisions() {
             </h3>
             <p className="gl-body">{d.body}</p>
           </div>
-          <div className="gl-panel gl-panel--glow gl-panel--tight">
+          <div className="gl-panel gl-panel--tight cl-frost">
             <Anim media={MEDIA[d.media]} alt={d.alt} className="gl-shot" />
           </div>
         </li>
@@ -299,6 +332,24 @@ export function CorvusLab() {
       </div>
       <HoldRing />
     </div>
+  );
+}
+
+// The way in to the sketches: a few of them fanned out, so it reads as something to open.
+export function LowFiDoor({ title }) {
+  return (
+    <details className="cl-more">
+      <summary>
+        <span className="cl-more-art" aria-hidden="true">
+          {["readings-2", "tasks-4", "vitals-3", "readings-5"].map((n) => <img key={n} src={`/images/claws/lf-${n}.webp`} alt="" loading="lazy" decoding="async" />)}
+        </span>
+        <span className="cl-more-text">
+          <strong>{title}</strong>
+          <span className="cl-more-cue"><Chevron /></span>
+        </span>
+      </summary>
+      <LowFi />
+    </details>
   );
 }
 

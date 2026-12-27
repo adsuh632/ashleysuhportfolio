@@ -1,6 +1,7 @@
 /* eslint-disable */
 // Ported from the original Framer code component bundle (eOkvpHXGMHZ5iS4gr5ah10zqko6Z6CAVPof2B56jiL8.js lines 47-3984).
 import { t as e } from "../shim/rt.js";
+import SectionList, { useActiveSection } from "../components/SectionList.jsx";
 import { A as t, C as n, F as r, I as i, P as a, R as o, _ as s, b as c, c as l, j as u, l as d, o as f, p, s as m, w as h, y as g, } from "../shim/react.js";
 import { C as _, a as v, r as y, t as b } from "../shim/motion.js";
 import { B as x, C as S, D as C, N as w, S as T, T as ee, X as E, a as D, at as O, c as k, ct as te, dt as ne, g as re, i as ie, it as ae, mt as oe, nt as se, o as A, ot as ce, st as le, v as ue, xt as de, } from "../shim/framer.jsx";
@@ -167,7 +168,6 @@ function be(e) {
     Je = c(`sticky`),
     U = c(`sticky`),
     [Ye, Xe] = s(1200),
-    [Ze, Qe] = s(`top`),
     [$e, et] = s(0);
   g(() => {
     let e = We.current;
@@ -324,33 +324,7 @@ function be(e) {
         }))
         .filter((e) => e.show && e.label),
     ],
-    ot = at.map((e) => e.id).join(`|`);
-  g(() => {
-    if (o === void 0) return;
-    let e = [`top`, ...it.filter(Boolean)],
-      t = 0,
-      n = () => {
-        t = 0;
-        let n = o.innerHeight * 0.35,
-          r = e[0];
-        for (let t of e) {
-          let e = document.getElementById(t);
-          e && e.getBoundingClientRect().top <= n && (r = t);
-        }
-        Qe(r);
-      },
-      r = () => {
-        t ||= requestAnimationFrame(n);
-      };
-    return (
-      n(),
-      o.addEventListener(`scroll`, r, { passive: !0, capture: !0 }),
-      () => {
-        o.removeEventListener(`scroll`, r, { capture: !0 }),
-          t && cancelAnimationFrame(t);
-      }
-    );
-  }, [ot]);
+    [Ze, pickSection] = useActiveSection(at.map((e) => e.id));
   let W = Ye < j.breakpoint,
     G = !W && Ye < (j.tabletBreakpoint ?? 1200),
     K = W || G,
@@ -409,12 +383,6 @@ function be(e) {
           dark: t,
         })
       : null,
-    Et = (e, t) => {
-      e.preventDefault(),
-        document
-          .getElementById(t)
-          ?.scrollIntoView({ behavior: `smooth`, block: `start` });
-    },
     Q = { ...mt, textTransform: `none`, letterSpacing: 0 },
     Dt = ({ text: e, color: t = I }) =>
       /*#__PURE__*/ f(l, {
@@ -1598,36 +1566,13 @@ function be(e) {
             })
           : null,
         v ? jt : null,
-        at.map(({ id: e, label: t }) => {
-          let n = Ze === e;
-          return /*#__PURE__*/ d(
-            `a`,
-            {
-              href: `#${e}`,
-              onClick: (t) => Et(t, e),
-              style: {
-                ...mt,
-                textDecoration: `none`,
-                color: n ? H.text : H.muted,
-                display: `flex`,
-                alignItems: `center`,
-                gap: 8,
-                transition: `color .2s`,
-              },
-              children: [
-                /*#__PURE__*/ f(`span`, {
-                  style: {
-                    width: n ? 16 : 8,
-                    height: 1,
-                    background: n ? H.progress : H.border,
-                    transition: `all .2s`,
-                  },
-                }),
-                t,
-              ],
-            },
-            e,
-          );
+        /*#__PURE__*/ f(SectionList, {
+          items: at,
+          active: Ze,
+          go: pickSection,
+          color: H.progress,
+          muted: H.muted,
+          style: mt,
         }),
       ],
     }),

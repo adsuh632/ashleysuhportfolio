@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { useZoom } from "../Lightbox.jsx";
+import SectionList, { useActiveSection } from "../SectionList.jsx";
 
 // Small shared pieces for the Glinted case study.
 
@@ -110,8 +111,7 @@ export function Tag({ info, small = false }) {
 // Left rail: back to projects, reading progress and the section list.
 export function CaseProgress({ sections }) {
   const [pct, setPct] = useState(0);
-  const [active, setActive] = useState(sections[0].id);
-  const reduce = useReducedMotion();
+  const [active, go] = useActiveSection(sections.map((s) => s.id));
 
   useEffect(() => {
     let frame = 0;
@@ -123,12 +123,6 @@ export function CaseProgress({ sections }) {
       const total = r.height - window.innerHeight;
       const done = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
       setPct(Math.round(done * 100));
-      let current = sections[0].id;
-      for (const s of sections) {
-        const el = document.getElementById(s.id);
-        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) current = s.id;
-      }
-      setActive(current);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -139,12 +133,7 @@ export function CaseProgress({ sections }) {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [sections]);
-
-  const go = (e, id) => {
-    e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  };
+  }, []);
 
   return (
     <nav className="gl-rail" aria-label="Case study sections" data-no-reveal="">
@@ -158,15 +147,7 @@ export function CaseProgress({ sections }) {
         <span style={{ transform: `scaleX(${pct / 100})` }} />
       </div>
       <p className="gl-progress-label">{100 - pct}% left</p>
-      <ol className="gl-toc">
-        {sections.map((s) => (
-          <li key={s.id}>
-            <a href={`#${s.id}`} onClick={(e) => go(e, s.id)} className={active === s.id ? "is-active" : ""} aria-current={active === s.id ? "true" : undefined}>
-              {s.label}
-            </a>
-          </li>
-        ))}
-      </ol>
+      <SectionList items={sections} active={active} go={go} color="var(--gl-accent)" muted="var(--gl-body)" style={{ marginTop: 36 }} />
     </nav>
   );
 }

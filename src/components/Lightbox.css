@@ -14,5 +14,9 @@
   border-radius: 50%; background: #fff; color: #17171c; cursor: pointer;
 }
 .lb-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 809px) {
+  .lb--pan[open] { place-items: safe center; overflow: auto; overscroll-behavior: contain; }
+  .lb--pan .lb-box { width: max(94vw, min(72dvh * var(--ratio), 1300px)); padding: 0 12px; box-sizing: content-box; }
+}
 @keyframes lbIn { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lb[open] { animation: none; } }

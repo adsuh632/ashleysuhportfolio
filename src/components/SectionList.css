@@ -1,0 +1,8 @@
+.toc { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.toc a { display: flex; align-items: center; gap: 8px; color: var(--toc-off); text-decoration: none; transition: color 200ms ease; }
+.toc a::before { content: ""; flex: none; width: 8px; height: 1px; background: currentColor; opacity: 0.5; transition: width 250ms ease, height 250ms ease; }
+.toc a.is-active { color: var(--toc-on); -webkit-text-stroke: 0.3px currentColor; }
+.toc a.is-active::before { width: 16px; height: 2px; opacity: 1; }
+.toc a:focus-visible { outline: 2px solid var(--toc-on); outline-offset: 3px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .toc a:not(.is-active):hover { color: color-mix(in srgb, var(--toc-on) 55%, var(--toc-off)); } }
+@media (prefers-reduced-motion: reduce) { .toc a, .toc a::before { transition: none; } }

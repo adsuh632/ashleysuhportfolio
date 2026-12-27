@@ -1,25 +1,56 @@
-import { useState } from "react";
 import {
-  LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, SECTIONS, THREE_PANELS,
+  LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, SECTIONS,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
-import { CorvusLab, Decisions, LowFi, QuestionBoard, Versions, WhyBack } from "./demos.jsx";
+import { CorvusLab, Decisions, LowFiDoor, QuestionBoard, Versions, WhyBack } from "./demos.jsx";
+import * as Versioned from "./versions.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
 // An image that opens large when clicked.
 function Img({ media, alt, className }) {
   const zoom = useZoom();
-  return <img className={className} src={media.src} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" {...zoom(media, alt)} />;
+  return <img className={className} src={media.src} srcSet={media.srcSet} sizes={media.sizes} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" {...zoom(media, alt)} />;
 }
 
 function Pic({ media, alt, caption }) {
   return (
-    <figure className="cl-pic">
+    <figure className="cl-pic" style={{ "--ar": media.width / media.height }}>
       <Img media={media} alt={alt} />
       {caption ? <figcaption className="gl-caption">{caption}</figcaption> : null}
     </figure>
+  );
+}
+
+// Localhost only: a switcher above a section, to compare layouts. The live site always shows the original.
+const DEV = import.meta.env.DEV;
+function Compare({ id, label, set, children }) {
+  const [v, setV] = Versioned.useVersion(id);
+  const View = set.views[v];
+  return (
+    <>
+      <Versioned.Switch label={label} names={set.names} value={v} set={setV} />
+      {View ? <View /> : children}
+    </>
+  );
+}
+const Results = ({ children }) => (DEV ? <Compare id="results" label="Results" set={Versioned.RESULTS}>{children}</Compare> : children);
+const Questions = ({ children }) => (DEV ? <Compare id="research" label="Research" set={Versioned.RESEARCH_VIEWS}>{children}</Compare> : children);
+const Learned = ({ children }) => (DEV ? <Compare id="learned" label="What I learned" set={Versioned.LEARNED}>{children}</Compare> : children);
+
+const LOWFI_TITLES = [
+  "17 low-fidelity ideas behind the final right panel",
+  "Between Focus and the final design: 17 low-fidelity ideas",
+  "How the final vitals, readings and tasks took shape: 17 low-fidelity ideas",
+];
+function SketchDoor() {
+  const [v, setV] = DEV ? Versioned.useVersion("lowfi") : [0];
+  return (
+    <>
+      {DEV ? <Versioned.Switch label="Wording" names={["1", "2", "3"]} value={v} set={setV} /> : null}
+      <LowFiDoor title={LOWFI_TITLES[v]} />
+    </>
   );
 }
 
@@ -52,6 +83,7 @@ export default function ClawsCaseStudy() {
                 <Anim media={MEDIA.hero} alt="The redesigned rover dashboard: choosing a route, driving, and an oxygen alert" className="gl-shot" eager />
               </div>
             </figure>
+            <Results>
             <ul className="cl-wins">
               {OUTCOMES.map((o) => (
                 <li key={o.title}>
@@ -61,6 +93,7 @@ export default function ClawsCaseStudy() {
                 </li>
               ))}
             </ul>
+            </Results>
           </section>
 
           {/* Starting point */}
@@ -69,14 +102,8 @@ export default function ClawsCaseStudy() {
               The 2024–25 dashboard split a mission across five tabs, so crew had to change pages while driving. I proposed a dashboard with
               no navigation, where critical information is always visible. That direction was approved, and our team brought it into the rover as three displays.
             </SectionHead>
-            <div className="cl-panels" role="group" aria-label="The three displays from the official project">
-              {THREE_PANELS.map((x) => (
-                <figure key={x.key} style={{ "--ar": PICS[x.key].width / PICS[x.key].height }}>
-                  <Img media={PICS[x.key]} alt={x.alt} />
-                  <figcaption className="gl-caption">{x.label}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <Pic media={PICS.pr2425} alt="The 2024–25 dashboard: five screens with video calls on the left and a row of tabs above the rover data" />
+            <p className="cl-tap">Tap the image to enlarge it.</p>
           </section>
 
           {/* Why */}
@@ -92,8 +119,9 @@ export default function ClawsCaseStudy() {
             <SectionHead eyebrow="Research" title="Nine questions a crew member asks">
               I organized everything around what the crew needs to know. Pick a question to follow it from pain point to NASA requirement.
             </SectionHead>
-            <QuestionBoard />
+            <Questions><QuestionBoard /></Questions>
             <Pic media={PICS.boardQuestions} alt="FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" />
+            <p className="cl-tap">Tap the board to enlarge it.</p>
             <div className="cl-trio">
               <Pic media={PICS.structure} alt="Design structure of the rover cabin: windshields around two crew displays and a central display with camera views" caption="Design structure of the cabin" />
               <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="What belongs on each display" />
@@ -118,13 +146,10 @@ export default function ClawsCaseStudy() {
           {/* Iterations */}
           <section id="iterations" className="gl-section">
             <SectionHead eyebrow="Iterations" title="Six designs, and why each one changed">
-              Each version answered one question and exposed the next. The first four belong to the official project. The rest came after it.
+              Each version answered one question and exposed the next. The first three belong to the official project. The rest came after it.
             </SectionHead>
             <Versions />
-            <details className="cl-more">
-              <summary>See 17 low-fidelity ideas for the three hardest parts</summary>
-              <LowFi />
-            </details>
+            <SketchDoor />
           </section>
 
           {/* Design */}
@@ -141,6 +166,7 @@ export default function ClawsCaseStudy() {
           {/* Reflection */}
           <section id="reflection" className="gl-section">
             <SectionHead eyebrow="Reflection" title="What I learned" />
+            <Learned>
             <div className="cl-reflect">
             <ol className="gl-learned cl-learned">
               {LEARNINGS.map((l, i) => (
@@ -155,6 +181,7 @@ export default function ClawsCaseStudy() {
             </ol>
               <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
             </div>
+            </Learned>
           </section>
 
           {/* Now */}

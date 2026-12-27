@@ -87,15 +87,6 @@
 .gl-progress { width: 180px; height: 4px; margin-top: 24px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--gl-progress) 16%, transparent); }
 .gl-progress span { display: block; height: 100%; background: var(--gl-progress); transform-origin: left; transition: transform 120ms linear; }
 .gl-progress-label { margin-top: 8px; color: var(--gl-body); }
-.gl-toc { margin-top: 36px; display: grid; gap: 10px; }
-.gl-toc a {
-  display: flex; align-items: center; gap: 8px; color: var(--gl-body); text-decoration: none;
-  transition: color 200ms var(--gl-ease);
-}
-.gl-toc a::before { content: ""; width: 8px; height: 1px; background: currentColor; opacity: 0.5; transition: width 250ms var(--gl-ease); }
-.gl-toc a.is-active { color: var(--gl-ink); }
-.gl-toc a.is-active::before { width: 16px; opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .gl-toc a:hover { color: var(--gl-ink); } }
 
 /* Type */
 .gl-meta-label, .gl-caption { color: var(--gl-body); font-size: 13px; line-height: 1.4; }
@@ -406,7 +397,7 @@
   transition: transform 250ms var(--gl-ease);
 }
 @media (hover: hover) and (pointer: fine) { .gl-button:hover { transform: translateY(-1px); } }
-.gl-button:focus-visible, .gl-live:focus-visible, .gl-back:focus-visible, .gl-toc a:focus-visible { outline: 2px solid var(--gl-eyebrow); outline-offset: 3px; border-radius: 6px; }
+.gl-button:focus-visible, .gl-live:focus-visible, .gl-back:focus-visible { outline: 2px solid var(--gl-eyebrow); outline-offset: 3px; border-radius: 6px; }
 
 /* Reduce Motion: no drawing or sliding, everything shows in its final state */
 @media (prefers-reduced-motion: reduce) {

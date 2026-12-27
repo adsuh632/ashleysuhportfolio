@@ -15,7 +15,7 @@ export default function Claws() {
     <div className="page-root case-page gl-page">
       <SiteNav props={navProps} sizes={{ phone: "phone" }} />
       <div className="full">
-        <Lightbox><ClawsCaseStudy /></Lightbox>
+        <Lightbox pan><ClawsCaseStudy /></Lightbox>
       </div>
       <div className="gl-explore">
         <ExploreMore projects={EXPLORE} />
