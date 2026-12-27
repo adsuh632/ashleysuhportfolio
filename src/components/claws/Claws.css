@@ -271,7 +271,7 @@
 .cl .cl-slide-head h3 { font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
 .cl-slide-head .gl-small { margin-top: 4px; }
 .cl .cl-slide-note { margin-top: 18px; color: var(--gl-ink); }
-.cl-why-stack { display: grid; }
+.cl-why-stack { position: relative; display: grid; }
 .cl-why-slide { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; transition: opacity 350ms var(--gl-ease), visibility 0s 350ms; }
 .cl-why-slide.is-on { visibility: visible; opacity: 1; transition: opacity 350ms var(--gl-ease); }
 .cl-why-pair { display: grid; gap: 22px; padding: 14px; border-radius: 20px; background: var(--gl-surface); }
@@ -285,11 +285,16 @@
 .cl-why-label { color: var(--gl-body); font-size: 13px; }
 .cl-why figcaption ol { display: grid; gap: 8px; margin-top: 8px; }
 .cl-why figcaption li { display: flex; gap: 10px; color: var(--gl-ink); font-size: 15px; line-height: 1.45; }
-.cl-why-nav { position: relative; margin-top: 14px; }
-.cl .cl-why .cl-dots { min-height: 44px; margin: 0; }
-.cl .cl-why .cl-arrow { top: 0; margin: 0; background: var(--gl-surface); color: var(--gl-ink); box-shadow: none; z-index: 1; }
-.cl .cl-why .cl-arrow--prev { left: 0; } .cl .cl-why .cl-arrow--next { left: 52px; right: auto; }
-@media (min-width: 640px) { .cl-why-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 20px; } }
+/* The chevrons sit at the panel's edges, level with the middle of the (first) image */
+.cl-why .cl-slide-head { min-height: 74px; }
+.cl .cl-why .cl-arrow { top: 207px; z-index: 1; }
+.cl-why .cl-arrow--prev { left: -19px; } .cl-why .cl-arrow--next { right: -19px; }
+@media (min-width: 640px) {
+  .cl-why .cl-slide-head { min-height: 53px; }
+  .cl-why-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 20px 64px; }
+  .cl .cl-why .cl-arrow { top: calc(87px + min(15vw, 125px)); }
+  .cl-why .cl-arrow--prev { left: 10px; } .cl-why .cl-arrow--next { right: 10px; }
+}
 
 /* Frosted white glass behind the feature walkthroughs */
 .cl .cl-frost {

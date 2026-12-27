@@ -55,7 +55,7 @@ export const OUTCOMES = [
   { big: "NASA", title: "Presented in Houston", body: "I designed the rover dashboard and worked with the AI and Web teams on bringing in live telemetry." },
 ];
 
-// Team lead feedback. Each image carries numbered pins (x and y in %), and each number is explained under it.
+// Team lead feedback. Each image carries numbered pins (x and y in %), and each number is explained under it. plain: no numbers.
 export const REVIEW = [
   {
     key: "nav", short: "Navigation", said: "Make it clickable, starting with navigation",
@@ -66,7 +66,7 @@ export const REVIEW = [
     ],
   },
   {
-    key: "alert", short: "Wrong readings", said: "Show what happens when a reading goes wrong",
+    key: "alert", plain: true, short: "Wrong readings", said: "Show what happens when a reading goes wrong",
     did: "Is it a leak, or a broken sensor? The crew sees the evidence, then decides.",
     sides: [
       { label: "The alert", after: true, media: pic("why2-alert-1", 1216, 720), alt: "Vitals with an alert: oxygen storage reads 0%", pins: [{ x: 29, y: 61, t: "Oxygen drops to 0%." }] },

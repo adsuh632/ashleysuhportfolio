@@ -177,12 +177,12 @@ export function WhyBack() {
                   <figure key={side.label} className={side.after || k ? "is-after" : "is-before"}>
                     <div className="cl-why-shot">
                       <img src={side.media.src} width={side.media.width} height={side.media.height} alt={`${side.label}: ${side.alt}`} loading="lazy" decoding="async" {...zoom(side.media, `${side.label}: ${side.alt}`)} />
-                      {side.pins.map((q, m) => <span key={q.t} className="cl-pin" style={{ left: `${q.x}%`, top: `${q.y}%` }} aria-hidden="true">{from + m + 1}</span>)}
+                      {!x.plain && side.pins.map((q, m) => <span key={q.t} className="cl-pin" style={{ left: `${q.x}%`, top: `${q.y}%` }} aria-hidden="true">{from + m + 1}</span>)}
                     </div>
                     <figcaption>
                       <p className="cl-why-label">{side.label}</p>
                       <ol>
-                        {side.pins.map((q, m) => <li key={q.t}><span className="cl-pin">{from + m + 1}</span>{q.t}</li>)}
+                        {side.pins.map((q, m) => <li key={q.t}>{x.plain ? null : <span className="cl-pin">{from + m + 1}</span>}{q.t}</li>)}
                       </ol>
                     </figcaption>
                   </figure>
@@ -192,11 +192,9 @@ export function WhyBack() {
             <p className="gl-body cl-slide-note">{x.did}</p>
           </div>
         ))}
-      </div>
-      <div className="cl-why-nav">
         <Arrows s={s} what="feature" />
-        <Dots s={s} names={REVIEW.map((r) => r.short)} />
       </div>
+      <Dots s={s} names={REVIEW.map((r) => r.short)} />
     </div>
   );
 }
