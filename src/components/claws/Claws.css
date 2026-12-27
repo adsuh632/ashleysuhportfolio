@@ -295,9 +295,20 @@
 @media (min-width: 810px) { .cl-paper { padding: 0 28px 24px; } }
 
 /* Why each design changed, in the same order as the image */
-.cl-reasons { display: grid; gap: 14px 28px; margin-top: 22px; }
-.cl .cl-reasons h3 { color: var(--gl-ink); font-weight: 500; }
-@media (min-width: 640px) { .cl-reasons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Iterations: a button over each screen in the image. The numbers follow the image's own layout. */
+.cl-iter-board { position: relative; }
+.cl-iter-zones { position: absolute; inset: 2.4% 3%; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 2.4% 2.2%; }
+.cl .cl-iter-zones button { padding: 0; border: 0; border-radius: 2px; background: rgb(63 63 65 / 0); cursor: zoom-in; transition: background-color .2s ease; }
+.cl .cl-iter-zones.is-on button:not(.is-on) { background: rgb(63 63 65 / .62); }
+.cl .cl-iter-zones button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cl-iter-text { display: grid; }
+.cl .cl-iter-text p { grid-area: 1 / 1; color: var(--gl-body); font-size: 15px; line-height: 1.45; opacity: 0; visibility: hidden; }
+.cl .cl-iter-text p.is-on { opacity: 1; visibility: visible; transition: opacity .2s ease; }
+.cl-iter-text b { margin-right: 4px; color: var(--gl-ink); font-weight: 500; }
+.cl-iter-touch { display: none; }
+@media (hover: none) { .cl-iter-mouse { display: none; } .cl-iter-touch { display: inline; } }
+@media (min-width: 640px) { .cl-iter-zones { inset: 5% 2.5% 6.1%; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 4.9% 1.6%; } }
+@media (prefers-reduced-motion: reduce) { .cl .cl-iter-zones button, .cl .cl-iter-text p.is-on { transition: none; } }
 
 /* What I learned */
 .ld { display: grid; gap: 14px; margin-top: 20px; }

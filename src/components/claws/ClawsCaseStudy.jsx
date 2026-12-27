@@ -1,10 +1,11 @@
 import {
-  MEDIA, META, NOW, PICS, REQUIREMENTS, RESEARCH, SECTIONS, VERSIONS,
+  MEDIA, META, NOW, PICS, REQUIREMENTS, RESEARCH, SECTIONS,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
 import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard } from "./demos.jsx";
 import { LearnedDrawings } from "./Learned.jsx";
+import Iterations from "./Iterations.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
@@ -187,11 +188,7 @@ export default function ClawsCaseStudy() {
             <SectionHead eyebrow="Iterations" title="Six designs, and why each one changed">
               The first three belong to the official project. The rest came after it.
             </SectionHead>
-            <Pic media={PICS.iterations} alt="All six designs side by side: V1, its left and right screens, v2.0, Focus, and the final Systems design" />
-            <p className="cl-tap">Tap the image to enlarge it.</p>
-            <ol className="cl-reasons">
-              {VERSIONS.map((v) => <li key={v.tag}><h3 className="gl-small">{v.tag}</h3><p className="gl-small">{v.next}</p></li>)}
-            </ol>
+            <Iterations />
           </section>
 
           {/* Solution */}
