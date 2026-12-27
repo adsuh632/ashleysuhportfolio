@@ -37,21 +37,6 @@ function Compare({ id, label, set, children }) {
 }
 const Learned = ({ children }) => (DEV ? <Compare id="learned" label="What I learned" set={Versioned.LEARNED}>{children}</Compare> : children);
 
-const LOWFI_TITLES = [
-  "17 low-fidelity ideas behind the final right panel",
-  "Between Focus and the final design: 17 low-fidelity ideas",
-  "How the final vitals, readings and tasks took shape: 17 low-fidelity ideas",
-];
-function SketchDoor() {
-  const [v, setV] = DEV ? Versioned.useVersion("lowfi") : [0];
-  return (
-    <>
-      {DEV ? <Versioned.Switch label="Wording" names={["1", "2", "3"]} value={v} set={setV} /> : null}
-      <LowFiDoor title={LOWFI_TITLES[v]} />
-    </>
-  );
-}
-
 export default function ClawsCaseStudy() {
   return (
     <div className="gl cl">
@@ -137,7 +122,7 @@ export default function ClawsCaseStudy() {
               Each version answered one question and exposed the next. The first three belong to the official project. The rest came after it.
             </SectionHead>
             <Versions />
-            <SketchDoor />
+            <LowFiDoor title="Between Focus and the final design: 17 low-fidelity ideas" />
           </section>
 
           {/* Design */}
