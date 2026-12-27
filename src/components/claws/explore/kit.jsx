@@ -6,11 +6,16 @@ export const url = (file) => urls[`./img/${file}`];
 export const shot = (name, width = 2400, height = 1350) => ({ src: url(`${name}.webp`), width, height });
 export const pub = (name, width, height) => ({ src: `/images/claws/${name}.webp`, width, height });
 
-// Which option is showing. Kept for this browser tab, so the home page and the case study agree.
+// Which option is showing. Saved in this browser until reset, and shared by the home page and the case study.
 const subs = new Set();
-const read = (k) => Number(sessionStorage.getItem(`cx-${k}`)) || 0;
-export const setX = (k, v) => { sessionStorage.setItem(`cx-${k}`, v); subs.forEach((f) => f()); };
-export const resetX = () => { Object.keys(sessionStorage).filter((k) => k.startsWith("cx-")).forEach((k) => sessionStorage.removeItem(k)); subs.forEach((f) => f()); };
+const mine = (store) => Object.keys(store).filter((k) => k.startsWith("cx-"));
+const tell = () => subs.forEach((f) => f());
+// Picks used to last only as long as the tab: carry those over once.
+mine(sessionStorage).forEach((k) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, sessionStorage.getItem(k)); sessionStorage.removeItem(k); });
+window.addEventListener("storage", tell);
+const read = (k) => Number(localStorage.getItem(`cx-${k}`)) || 0;
+export const setX = (k, v) => { localStorage.setItem(`cx-${k}`, v); tell(); };
+export const resetX = () => { mine(localStorage).forEach((k) => localStorage.removeItem(k)); tell(); };
 const sub = (f) => { subs.add(f); return () => subs.delete(f); };
 export const useX = (k) => useSyncExternalStore(sub, () => read(k));
 
