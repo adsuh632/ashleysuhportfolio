@@ -1,23 +1,43 @@
+import { useState } from "react";
 import {
-  BUILD, DECISIONS, LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, REVIEW, SECTIONS, THREE_PANELS,
+  BUILD, DECISIONS, LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, REVIEW, SECTIONS, THREE_PANELS, TITLES,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
+import { useZoom } from "../Lightbox.jsx";
 import { Week } from "../glinted/demos.jsx";
 import { CorvusLab, LowFi, QuestionBoard, Versions } from "./demos.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
-function Pic({ media, alt, caption, zoom = false }) {
-  const img = <img src={media.src} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" />;
+// An image that opens large when clicked.
+function Img({ media, alt, className }) {
+  const zoom = useZoom();
+  return <img className={className} src={media.src} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" {...zoom(media, alt)} />;
+}
+
+function Pic({ media, alt, caption }) {
   return (
     <figure className="cl-pic">
-      {zoom ? <a href={media.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full size: ${alt}`}>{img}</a> : img}
+      <Img media={media} alt={alt} />
       {caption ? <figcaption className="gl-caption">{caption}</figcaption> : null}
     </figure>
   );
 }
 
+// Local only: flip through title options on the page. Never part of the built site.
+function useTitle() {
+  const [i, setI] = useState(0);
+  const picker = import.meta.env.DEV ? (
+    <div className="cl-titles" role="group" aria-label="Title options (local only)">
+      <span>Title</span>
+      {TITLES.map((t, n) => <button key={t} type="button" aria-pressed={n === i} className={n === i ? "is-active" : ""} onClick={() => setI(n)}>{"ABCD"[n]}</button>)}
+    </div>
+  ) : null;
+  return [TITLES[i], picker];
+}
+
 export default function ClawsCaseStudy() {
+  const [title, picker] = useTitle();
   return (
     <div className="gl cl">
       <div className="gl-wrap">
@@ -27,7 +47,8 @@ export default function ClawsCaseStudy() {
           {/* Overview */}
           <section id="overview" className="gl-intro">
             <p className="gl-meta-label">NASA SUITS Challenge 2026, and the redesign after it</p>
-            <h1 className="gl-h1">GEMINI: Redesigning a rover dashboard to show the crew what to do next</h1>
+            <h1 className="gl-h1">{title}</h1>
+            {picker}
             <p className="gl-body">
               Two astronauts drive a pressurized rover across the Moon to find a lost vehicle, while watching their suits, battery and
               oxygen. I designed the rover dashboard for CLAWS, our NASA SUITS team. After the official project ended, I kept refining it
@@ -46,35 +67,31 @@ export default function ClawsCaseStudy() {
                 <Anim media={MEDIA.hero} alt="The redesigned rover dashboard: choosing a route, driving, and an oxygen alert" className="gl-shot" eager />
               </div>
             </figure>
-            <p className="gl-caption cl-credit">Recorded from my concept prototype, with simulated data.</p>
           </section>
 
           {/* Starting point */}
           <section id="start" className="gl-section">
             <SectionHead eyebrow="Starting point" title="From five tabs to one view">
               The 2024–25 dashboard split a mission across five tabs, so crew had to change pages while driving. I proposed a dashboard with
-              no navigation, where critical information is always visible. That direction was approved, and in the rover it became three displays.
+              no navigation, where critical information is always visible. That direction was approved, and our team brought it into the rover as three displays.
             </SectionHead>
             <div className="cl-panels" role="group" aria-label="The three displays from the official project">
               {THREE_PANELS.map((x) => (
                 <figure key={x.key} style={{ "--ar": PICS[x.key].width / PICS[x.key].height }}>
-                  <img src={PICS[x.key].src} width={PICS[x.key].width} height={PICS[x.key].height} alt={x.alt} loading="lazy" decoding="async" />
+                  <Img media={PICS[x.key]} alt={x.alt} />
                   <figcaption className="gl-caption">{x.label}</figcaption>
                 </figure>
               ))}
             </div>
-            <ul className="cl-facts">
+            <ul className="cl-wins">
               {OUTCOMES.map((o) => (
                 <li key={o.title}>
+                  <p className="cl-win-num">{o.big}</p>
                   <h3 className="gl-h4">{o.title}</h3>
                   <p className="gl-small">{o.body}</p>
                 </li>
               ))}
             </ul>
-            <p className="gl-caption cl-credit">
-              Team credit: I owned the dashboard. The original rover map came from a teammate I worked with, and the AI, Web and AR teams
-              built the systems around it.
-            </p>
           </section>
 
           {/* Why */}
@@ -83,18 +100,25 @@ export default function ClawsCaseStudy() {
               Looking back at my own design, the crew could see every module but still had to work out what mattered. Panels competed at the
               same size, and a warning didn’t say what to do next. A review with my team lead made the gaps concrete.
             </SectionHead>
-            <div className="cl-review">
-              <div className="cl-review-row cl-review-head" aria-hidden="true">
-                <span>From my team lead</span>
-                <span>What I changed</span>
-              </div>
-              {REVIEW.map((r) => (
-                <div key={r.said} className="cl-review-row">
-                  <p className="gl-h4">{r.said}</p>
-                  <p className="gl-small">{r.did}</p>
-                </div>
+            <ol className="cl-why">
+              {REVIEW.map((x) => (
+                <li key={x.key}>
+                  <div className="cl-why-text">
+                    <p className="gl-kicker">Team lead</p>
+                    <h3 className="cl-why-said">{x.said}</h3>
+                    <p className="gl-small">{x.did}</p>
+                  </div>
+                  <div className="cl-why-pair">
+                    {[["before", "Before"], ["after", "After"]].map(([k, label]) => (
+                      <figure key={k} className={`is-${k}`}>
+                        <Img media={{ src: `/images/claws/why-${x.key}-${k}.webp`, width: 1000, height: 688 }} alt={`${label}: ${x.said}`} />
+                        <figcaption>{label}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
             <p className="gl-caption cl-credit">Feedback is paraphrased from my review notes.</p>
           </section>
 
@@ -128,6 +152,7 @@ export default function ClawsCaseStudy() {
               My first board listed features. For the redesign I started from what the crew needs to know, and that moved the design from
               equal modules to a layout led by the map.
             </SectionHead>
+            <Pic media={PICS.structure} alt="Design structure of the rover cabin: windshields around two crew displays and a central display with camera views" caption="Design structure: where each display sits in the cabin, with references for what it could show" />
             <div className="cl-duo cl-gap">
               <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="Whiteboard: what belongs on each display" />
               <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking the layout on the real three-screen setup" />
@@ -138,7 +163,7 @@ export default function ClawsCaseStudy() {
               NASA requirement it covers. All 27 rover requirements have a place. Pick a question to follow it down.
             </p>
             <QuestionBoard />
-            <Pic media={PICS.boardQuestions} alt="Second FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" caption="The full board. Select it to open full size. Some features on it are ideas I haven’t designed yet." zoom />
+            <Pic media={PICS.boardQuestions} alt="Second FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" />
           </section>
 
           {/* Iterations */}
@@ -179,11 +204,6 @@ export default function ClawsCaseStudy() {
                 </li>
               ))}
             </ol>
-            <h3 className="gl-h3 gl-gap">Meet Corvus, the quiet AI assistant</h3>
-            <p className="gl-body">
-              Early versions let Corvus expand and take over the screen. I pulled it back, so the crew notices the mission and not the
-              assistant. Pick a behavior to zoom in on it.
-            </p>
             <CorvusLab />
           </section>
 
@@ -199,7 +219,7 @@ export default function ClawsCaseStudy() {
           {/* Reflection */}
           <section id="reflection" className="gl-section">
             <SectionHead eyebrow="Reflection" title="What I learned" />
-            <ol className="gl-learned">
+            <ol className="gl-learned cl-learned">
               {LEARNINGS.map((l, i) => (
                 <li key={l.title}>
                   <h3 className="gl-learned-head">
@@ -229,7 +249,7 @@ export default function ClawsCaseStudy() {
             <ul className="cl-now">
               {NOW.map((n) => (
                 <li key={n.key} className={`cl-now--${n.key}`}>
-                  <img src={`/images/claws/hud-${n.key}.webp`} width="640" height="400" alt={n.alt} loading="lazy" decoding="async" />
+                  <Img media={{ src: `/images/claws/hud-${n.key}.webp`, width: 640, height: 400 }} alt={n.alt} />
                   <div>
                     <h3 className="gl-h4">{n.title}</h3>
                     <p className="gl-small">{n.body}</p>

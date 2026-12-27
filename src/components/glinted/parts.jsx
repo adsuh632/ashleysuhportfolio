@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
+import { useZoom } from "../Lightbox.jsx";
 
 // Small shared pieces for the Glinted case study.
 
@@ -39,8 +40,10 @@ export function Anim({ media, alt, className = "", eager = false }) {
   const reduce = useReducedMotion();
   const [play, setPlay] = useState(false);
   const still = reduce && !play;
+  const zoom = useZoom();
   return (
     <span className={`gl-anim ${className}`} style={{ aspectRatio: `${media.width} / ${media.height}` }}>
+      <span className="gl-anim-media" {...zoom(media, alt)}>
       {media.video ? (
         <Clip media={media} alt={alt} still={still} eager={eager} />
       ) : (
@@ -53,6 +56,7 @@ export function Anim({ media, alt, className = "", eager = false }) {
           decoding="async"
         />
       )}
+      </span>
       {reduce ? (
         <button type="button" className="gl-anim-toggle" onClick={() => setPlay((p) => !p)}>
           {play ? "Pause" : "Play"}

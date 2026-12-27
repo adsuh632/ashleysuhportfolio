@@ -1,0 +1,18 @@
+[data-zoom] { cursor: zoom-in; }
+[data-zoom]:focus-visible { outline: 2px solid var(--gl-accent, currentColor); outline-offset: 3px; }
+.lb {
+  width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0;
+  background: rgba(8, 9, 11, 0.92); cursor: zoom-out;
+}
+.lb[open] { display: grid; place-items: center; animation: lbIn 180ms ease-out; }
+.lb::backdrop { background: transparent; }
+.lb-box { width: min(94vw, 88dvh * var(--ratio)); }
+.lb-box img, .lb-box video { display: block; width: 100%; height: auto; border-radius: 10px; }
+.lb-box video { cursor: default; }
+.lb-close {
+  position: fixed; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0;
+  border-radius: 50%; background: #fff; color: #17171c; cursor: pointer;
+}
+.lb-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@keyframes lbIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lb[open] { animation: none; } }

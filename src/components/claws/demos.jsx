@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { useZoom } from "../Lightbox.jsx";
 import { Anim } from "../glinted/parts.jsx";
 import { CORVUS, LOWFI, MEDIA, QUESTIONS, VERSIONS } from "../../data/clawsRedesign.js";
 
@@ -79,6 +80,7 @@ const SLIDE_MS = 5000;
 // Every design in order. It moves on by itself while on screen, and stops while someone is reading or using it.
 export function Versions() {
   const reduce = useReducedMotion();
+  const zoom = useZoom();
   const box = useRef(null);
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -117,7 +119,7 @@ export function Versions() {
           {VERSIONS.map((x, n) => (
             <div key={x.key} className="cl-slide" aria-hidden={n !== i}>
               {[].concat(x.media).map((m) => (
-                <img key={m.src} src={m.src} width={m.width} height={m.height} alt={`${x.tag}: ${x.title}`} loading="lazy" decoding="async" />
+                <img key={m.src} src={m.src} width={m.width} height={m.height} alt={`${x.tag}: ${x.title}`} loading="lazy" decoding="async" {...zoom(m, `${x.tag}: ${x.title}`)} tabIndex={n === i ? 0 : -1} />
               ))}
             </div>
           ))}
@@ -198,6 +200,13 @@ export function CorvusLab() {
   const c = CORVUS[i];
   return (
     <div className="cl-corvus">
+      <header className="cl-corvus-head">
+        <span className="cl-ring cl-ring--hero" aria-hidden="true"><i /></span>
+        <div>
+          <h3>Meet Corvus</h3>
+          <p>The quiet AI assistant. Early versions let it take over the screen, so I pulled it back: the crew should notice the mission, not the assistant. Pick a behavior to zoom in.</p>
+        </div>
+      </header>
       <div className="cl-corvus-main">
         <div className="cl-corvus-screen">
           <Anim key={c.key} media={MEDIA[c.key]} alt={c.alt} />
@@ -223,10 +232,13 @@ export function CorvusLab() {
 
 // Low-fidelity ideas for three parts of the screen, with what each did well and what it cost.
 export function LowFi() {
+  const zoom = useZoom();
   const [g, setG] = useState(0);
   const [i, setI] = useState(0);
   const group = LOWFI[g];
   const idea = group.ideas[i];
+  const src = `/images/claws/lf-${group.key}-${i + 1}.webp`;
+  const [size, setSize] = useState({ width: 16, height: 10 });
   const pickGroup = (n) => { setG(n); setI(LOWFI[n].pick ?? 0); };
   return (
     <div className="cl-lowfi">
@@ -235,7 +247,7 @@ export function LowFi() {
         <p className="gl-h3 cl-ask">{group.ask}</p>
         <div className="cl-lowfi-main">
           <div className={`cl-stage cl-stage--light cl-stage--${group.shape}`}>
-            <img src={`/images/claws/lf-${group.key}-${i + 1}.webp`} alt={`Wireframe: ${idea.t}`} loading="lazy" decoding="async" />
+            <img src={src} alt={`Wireframe: ${idea.t}`} loading="lazy" decoding="async" onLoad={(e) => setSize({ width: e.currentTarget.naturalWidth, height: e.currentTarget.naturalHeight })} {...zoom({ src, ...size }, `Wireframe: ${idea.t}`)} />
           </div>
           <div className="cl-lowfi-side">
             <ul>

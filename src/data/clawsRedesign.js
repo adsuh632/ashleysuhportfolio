@@ -19,6 +19,7 @@ export const MEDIA = {
 
 export const PICS = {
   boardQuestions: pic("board-questions", 2872, 2642),
+  structure: pic("structure", 1345, 670),
   whiteboard: pic("whiteboard", 756, 555),
   rig: pic("rig", 804, 392),
   arizona: pic("roverArizona1", 614, 410),
@@ -51,10 +52,18 @@ export const META = [
   { label: "Tools", value: ["Figma, FigJam", "Claude Code, Next.js"] },
 ];
 
+// Title options: the first is used. The others show in the local-only switcher until Ashley picks one.
+export const TITLES = [
+  "GEMINI: Helping a rover crew decide, not just monitor",
+  "GEMINI: Turning 46 readings into one clear next step",
+  "GEMINI: What should a Moon rover crew look at first?",
+  "GEMINI: From five tabs to one shared view of the mission",
+];
+
 export const OUTCOMES = [
-  { title: "1 of 12 universities", body: "Our U-M team was selected for NASA SUITS 2026." },
-  { title: "1 of 2 teams for astronaut testing", body: "Astronaut Anne McClain tried our AR interface at Johnson Space Center and said it was easy and intuitive to use." },
-  { title: "Presented at NASA in Houston", body: "I designed the rover dashboard and worked with the AI and Web teams on bringing in live telemetry." },
+  { big: "1 of 12", title: "Universities selected", body: "Our U-M team was chosen for NASA SUITS 2026." },
+  { big: "1 of 2", title: "Teams for astronaut testing", body: "Astronaut Anne McClain tried our AR interface at Johnson Space Center and said it was easy and intuitive to use." },
+  { big: "NASA", title: "Presented in Houston", body: "I designed the rover dashboard and worked with the AI and Web teams on bringing in live telemetry." },
 ];
 
 // The three displays the official project ended with, left to right.
@@ -65,10 +74,10 @@ export const THREE_PANELS = [
 ];
 
 export const REVIEW = [
-  { said: "Make it clickable, starting with navigation", did: "The crew can set a waypoint, compare three routes and drive. Each route shows its cost first." },
-  { said: "Show what happens when a reading goes wrong", did: "Oxygen drops to 0%. The crew sees the last good value, checks two other readings and decides." },
-  { said: "It’s unclear how the crew switches between EVA1 and EVA2", did: "Each astronaut got a designated screen, so nobody has to switch to find their own suit." },
-  { said: "Bring in Corvus, our AI assistant", did: "Corvus sits beside the map. It answers questions and asks before it changes anything." },
+  { key: "nav", said: "Make it clickable, starting with navigation", did: "The crew can set a waypoint, compare three routes and drive. Each route shows its cost first." },
+  { key: "alert", said: "Show what happens when a reading goes wrong", did: "Oxygen drops to 0%. The crew sees the last good value, checks two other readings and decides." },
+  { key: "suits", said: "It’s unclear how the crew switches between EVA1 and EVA2", did: "Each astronaut got a designated screen, so nobody has to switch to find their own suit." },
+  { key: "corvus", said: "Bring in Corvus, our AI assistant", did: "Corvus sits beside the map. It answers questions and asks before it changes anything." },
 ];
 
 export const RESEARCH = [
