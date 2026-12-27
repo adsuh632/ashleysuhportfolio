@@ -1,19 +1,11 @@
 import {
-  BUILD, CORVUS, DECISIONS, LEARNINGS, LIVE_URL, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, REVIEW, SECTIONS,
+  BUILD, DECISIONS, LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, REVIEW, SECTIONS, THREE_PANELS,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { Week } from "../glinted/demos.jsx";
-import { LowFi, QuestionBoard, Versions } from "./demos.jsx";
+import { CorvusLab, LowFi, QuestionBoard, Versions } from "./demos.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
-
-function ExternalArrow() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M5 11 11 5M6 4.5h5.5V10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 function Pic({ media, alt, caption, zoom = false }) {
   const img = <img src={media.src} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" />;
@@ -35,11 +27,11 @@ export default function ClawsCaseStudy() {
           {/* Overview */}
           <section id="overview" className="gl-intro">
             <p className="gl-meta-label">NASA SUITS Challenge 2026, and the redesign after it</p>
-            <h1 className="gl-h1">GEMINI: Replacing tabbed navigation with an at-a-glance rover dashboard</h1>
+            <h1 className="gl-h1">GEMINI: Redesigning a rover dashboard to show the crew what to do next</h1>
             <p className="gl-body">
               Two astronauts drive a pressurized rover across the Moon to find a lost vehicle, while watching their suits, battery and
               oxygen. I designed the rover dashboard for CLAWS, our NASA SUITS team. After the official project ended, I kept refining it
-              and built the result as a working prototype.
+              and built it as a working prototype.
             </p>
             <dl className="gl-meta">
               {META.map((m) => (
@@ -54,21 +46,23 @@ export default function ClawsCaseStudy() {
                 <Anim media={MEDIA.hero} alt="The redesigned rover dashboard: choosing a route, driving, and an oxygen alert" className="gl-shot" eager />
               </div>
             </figure>
-            <div className="cl-cta">
-              <a className="gl-button" href={LIVE_URL} target="_blank" rel="noopener noreferrer">
-                Try the prototype <ExternalArrow />
-              </a>
-              <p className="gl-caption">Concept prototype with simulated data. Best on a laptop.</p>
-            </div>
+            <p className="gl-caption cl-credit">Recorded from my concept prototype, with simulated data.</p>
           </section>
 
           {/* Starting point */}
           <section id="start" className="gl-section">
             <SectionHead eyebrow="Starting point" title="From five tabs to one view">
               The 2024–25 dashboard split a mission across five tabs, so crew had to change pages while driving. I proposed a dashboard with
-              no navigation, where critical information is always visible. That direction was approved, and our team presented at NASA in
-              Houston.
+              no navigation, where critical information is always visible. That direction was approved, and in the rover it became three displays.
             </SectionHead>
+            <div className="cl-panels" role="group" aria-label="The three displays from the official project">
+              {THREE_PANELS.map((x) => (
+                <figure key={x.key} style={{ "--ar": PICS[x.key].width / PICS[x.key].height }}>
+                  <img src={PICS[x.key].src} width={PICS[x.key].width} height={PICS[x.key].height} alt={x.alt} loading="lazy" decoding="async" />
+                  <figcaption className="gl-caption">{x.label}</figcaption>
+                </figure>
+              ))}
+            </div>
             <ul className="cl-facts">
               {OUTCOMES.map((o) => (
                 <li key={o.title}>
@@ -77,7 +71,6 @@ export default function ClawsCaseStudy() {
                 </li>
               ))}
             </ul>
-            <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
             <p className="gl-caption cl-credit">
               Team credit: I owned the dashboard. The original rover map came from a teammate I worked with, and the AI, Web and AR teams
               built the systems around it.
@@ -131,18 +124,17 @@ export default function ClawsCaseStudy() {
 
           {/* Process: FigJam */}
           <section id="process" className="gl-section">
-            <SectionHead eyebrow="Mapping the problem" title="I organized the board by features. Then by questions.">
-              My first FigJam board ran from pain points to principles to features. It’s where the design shifted from equal modules to a
-              layout led by the map.
+            <SectionHead eyebrow="Mapping the problem" title="I organized the board around the crew’s questions">
+              My first board listed features. For the redesign I started from what the crew needs to know, and that moved the design from
+              equal modules to a layout led by the map.
             </SectionHead>
-            <Pic media={PICS.boardFirst} alt="First FigJam board: pain points, design principles and features" caption="First board, from the official project. Select it to open full size." zoom />
             <div className="cl-duo cl-gap">
               <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="Whiteboard: what belongs on each display" />
               <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking the layout on the real three-screen setup" />
             </div>
             <h3 className="gl-h3 gl-gap">Nine questions a crew member asks</h3>
             <p className="gl-body">
-              For the redesign I rebuilt the board around what the crew needs to know. Each column starts with a question and ends with the
+              Each column starts with a question and ends with the
               NASA requirement it covers. All 27 rover requirements have a place. Pick a question to follow it down.
             </p>
             <QuestionBoard />
@@ -151,8 +143,8 @@ export default function ClawsCaseStudy() {
 
           {/* Iterations */}
           <section id="iterations" className="gl-section">
-            <SectionHead eyebrow="Iterations" title="Eight versions, and why each one changed">
-              Each version answered one question and exposed the next. The first three belong to the official project. The rest came after it.
+            <SectionHead eyebrow="Iterations" title="Ten designs, and why each one changed">
+              Each version answered one question and exposed the next. The first five belong to the official project. The rest came after it.
             </SectionHead>
             <Versions />
           </section>
@@ -187,19 +179,12 @@ export default function ClawsCaseStudy() {
                 </li>
               ))}
             </ol>
-            <h3 className="gl-h3 gl-gap">Corvus helps, and stays quiet</h3>
+            <h3 className="gl-h3 gl-gap">Meet Corvus, the quiet AI assistant</h3>
             <p className="gl-body">
-              Early versions let the AI assistant expand and take over the screen. I pulled it back. The crew should notice the mission, not
-              the assistant.
+              Early versions let Corvus expand and take over the screen. I pulled it back, so the crew notices the mission and not the
+              assistant. Pick a behavior to zoom in on it.
             </p>
-            <ul className="cl-facts">
-              {CORVUS.map((c) => (
-                <li key={c.title}>
-                  <h4 className="gl-h4">{c.title}</h4>
-                  <p className="gl-small">{c.body}</p>
-                </li>
-              ))}
-            </ul>
+            <CorvusLab />
           </section>
 
           {/* AI */}
@@ -231,17 +216,7 @@ export default function ClawsCaseStudy() {
               pilots, to try it: can they name the rover’s status, the worst alert and the time left within five seconds? After that, I’d
               design for two alerts at once and for losing contact with mission control.
             </p>
-            <div className="gl-close">
-              <div className="gl-close-text">
-                <p className="gl-close-line">Choose a route, then see what you do when oxygen reads zero.</p>
-                <a className="gl-button" href={LIVE_URL} target="_blank" rel="noopener noreferrer">
-                  Try the prototype <ExternalArrow />
-                </a>
-              </div>
-              <div className="gl-panel gl-panel--glow gl-panel--tight">
-                <img className="gl-still" src={MEDIA.oxygen.poster} width={1130} height={637} alt="The oxygen alert, with the evidence and two choices" loading="lazy" />
-              </div>
-            </div>
+            <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
           </section>
 
           {/* Now */}
@@ -250,11 +225,15 @@ export default function ClawsCaseStudy() {
               With the PR project closed, I've moved to CLAWS' AR interfaces, designing what astronauts see in the HoloLens while they work
               through EVA procedures.
             </SectionHead>
-            <ul className="cl-facts">
+            <Pic media={PICS.hud} alt="HoloLens view of UIA ingress, with the HUD bar on top, the task menu on the left and a line to the matching switch" caption="My current iteration: the HUD overlay and a shortened subtask menu during UIA ingress." />
+            <ul className="cl-now">
               {NOW.map((n) => (
-                <li key={n.title}>
-                  <h3 className="gl-h4">{n.title}</h3>
-                  <p className="gl-small">{n.body}</p>
+                <li key={n.key} className={`cl-now--${n.key}`}>
+                  <img src={`/images/claws/hud-${n.key}.webp`} width="640" height="400" alt={n.alt} loading="lazy" decoding="async" />
+                  <div>
+                    <h3 className="gl-h4">{n.title}</h3>
+                    <p className="gl-small">{n.body}</p>
+                  </div>
                 </li>
               ))}
             </ul>

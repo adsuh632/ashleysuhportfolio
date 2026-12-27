@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 
@@ -18,6 +18,21 @@ export function useMinWidth(px) {
   return match;
 }
 
+// A muted, looping screen recording (mp4). It loads and plays only while on screen.
+function Clip({ media, alt, still, eager }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (still) { v.pause(); return undefined; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.2 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [still, media.video]);
+  return (
+    <video ref={ref} src={media.video} poster={media.poster} width={media.width} height={media.height} aria-label={alt} role="img" muted loop playsInline preload={eager && !still ? "auto" : "none"} />
+  );
+}
+
 // An animated product recording. With Reduce Motion on it shows a still frame,
 // with a button to play the animation on request.
 export function Anim({ media, alt, className = "", eager = false }) {
@@ -26,14 +41,18 @@ export function Anim({ media, alt, className = "", eager = false }) {
   const still = reduce && !play;
   return (
     <span className={`gl-anim ${className}`} style={{ aspectRatio: `${media.width} / ${media.height}` }}>
-      <img
-        src={still ? media.poster : media.src}
-        width={media.width}
-        height={media.height}
-        alt={alt}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-      />
+      {media.video ? (
+        <Clip media={media} alt={alt} still={still} eager={eager} />
+      ) : (
+        <img
+          src={still ? media.poster : media.src}
+          width={media.width}
+          height={media.height}
+          alt={alt}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      )}
       {reduce ? (
         <button type="button" className="gl-anim-toggle" onClick={() => setPlay((p) => !p)}>
           {play ? "Pause" : "Play"}

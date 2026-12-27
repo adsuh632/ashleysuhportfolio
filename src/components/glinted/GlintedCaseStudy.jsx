@@ -38,7 +38,7 @@ export default function GlintedCaseStudy() {
             </dl>
             <figure className="gl-figure gl-hero">
               <div className="gl-panel gl-panel--glow gl-panel--hero">
-                <Anim media={MEDIA.welcome} alt="Glinted's welcome page, scrolling from the headline to how it works" className="gl-shot" eager />
+                <Anim media={MEDIA.welcome} alt="The top of Glinted's welcome page: Hear what you said. Find a better way to say it." className="gl-shot" eager />
               </div>
             </figure>
             <a className="gl-live" href={LIVE_URL} target="_blank" rel="noopener noreferrer">

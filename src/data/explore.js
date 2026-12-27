@@ -6,9 +6,9 @@ import projects from "./homeProjects.js";
 const HIDDEN = new Set(["filmreel"]);
 
 const IMAGES = {
-  "nasa-suits": "/images/lYWZkhvg5z2sAa59HJViDy8Ci8-2048.avif",
+  "nasa-suits": "/images/claws/card-1024.webp",
   "tinu-ai": "/images/explore-tinuai.webp",
-  glinted: "/images/glinted/card-demo-poster.webp",
+  glinted: "/images/glinted/card-ios-1024.webp",
 };
 
 const tagLine = (tags) => (Array.isArray(tags) ? tags : (tags || "").split(",")).map((t) => t.trim()).filter(Boolean).join(" · ");

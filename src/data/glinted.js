@@ -12,7 +12,8 @@ const img = (name, width, height) => ({
 });
 
 export const MEDIA = {
-  welcome: img("welcome", 1400, 723),
+  // the top of the welcome page, held still while the orb moves
+  welcome: { video: "/images/glinted/welcome-top.mp4", poster: "/images/glinted/welcome-top-poster.webp", width: 1920, height: 992 },
   onboarding: img("onboarding", 1400, 739),
   record: img("record", 1400, 723),
   moment: img("moment", 1400, 723),

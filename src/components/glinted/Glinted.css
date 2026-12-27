@@ -147,7 +147,7 @@
   .gl-panel--tight { padding: 20px; }
 }
 .gl-anim { position: relative; display: block; width: 100%; }
-.gl-anim img, .gl-still { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gl-anim img, .gl-anim video, .gl-still { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gl-shot, .gl-still { overflow: hidden; border-radius: 10px; box-shadow: var(--gl-shadow); background: #fff; }
 .gl-anim-toggle {
   position: absolute; right: 10px; bottom: 10px; padding: 6px 12px; border: 0; border-radius: 999px;

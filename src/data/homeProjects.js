@@ -5,13 +5,14 @@
 // accent      tile background tint
 // hoverColor  title color on hover: the case study's own color, light and dark mode
 // image       shown whole, never cropped. animatedSrc = optional animated version (still image with Reduce Motion)
+// hoverVideo  optional muted clip, played once on hover or keyboard focus (off with Reduce Motion)
 // hoverImage  optional second image. Leave null to lift the image instead.
 //             crop = the part to zoom into, in image pixels (keep it 16:9)
 
 const projects = [
   {
     id: "nasa-suits",
-    title: "No tabs, no searching: a rover dashboard",
+    title: "A rover dashboard that shows the crew what to do next",
     link: "/claws/",
     newTab: false,
     tags: "Software, Pressurized Rover, AR/VR",
@@ -21,13 +22,17 @@ const projects = [
     accent: "#f2631c",
     hoverColor: { light: "rgb(196, 40, 48)", dark: "rgb(245, 125, 125)" },
     image: {
-      src: "/images/tci0tetPHiIPUGUX7CcDdJiCpHk.avif",
-      srcSet:
-        "/images/tci0tetPHiIPUGUX7CcDdJiCpHk-512.avif 512w,/images/tci0tetPHiIPUGUX7CcDdJiCpHk-1024.avif 1024w,/images/tci0tetPHiIPUGUX7CcDdJiCpHk.avif 1600w",
-      width: 1600,
-      height: 900,
+      src: "/images/claws/card.webp",
+      srcSet: "/images/claws/card-1024.webp 1024w,/images/claws/card.webp 2048w",
+      width: 2048,
+      height: 1152,
     },
-    hoverImage: { src: "/images/claws-hover-alerts.webp", width: 1400, height: 788 }, // color-coded alerts screen from the case study
+    hoverImage: {
+      src: "/images/claws/card-hover.webp", // the oxygen alert, zoomed in
+      srcSet: "/images/claws/card-hover-1024.webp 1024w,/images/claws/card-hover.webp 2048w",
+      width: 2048,
+      height: 1152,
+    },
   },
   {
     id: "tinu-ai",
@@ -61,12 +66,13 @@ const projects = [
     accent: "#8cc63f",
     hoverColor: { light: "#2f7d32", dark: "#a6dc6c" },
     image: {
-      src: "/images/glinted/card-demo-poster.webp",
-      animatedSrc: "/images/glinted/card-demo.webp", // the demo recording from the end of the case study
+      src: "/images/glinted/card-ios.webp", // iPhone recording screen (concept) in front of the web app
+      srcSet: "/images/glinted/card-ios-1024.webp 1024w,/images/glinted/card-ios.webp 1600w",
       width: 1600,
       height: 900,
     },
-    hoverImage: null, // the recording plays on its own, so hover just lifts the image
+    hoverVideo: "/images/glinted/card-ios.mp4", // starts on the same frame as the image: recording, then the moments found
+    hoverImage: null,
   },
   {
     id: "filmreel",

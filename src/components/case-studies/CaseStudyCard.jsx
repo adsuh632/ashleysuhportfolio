@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { distance, stagger, transition, viewport } from "../../motion/tokens.js";
@@ -41,7 +42,14 @@ function Preview({ image, sizes, hover = false }) {
 }
 
 export default function CaseStudyCard({ project, index = 0 }) {
-  const { title, company, year, link, newTab, accent, hoverColor, tags, image, hoverImage } = project;
+  const { title, company, year, link, newTab, accent, hoverColor, tags, image, hoverImage, hoverVideo } = project;
+  const video = useRef(null);
+  const reduce = useReducedMotion();
+  const play = () => { const v = video.current; if (v) { v.currentTime = 0; v.play().catch(() => {}); } };
+  const stop = () => video.current?.pause();
+  const hoverHandlers = hoverVideo && !reduce
+    ? { onPointerEnter: (e) => { if (e.pointerType === "mouse") play(); }, onPointerLeave: stop, onFocus: (e) => { if (e.currentTarget.matches(":focus-visible")) play(); }, onBlur: stop }
+    : {};
   const span = project.span === "full" ? "full" : "half";
   const tagList = (Array.isArray(tags) ? tags : (tags || "").split(",")).map((t) => t.trim()).filter(Boolean);
   return (
@@ -56,6 +64,7 @@ export default function CaseStudyCard({ project, index = 0 }) {
       <Link
         to={link}
         {...(newTab ? { target: "_blank", rel: "noopener" } : {})}
+        {...hoverHandlers}
         className={`cs-card cs-card--${span}${hoverImage ? "" : " cs-card--lift"}`}
         style={{ "--accent": accent, "--hover-light": hoverColor?.light, "--hover-dark": hoverColor?.dark }}
       >
@@ -63,6 +72,7 @@ export default function CaseStudyCard({ project, index = 0 }) {
           <div className="cs-frame" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
             <Preview image={image} sizes={SIZES[span]} />
             {hoverImage ? <Preview image={hoverImage} sizes={SIZES[span]} hover /> : null}
+            {hoverVideo && !reduce ? <video ref={video} className="cs-img cs-img--hover" src={hoverVideo} muted playsInline preload="none" aria-hidden="true" tabIndex={-1} /> : null}
           </div>
         </div>
         <div className="cs-text">
