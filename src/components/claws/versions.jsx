@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useState } from "react";
 import { useZoom } from "../Lightbox.jsx";
-import { LEARNINGS, QUESTIONS } from "../../data/clawsRedesign.js";
+import { LEARNINGS } from "../../data/clawsRedesign.js";
 import { Dots, carousel, useSlides } from "./demos.jsx";
 if (import.meta.env.DEV) import("./versions.css");
 
-// LOCALHOST ONLY. Layouts being compared for Research and What I learned.
+// LOCALHOST ONLY. Layouts being compared for What I learned.
 // ClawsCaseStudy only reads this file in development, so none of it ships. When Ashley picks one, move it to demos.jsx.
 
 export function Switch({ label, names, value, set }) {
@@ -23,52 +22,6 @@ export function useVersion(key) {
   useEffect(() => sessionStorage.setItem(k, v), [k, v]);
   return [v, setV];
 }
-
-/* ---------- Research ---------- */
-function ResearchSide() {
-  return (
-    <dl className="rs" data-no-reveal="">
-      {QUESTIONS.map((x) => <div key={x.q}><dt>{x.q}</dt><dd className="gl-body">{x.evidence}</dd></div>)}
-    </dl>
-  );
-}
-
-function StoryStep({ x, n, reduce }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 45%"] });
-  const opacity = useTransform(scrollYProgress, [0.3, 0.5], [0, 1]);
-  const y = useTransform(scrollYProgress, [0.3, 0.5], [28, 0]);
-  return (
-    <li ref={ref}>
-      <div className="rt-pin">
-        <p className="rt-count">{n + 1} of {QUESTIONS.length}</p>
-        <h3>{x.q}</h3>
-        <motion.div className="rt-answer" style={reduce ? undefined : { opacity, y }}>
-          <p>{x.evidence}</p>
-        </motion.div>
-      </div>
-    </li>
-  );
-}
-function ResearchStory() {
-  const reduce = useReducedMotion();
-  return <ol className={`rt${reduce ? " is-still" : ""}`} data-no-reveal="">{QUESTIONS.map((x, n) => <StoryStep key={x.q} x={x} n={n} reduce={reduce} />)}</ol>;
-}
-
-function ResearchChain() {
-  return (
-    <ol className="rc" data-no-reveal="">
-      {QUESTIONS.map((x) => (
-        <li key={x.q}>
-          <h3>{x.q}</h3>
-          <div className="rc-step"><p className="gl-kicker">Finding</p><p className="gl-small">{x.evidence}</p></div>
-          <div className="rc-step rc-step--end"><p className="gl-kicker">In the design</p><p className="gl-small gl-ink">{x.feature}</p></div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-export const RESEARCH_VIEWS = { names: ["Original", "A Side by side", "B Scrolling story", "C Question to design"], views: [null, ResearchSide, ResearchStory, ResearchChain] };
 
 /* ---------- What I learned ---------- */
 const LEARN_MS = LEARNINGS.map(() => 6000);

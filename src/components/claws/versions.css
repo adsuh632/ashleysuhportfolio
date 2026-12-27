@@ -3,38 +3,6 @@
 .vs-switch span { margin-right: 6px; color: var(--gl-body); font-size: 12px; }
 .cl .vs-switch button { min-height: 32px; padding: 4px 11px; border: 1px solid var(--gl-line); border-radius: 999px; background: var(--gl-card); color: var(--gl-body); font-size: 13px; cursor: pointer; }
 .cl .vs-switch button[aria-pressed="true"] { background: var(--gl-ink); border-color: var(--gl-ink); color: var(--gl-bg); }
-/* Research A. Side by side */
-.rs { margin-top: 32px; }
-.rs > div { display: grid; gap: 6px; padding: 18px 0; border-top: 1px solid var(--gl-line); }
-.rs dt { color: var(--gl-ink); font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
-.cl .rs dd { margin: 0; }
-@media (min-width: 640px) { .rs > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: baseline; } }
-
-/* Research B. Scrolling story */
-.rt { margin-top: 20px; }
-.rt li { height: 105vh; }
-.rt-pin { position: sticky; top: 24vh; min-height: 46vh; }
-.rt-count { color: var(--gl-accent); font-size: 14px; }
-.rt h3 { margin-top: 10px; font-size: clamp(38px, 10vw, 76px); font-weight: 500; line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance; }
-.rt-answer { max-width: 560px; margin-top: 26px; padding-left: 18px; border-left: 3px solid var(--gl-accent); color: var(--gl-ink); font-size: 20px; line-height: 1.45; }
-.rt.is-still li { height: auto; padding: 36px 0; border-top: 1px solid var(--gl-line); }
-.rt.is-still .rt-pin { position: static; min-height: 0; }
-
-/* Research C. Question to finding to design */
-.rc { display: grid; gap: 30px; margin-top: 32px; }
-.rc h3 { font-size: 19px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
-.rc li { display: grid; gap: 22px; }
-.rc-step { position: relative; padding: 14px 16px; border-radius: 12px; background: var(--gl-surface); }
-.rc-step .gl-small { margin-top: 4px; }
-.rc-step--end { background: var(--gl-tint); }
-.rc-step::before { content: "↓"; position: absolute; left: 16px; top: -22px; color: var(--gl-accent); font-size: 15px; line-height: 22px; }
-@media (min-width: 810px) {
-  .rc { gap: 14px; }
-  .rc li { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 34px; align-items: center; }
-  .rc-step { height: 100%; }
-  .rc-step::before { content: "→"; left: -26px; top: calc(50% - 11px); }
-}
-
 /* Learned A. One at a time */
 .la { padding-top: 8px; }
 .la-stack { display: grid; }

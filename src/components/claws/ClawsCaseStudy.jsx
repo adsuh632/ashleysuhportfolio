@@ -35,7 +35,6 @@ function Compare({ id, label, set, children }) {
     </>
   );
 }
-const Questions = ({ children }) => (DEV ? <Compare id="research" label="Research" set={Versioned.RESEARCH_VIEWS}>{children}</Compare> : children);
 const Learned = ({ children }) => (DEV ? <Compare id="learned" label="What I learned" set={Versioned.LEARNED}>{children}</Compare> : children);
 
 const LOWFI_TITLES = [
@@ -108,7 +107,7 @@ export default function ClawsCaseStudy() {
             <SectionHead eyebrow="Research" title="Nine questions a crew member asks">
               I organized everything around what the crew needs to know. Pick a question to follow it from pain point to NASA requirement.
             </SectionHead>
-            <Questions><QuestionBoard /></Questions>
+            <QuestionBoard />
             <Pic media={PICS.boardQuestions} alt="FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" />
             <p className="cl-tap">Tap the board to enlarge it.</p>
             <div className="cl-trio">
