@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useZoom } from "../Lightbox.jsx";
 import { Anim } from "../glinted/parts.jsx";
-import { CORVUS, DECISIONS, LOWFI, MEDIA, REVIEW, QUESTIONS, VERSIONS } from "../../data/clawsRedesign.js";
+import { CORVUS, DECISIONS, LOWFI, MEDIA, OUTCOMES, REVIEW, QUESTIONS, VERSIONS } from "../../data/clawsRedesign.js";
 
 // Arrow keys, Home and End move between tabs, as screen reader users expect.
 function useTabKeys(count, setIndex) {
@@ -39,6 +39,27 @@ function Tabs({ id, label, items, index, setIndex, className = "" }) {
           {it}
         </button>
       ))}
+    </div>
+  );
+}
+
+// Results from the official project, in orbit around the Moon. The words stay still enough to read.
+export function Orbit() {
+  return (
+    <div className="vo" data-no-reveal="">
+      <div className="vo-sky" aria-hidden="true">
+        <span className="vo-core" />
+        {[1, 2, 3].map((n) => <span key={n} className={`vo-ring vo-ring--${n}`}><i /></span>)}
+      </div>
+      <ul>
+        {OUTCOMES.map((o, n) => (
+          <li key={o.title} className={`vo-item vo-item--${"abc"[n]}`}>
+            <p className="vo-num">{o.big}</p>
+            <h3 className="gl-h4">{o.title}</h3>
+            <p className="gl-small">{o.body}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

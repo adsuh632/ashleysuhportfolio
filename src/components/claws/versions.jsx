@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useZoom } from "../Lightbox.jsx";
-import { LEARNINGS, OUTCOMES, QUESTIONS } from "../../data/clawsRedesign.js";
+import { LEARNINGS, QUESTIONS } from "../../data/clawsRedesign.js";
 import { Dots, carousel, useSlides } from "./demos.jsx";
 if (import.meta.env.DEV) import("./versions.css");
 
-// LOCALHOST ONLY. Layouts being compared for Results, Research and What I learned.
+// LOCALHOST ONLY. Layouts being compared for Research and What I learned.
 // ClawsCaseStudy only reads this file in development, so none of it ships. When Ashley picks one, move it to demos.jsx.
 
 export function Switch({ label, names, value, set }) {
@@ -23,72 +23,6 @@ export function useVersion(key) {
   useEffect(() => sessionStorage.setItem(k, v), [k, v]);
   return [v, setV];
 }
-
-/* ---------- Results ---------- */
-const [UNI, ASTRO, NASA] = OUTCOMES;
-const Words = ({ o }) => (<><h3 className="gl-h4">{o.title}</h3><p className="gl-small">{o.body}</p></>);
-const range = (n) => Array.from({ length: n }, (_, i) => i);
-
-function ResultsDots() {
-  return (
-    <div className="vd" data-no-reveal="">
-      <div className="vd-a">
-        <div className="vd-row" aria-hidden="true">{range(12).map((i) => <i key={i} className={i === 7 ? "is-lit" : ""} />)}</div>
-        <div className="vd-words"><p className="vd-num">{UNI.big}</p><div><Words o={UNI} /></div></div>
-      </div>
-      <div className="vd-b">
-        <div className="vd-pair" aria-hidden="true"><i className="is-lit" /><i /></div>
-        <div><p className="vd-num">{ASTRO.big}</p><Words o={ASTRO} /></div>
-      </div>
-      <div className="vd-c">
-        <div><p className="vd-num">{NASA.big}</p><Words o={NASA} /></div>
-        <div className="vd-moon" aria-hidden="true"><i className="is-lit" /><i /></div>
-      </div>
-    </div>
-  );
-}
-
-function ResultsOrbit() {
-  return (
-    <div className="vo" data-no-reveal="">
-      <div className="vo-sky" aria-hidden="true">
-        <span className="vo-core" />
-        <span className="vo-ring vo-ring--1"><i /></span>
-        <span className="vo-ring vo-ring--2"><i /></span>
-        <span className="vo-ring vo-ring--3"><i /></span>
-      </div>
-      {[[NASA, "c"], [UNI, "a"], [ASTRO, "b"]].map(([o, k]) => (
-        <div key={k} className={`vo-item vo-item--${k}`}><p className="vo-num">{o.big}</p><Words o={o} /></div>
-      ))}
-    </div>
-  );
-}
-
-function ResultsType() {
-  return (
-    <div className="vt" data-no-reveal="">
-      <div className="vt-line vt-line--a"><p className="vt-num">{UNI.big}</p><div className="vt-words"><Words o={UNI} /></div></div>
-      <div className="vt-line vt-line--b"><div className="vt-words"><Words o={ASTRO} /></div><p className="vt-num">{ASTRO.big}</p></div>
-      <div className="vt-line vt-line--c"><p className="vt-num">{NASA.big}</p><div className="vt-words"><Words o={NASA} /></div></div>
-    </div>
-  );
-}
-
-function ResultsPatches() {
-  const reduce = useReducedMotion();
-  const spring = { type: "spring", stiffness: 260, damping: 14 };
-  return (
-    <div className="vp" data-no-reveal="">
-      {[[UNI, "a", -7], [ASTRO, "b", 4], [NASA, "c", -3]].map(([o, k, tilt]) => (
-        <motion.div key={k} className={`vp-patch vp-patch--${k}`} initial={false} animate={{ rotate: tilt }} whileHover={reduce ? undefined : { rotate: -tilt * 0.6, scale: 1.05, y: -8 }} whileTap={reduce ? undefined : { scale: 0.97 }} transition={spring}>
-          <div className="vp-in"><p className="vp-num">{o.big}</p><Words o={o} /></div>
-        </motion.div>
-      ))}
-      <span className="vp-bit vp-bit--1" aria-hidden="true" /><span className="vp-bit vp-bit--2" aria-hidden="true" /><span className="vp-bit vp-bit--3" aria-hidden="true" />
-    </div>
-  );
-}
-export const RESULTS = { names: ["Original", "A Dots", "B Orbit", "C Big type", "D Scattered"], views: [null, ResultsDots, ResultsOrbit, ResultsType, ResultsPatches] };
 
 /* ---------- Research ---------- */
 function ResearchSide() {

@@ -1,9 +1,9 @@
 import {
-  LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, SECTIONS,
+  LEARNINGS, MEDIA, META, NOW, PICS, RESEARCH, SECTIONS,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
-import { CorvusLab, Decisions, LowFiDoor, QuestionBoard, Versions, WhyBack } from "./demos.jsx";
+import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard, Versions, WhyBack } from "./demos.jsx";
 import * as Versioned from "./versions.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
@@ -35,7 +35,6 @@ function Compare({ id, label, set, children }) {
     </>
   );
 }
-const Results = ({ children }) => (DEV ? <Compare id="results" label="Results" set={Versioned.RESULTS}>{children}</Compare> : children);
 const Questions = ({ children }) => (DEV ? <Compare id="research" label="Research" set={Versioned.RESEARCH_VIEWS}>{children}</Compare> : children);
 const Learned = ({ children }) => (DEV ? <Compare id="learned" label="What I learned" set={Versioned.LEARNED}>{children}</Compare> : children);
 
@@ -83,17 +82,7 @@ export default function ClawsCaseStudy() {
                 <Anim media={MEDIA.hero} alt="The redesigned rover dashboard: choosing a route, driving, and an oxygen alert" className="gl-shot" eager />
               </div>
             </figure>
-            <Results>
-            <ul className="cl-wins">
-              {OUTCOMES.map((o) => (
-                <li key={o.title}>
-                  <p className="cl-win-num">{o.big}</p>
-                  <h3 className="gl-h4">{o.title}</h3>
-                  <p className="gl-small">{o.body}</p>
-                </li>
-              ))}
-            </ul>
-            </Results>
+            <Orbit />
           </section>
 
           {/* Starting point */}
