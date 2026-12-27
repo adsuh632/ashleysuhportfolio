@@ -55,8 +55,8 @@ export default function ClawsCaseStudy() {
             <p className="gl-meta-label">Presented at NASA SUITS 2026, then refined</p>
             <h1 className="gl-h1">GEMINI: Keeping a lunar rover crew aware without switching pages</h1>
             <p className="gl-body">
-              I designed the rover dashboard for CLAWS, our NASA SUITS team, then kept refining it into a working prototype after the
-              official project ended.
+              A lunar rover crew has to follow the map, the route and their teammates&apos; vitals at the same time. I designed the
+              dashboard that keeps all of it in view for CLAWS, our NASA SUITS team, then refined it into a working prototype.
             </p>
             <dl className="gl-meta">
               {META.map((m) => (
