@@ -1,20 +1,23 @@
-import { CaseStudy } from "../ported/CaseStudyClaws.jsx";
 import useBodyBackground from "../useBodyBackground.js";
 import SiteNav from "../components/SiteNav.jsx";
 import Footer from "../components/Footer.jsx";
+import ExploreMore from "../components/ExploreMore.jsx";
+import { exploreFor } from "../data/explore.js";
+import ClawsCaseStudy from "../components/claws/ClawsCaseStudy.jsx";
 import navProps from "../data/navClaws.js";
-import caseProps from "../data/claws.js";
-import { exploreForCaseStudy } from "../data/explore.js";
 
-const EXPLORE = exploreForCaseStudy("nasa-suits");
+const EXPLORE = exploreFor("nasa-suits");
 
 export default function Claws() {
-  useBodyBackground("rgb(255, 255, 255)");
+  useBodyBackground("none");
   return (
-    <div className="page-root case-page">
+    <div className="page-root case-page gl-page">
       <SiteNav props={navProps} sizes={{ phone: "phone" }} />
       <div className="full">
-        <CaseStudy {...caseProps} projects={EXPLORE} style={{ width: "100%" }} />
+        <ClawsCaseStudy />
+      </div>
+      <div className="gl-explore">
+        <ExploreMore projects={EXPLORE} />
       </div>
       <Footer />
     </div>

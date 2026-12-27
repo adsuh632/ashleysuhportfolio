@@ -1,0 +1,111 @@
+/* GEMINI case study: Glinted's layout and type, with GEMINI's red in place of the green. */
+.gl.cl {
+  --gl-eyebrow: rgb(196, 40, 48);
+  --gl-progress: rgb(212, 49, 56);
+  --gl-accent: rgb(196, 40, 48);
+  --gl-tint: #fbeeee;
+  --gl-glow:
+    radial-gradient(60% 80% at 85% 0%, rgba(242, 99, 28, 0.2), transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, rgba(0, 155, 204, 0.2), transparent 70%),
+    #f3f3f4;
+}
+@media (prefers-color-scheme: dark) {
+  .gl.cl {
+    --gl-eyebrow: rgb(245, 125, 125);
+    --gl-progress: rgb(245, 125, 125);
+    --gl-accent: rgb(245, 125, 125);
+    --gl-tint: rgba(245, 125, 125, 0.1);
+    --gl-glow:
+      radial-gradient(60% 80% at 85% 0%, rgba(242, 99, 28, 0.2), transparent 70%),
+      radial-gradient(50% 70% at 0% 100%, rgba(0, 155, 204, 0.2), transparent 70%),
+      #1c1c1e;
+  }
+}
+.cl .gl-shot, .cl .gl-still { background: #0b0c0e; }
+.cl-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; }
+.cl-cta .gl-button { margin-top: 0; }
+.cl-credit { margin-top: 16px; text-wrap: pretty; }
+.cl-gap { margin-top: 32px; }
+
+.cl-pic { display: grid; gap: 10px; align-content: start; margin-top: 32px; }
+.cl-pic img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--gl-card-line); }
+.cl-pic a { display: block; border-radius: 14px; cursor: zoom-in; }
+.cl-duo { display: grid; gap: 20px; }
+.cl-duo .cl-pic { margin-top: 0; }
+.cl-duo img { aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 640px) { .cl-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.cl-facts { display: grid; gap: 24px; margin-top: 28px; }
+.cl-facts .gl-small { margin-top: 6px; }
+@media (min-width: 810px) { .cl-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+
+.cl-review-row { display: grid; gap: 6px; padding: 18px 0; border-top: 1px solid var(--gl-line); }
+.cl-review-head { display: none; }
+@media (min-width: 810px) {
+  .cl-review-row { grid-template-columns: 1fr 1.3fr; gap: 32px; }
+  .cl-review-head { display: grid; padding: 0 0 12px; border-top: 0; color: var(--gl-body); font-size: 13px; }
+}
+
+.cl .cl-people { margin-top: 32px; }
+.cl-found { margin: 10px 0 20px; }
+@media (min-width: 810px) { .cl .cl-people { grid-template-rows: auto 1fr auto; } .cl .cl-people li { grid-row: span 3; } }
+
+/* Tabs shared by the three explorers */
+.cl-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cl .cl-tabs button {
+  min-height: 40px; padding: 8px 14px; border: 1px solid var(--gl-line); border-radius: 999px; background: var(--gl-card);
+  color: var(--gl-body); font-size: 14px; line-height: 1.3; cursor: pointer;
+  transition: color 200ms var(--gl-ease), background 200ms var(--gl-ease), border-color 200ms var(--gl-ease);
+}
+.cl .cl-tabs button.is-active { border-color: var(--gl-ink); background: var(--gl-ink); color: var(--gl-bg); }
+.cl button:focus-visible, .cl-pic a:focus-visible { outline: 2px solid var(--gl-accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .cl .cl-tabs button:not(.is-active):hover { color: var(--gl-ink); border-color: var(--gl-muted); } }
+
+/* Sticky notes keep the board's own colors in both themes, so their text is always dark */
+.cl-board { margin-top: 28px; }
+.cl-notes { display: grid; gap: 10px; margin-top: 20px; }
+.cl-note { padding: 16px; border-radius: 4px; color: #1b1b1f; font-size: 14px; line-height: 1.5; }
+.cl-note-label { margin-bottom: 8px !important; color: rgba(0, 0, 0, 0.66); font-size: 12px; }
+.cl-note--pain { background: #d3bdff; }
+.cl-note--evidence { background: #e6e6e6; }
+.cl-note--principle { background: #ffd3a8; font-weight: 500; }
+.cl-note--principle .cl-note-label { font-weight: 400; }
+.cl-note--feature { background: #b3f4ef; }
+.cl-note--nasa { background: #a8daff; }
+@media (min-width: 810px) {
+  .cl-notes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cl-note { min-height: 216px; padding: 14px; }
+}
+
+.cl-stage {
+  display: grid; place-items: center; margin-top: 20px; padding: 14px; overflow: hidden;
+  aspect-ratio: 16 / 10; border-radius: 20px; background: var(--gl-glow);
+}
+.cl-stage img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; border-radius: 8px; }
+@media (min-width: 810px) { .cl-stage { padding: 24px; } }
+.cl-version-text { display: grid; gap: 8px 32px; margin-top: 18px; }
+@media (min-width: 810px) {
+  .cl-version-text { grid-template-columns: 1fr 1fr; min-height: 92px; align-content: start; }
+  .cl-version-text > div { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.cl-ask { margin-top: 24px !important; }
+.cl-lowfi-main { display: grid; gap: 20px; margin-top: 16px; }
+.cl .cl-stage--light { margin-top: 0; background: #ececec; }
+.cl-lowfi-side ul { display: grid; gap: 2px; }
+.cl .cl-lowfi-side button {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 8px 12px;
+  border: 0; border-radius: 10px; background: none; color: var(--gl-body); font-size: 14px; text-align: left; cursor: pointer;
+}
+.cl .cl-lowfi-side button.is-active { background: var(--gl-surface); color: var(--gl-ink); font-weight: 500; }
+.cl-pick { color: var(--gl-accent); font-size: 12px; font-weight: 500; }
+.cl-tradeoff { display: grid; gap: 8px; margin-top: 14px; padding: 14px 12px 0; border-top: 1px solid var(--gl-line); }
+.cl-tradeoff strong { color: var(--gl-ink); font-weight: 500; }
+@media (min-width: 810px) {
+  .cl-lowfi-main { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); align-items: start; min-height: 470px; }
+  .cl .cl-stage--light { aspect-ratio: 16 / 12; }
+}
+.cl-outcome { padding-left: 16px; border-left: 2px solid var(--gl-accent); color: var(--gl-ink) !important; }
+
+.cl .cl-features { gap: 64px; margin-top: 56px; }
+.cl-feature .gl-body { margin-bottom: 20px; }
