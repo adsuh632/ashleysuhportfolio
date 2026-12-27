@@ -1,28 +1,32 @@
-import { Orbit } from "../demos.jsx";
+import { LEARNINGS } from "../../../data/clawsRedesign.js";
 import { Switch, resetX, useX } from "./kit.jsx";
-import Now from "./now.jsx";
-import Learned from "./learned.jsx";
 import "./explore.css";
 
-// LOCALHOST ONLY. Round 2 options for the GEMINI page. The first option is always what the live build shows.
-// Round 1, with every earlier option, is saved in the git tag claws-all-options.
+// LOCALHOST ONLY. Options for the GEMINI page. The first option is always what the live build shows.
+// Earlier options are in git: the tag claws-all-options, and f24f266 for the last round.
 
-function Results() {
-  const v = useX("results");
-  return <><Switch k="results" label="Results, color" names={["1 Night blue", "2 Deep red", "3 Warm peach"]} /><Orbit tone={["night", "ember", "dawn"][v]} /></>;
-}
-const WORDS = ["My text", "Suggested wording"];
-function LearnedSlot({ children }) {
-  const v = useX("learned");
-  return <><Switch k="learned" label="What I learned" names={["Current", "A Field notes", "B Constellation", "C Letter", "D Staggered"]} />{v === 3 ? <Switch k="letterwords" label="Letter wording" names={WORDS} /> : null}<Learned>{children}</Learned></>;
-}
-function NowSlot({ children }) {
-  const v = useX("now");
-  return <><Switch k="now" label="Now" names={["Current", "A Desk", "B Mission path", "C Mixed blocks", "D Big sentence"]} />{v === 4 ? <Switch k="nowwords" label="Sentence wording" names={WORDS} /> : null}<Now>{children}</Now></>;
+// B: three large lines, each with its reason in small type
+const Lines = () => (
+  <ol className="x-lines">
+    {LEARNINGS.map((l) => <li key={l.key}><h4>{l.title}</h4><p className="gl-small">{l.body}</p></li>)}
+  </ol>
+);
+
+// C: one sentence, with the three lessons marked
+const Sentence = () => (
+  <p className="x-sentence">
+    <mark>Old problems come back</mark>, so I keep asking the crew’s questions. Under stress, <mark>stability is a feature</mark>. And on
+    the Moon, <mark>everything earns its place</mark>.
+  </p>
+);
+
+function Learned({ children }) {
+  const v = useX("lessons");
+  return <><Switch k="lessons" label="What I learned" names={["A Drawings", "B Big lines", "C One sentence"]} />{[children, <Lines key="b" />, <Sentence key="c" />][v]}</>;
 }
 const Reset = () => <button type="button" className="x-reset" onClick={resetX}>Reset options</button>;
 
-const SLOTS = { results: Results, reflection: LearnedSlot, now: NowSlot, reset: Reset };
+const SLOTS = { learned: Learned, reset: Reset };
 export default function Explore({ id, children }) {
   const View = SLOTS[id];
   return <View>{children}</View>;

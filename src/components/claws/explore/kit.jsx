@@ -1,5 +1,4 @@
 import { useSyncExternalStore } from "react";
-import { useZoom } from "../../Lightbox.jsx";
 
 // Which option is showing. Saved in this browser until reset. (cx- was the first round of options.)
 const subs = new Set();
@@ -21,9 +20,4 @@ export function Switch({ k, label, names, note }) {
       {note ? <p>{note}</p> : null}
     </div>
   );
-}
-
-export function Img({ media, alt, ...rest }) {
-  const zoom = useZoom();
-  return <img src={media.src} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" {...zoom(media, alt)} {...rest} />;
 }

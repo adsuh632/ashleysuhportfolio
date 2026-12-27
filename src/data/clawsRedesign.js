@@ -8,7 +8,7 @@ const sized = (name, width, height, small) => ({ ...pic(name, width, height), sr
 const clip = (name, width = 1920, height = 1082) => ({ video: `/images/claws/${name}.mp4`, width, height, poster: `/images/claws/${name}-poster.webp` });
 
 export const MEDIA = {
-  hero: clip("hero"),
+  hero: clip("vitals", 1600, 900),
   route: clip("route"),
   oxygen: clip("oxygen"),
   pings: clip("pings"),
@@ -24,24 +24,27 @@ export const PICS = {
   structure: pic("structure", 1345, 670),
   whiteboard: pic("whiteboard", 756, 555),
   rig: pic("rig", 804, 392),
-  v1Map: pic("v1-map", 1534, 793),
-  v1Dash: pic("v1-dash", 771, 1187),
-  hud: pic("hud-ingress", 918, 598),
-  crew: sized("jsc-crew", 2048, 1363, 1200),
-  gridLowFi: pic("v01-grid", 1920, 1280),
-  timerLowFi: pic("v01-timer", 1920, 1280),
+  web2425: sized("web-2425", 2600, 1080, 1200),
+  arizona: pic("roverArizona1", 614, 410),
+  jscCrew: sized("jsc-crew", 2048, 1363, 1200),
+  jscDriving: pic("jsc-driving", 1200, 900),
+  modules: { src: "/images/7ficfr6JbymArm4Ve5O5ZJwgtFk-2048.avif", width: 2048, height: 615 },
+  panels: { src: "/images/Zq4jLwH8f8kIoJB0i5oklJtqY.avif", width: 1892, height: 766 },
+  sketch: pic("paper-sketch", 1800, 1155),
+  iterations: { ...sized("iterations", 2700, 1396, 1200), phone: pic("iterations-phone", 1400, 1772) },
+  hud: { src: "/images/claws/hud-ingress.webp", width: 918, height: 598 },
   team: { src: "/images/7oWuBF8AATJWwqbbcjbeeFP330-2048.avif", width: 2048, height: 1374 },
 };
 
 export const SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "start", label: "Starting point" },
-  { id: "why", label: "Why I went back" },
   { id: "research", label: "Research" },
+  { id: "ideation", label: "Ideation" },
   { id: "iterations", label: "Iterations" },
-  { id: "design", label: "The design" },
-  { id: "reflection", label: "Reflection" },
-  { id: "now", label: "Now at CLAWS" },
+  { id: "solution", label: "Solution" },
+  { id: "outcome", label: "Outcome" },
+  { id: "now", label: "Now" },
 ];
 
 export const META = [
@@ -57,52 +60,22 @@ export const OUTCOMES = [
   { big: "NASA", title: "Presented in Houston", body: "I designed the rover dashboard and worked with the AI and Web teams on bringing in live telemetry." },
 ];
 
-// The 2024–25 dashboard, one tab at a time. Only the tabs whose screens still exist.
-const start = (name) => sized(`start-${name}`, 2400, 1350, 1200);
-export const START = [
-  { t: "Rover", media: start("rover"), has: "Battery, oxygen, speed and incline, with a small trip map.", cost: "Suit readings and the full map are each behind another tab." },
-  { t: "Vitals", media: start("vitals"), has: "Suit readings, one astronaut at a time.", cost: "There’s no map here, and seeing the other astronaut takes a switch." },
-  { t: "Navigation", media: start("nav"), has: "The map, stations, a danger zone and two kinds of route.", cost: "Battery and oxygen aren’t on this screen, so the cost of a route is somewhere else." },
+// NASA's SUITS requirements for the rover, as on the first version of this page. The first one is the core requirement.
+export const REQUIREMENTS = [
+  { t: "Live 2D map", d: "Crew locations and paths, the LTV search radius and pattern, shared points of interest, cautions and warnings, and mission timers in HH:MM:SS." },
+  { t: "Rover control", d: "Drive the rover in the virtual DUST environment." },
+  { t: "Spacesuit telemetry", d: "Suit state and crew biomedical data." },
+  { t: "LTV telemetry", d: "Beacon data from the lost vehicle." },
+  { t: "Task procedures", d: "Every procedure easy to reach." },
+  { t: "Autonomous navigation", d: "Best path, obstacles, speed and heading." },
+  { t: "Resource use", d: "Life support, power predictions and AI status updates." },
 ];
 
-// What changed after my team lead's feedback: a headline and two lines beside each pair of screens.
-export const REVIEW = [
-  {
-    key: "nav", short: "Navigation",
-    head: "Three routes to compare",
-    lines: ["Before, the route was something to look at.", "Now the crew compares battery at return, then drives."],
-    sides: [
-      { label: "Before", media: pic("why-nav-before", 1000, 688), alt: "V1 route card beside the map" },
-      { label: "After", media: pic("why2-nav-after", 1216, 840), alt: "Corvus listing three routes with their battery at return" },
-    ],
-  },
-  {
-    key: "alert", short: "Wrong readings",
-    head: "Evidence before a decision",
-    lines: ["Oxygen drops to 0%, but both pressures are steady.", "The crew treats it as real or uses the backup."],
-    sides: [
-      { label: "The alert", media: pic("why2-alert-1", 1216, 720), alt: "Vitals with an alert: oxygen storage reads 0%" },
-      { label: "The choice", media: pic("why2-alert-2", 1216, 840), alt: "Corvus showing the evidence and two choices: treat as real, or use backup" },
-    ],
-  },
-  {
-    key: "suits", short: "EVA1 and EVA2",
-    head: "One card for rover and suit",
-    lines: ["Before, small text in panels of equal weight.", "Now bars show how much is left."],
-    sides: [
-      { label: "Before", media: pic("why2-vitals-before", 900, 654), alt: "V1 vitals: a battery alert above lists of support and thermal readings" },
-      { label: "After", media: pic("why2-vitals-after", 1216, 720), alt: "Rover and EVA1 vitals side by side in one card" },
-    ],
-  },
-  {
-    key: "corvus", short: "Corvus",
-    head: "It asks before it acts",
-    lines: ["Before, Corvus was a button to start talking.", "Now it shows the change and its cost, then waits."],
-    sides: [
-      { label: "Before", media: pic("why-corvus-before", 1000, 688), alt: "An earlier page with a Talk To Corvus button" },
-      { label: "After", media: pic("why2-corvus-after", 1216, 840), alt: "Corvus asking to drive the shortest route, with its distance, slope and battery at return" },
-    ],
-  },
+export const CONSTRAINTS = [
+  { t: "Time pressure", d: "Mission phases are time-critical, so decisions must be fast." },
+  { t: "Information density", d: "Key data must be reachable at any moment." },
+  { t: "Technical feasibility", d: "Everything had to be buildable in Unity with the dev team." },
+  { t: "Cognitive load", d: "NASA's goal is less load, so crew can focus on the task." },
 ];
 
 export const RESEARCH = [
@@ -124,13 +97,14 @@ export const QUESTIONS = [
   { q: "What matters right now?", pain: "Needs change by phase. An early sketch hid the mission timer in a pop-up.", evidence: "The team’s own board says to keep key information always visible.", principle: "Persistent core", feature: "Mission time and turn back time never leave the header.", nasa: "Show how long the mission has been running." },
 ];
 
+// Why each design in the iterations image led to the next.
 export const VERSIONS = [
-  { key: "v1", tag: "V1", title: "Modular dashboard", media: { ...sized("v-v1", 2400, 1350, 1200), phone: pic("v-v1-phone", 1400, 939) }, was: "My dashboard design for the official project: map, systems, alerts and tasks at a glance.", next: "Small text, equal-weight panels, and warnings with no next step." },
-  { key: "left", tag: "V1, left screen", title: "The map on its own screen", media: PICS.v1Map, was: "In the rover, V1 became three displays. The left one held the route, the danger zone and the turn back radius.", next: "The map was clear, but it knew nothing about battery, oxygen or tasks." },
-  { key: "right", tag: "V1, right screen", title: "Vitals and tasks on another", media: [PICS.v1Dash, pic("v1-health", 774, 1190), pic("v1-steps", 774, 1190)], was: "The right display opened into full pages for PR Health and Tasks.", next: "Opening one page hid the other, and planning a route meant looking across two displays." },
-  { key: "v20", tag: "v2.0", title: "Tabs for each suit", zoom: { crop: pic("v20-zoom", 1216, 984), full: pic("v20-full", 1000, 562), panel: pic("v20-panel", 1216, 1824) }, was: "Rover, EVA1 and EVA2 shared one panel behind tabs.", next: "Tabs hid one astronaut’s data behind another’s. I had rebuilt the original problem." },
-  { key: "focus", tag: "Focus", title: "Sections that swap", media: sized("v-focus-open", 2400, 1350, 1200), was: "Any section could open into the main area while the map shrank. Here, the rover’s data is open.", next: "It showed every value, but opening one pushed the map aside." },
-  { key: "systems", tag: "Final", title: "Systems", zoom: { crop: pic("sys-zoom", 1216, 984), full: pic("sys-full", 1000, 562), panel: pic("sys-panel", 1216, 1824) }, was: "Rover and suit share one vitals card. Details open beside the map, never over it.", next: null },
+  { tag: "V1", next: "Small text, equal-weight panels, and warnings with no next step." },
+  { tag: "V1, left screen", next: "The map knew nothing about battery, oxygen or tasks." },
+  { tag: "V1, right screen", next: "Opening one page hid the other." },
+  { tag: "v2.0", next: "Tabs hid one astronaut’s data behind another’s." },
+  { tag: "Focus", next: "Opening a section pushed the map aside." },
+  { tag: "Final", next: "The map never moves, and each astronaut sees only what’s theirs." },
 ];
 
 export const LOWFI = [
@@ -188,13 +162,13 @@ export const CORVUS = [
 ];
 
 export const LEARNINGS = [
-  { assumed: "Removing the tabs was the goal.", title: "Old problems come back in new layouts", body: "I rebuilt them in v2.0. Going back to the crew’s questions is what caught it." },
-  { assumed: "Making the problem grow, or move to the top, would help the crew.", title: "Stability is a feature", body: "Several strong ideas lost because things moved. Under stress, knowing where to look beats a cleverer layout." },
-  { assumed: "Keeping everything visible was enough.", title: "Extreme contexts sharpen decisions", body: "Every second matters on the Moon, so every element had to earn its place." },
+  { key: "back", title: "Old problems come back", body: "I rebuilt the tabs in v2.0. The crew’s questions caught it." },
+  { key: "still", title: "Stability is a feature", body: "Under stress, knowing where to look beats a cleverer layout." },
+  { key: "earn", title: "Everything earns its place", body: "Every second matters on the Moon." },
 ];
 
 export const NOW = [
-  { key: "tasks", title: "Tasks menu", body: "The AR task list that guides crew step by step through procedures." },
-  { key: "overlay", title: "HUD overlay", body: "Keeps EVA time, O2 and the active step in view while the task menu is open." },
-  { key: "uia", title: "UIA ingress and egress", body: "Shows only the current task’s steps and points to the matching switch on the UIA panel." },
+  { key: "list", title: "Tasks menu", body: "Designing the AR task list that guides crew step by step through procedures." },
+  { key: "overlay", title: "HUD overlay", body: "Integrating the task menu with the HUD overlay so EVA time, O2 and the active step stay in view." },
+  { key: "check", title: "UIA ingress and egress", body: "A shortened subtask menu that shows only the current task's steps, pointing to the matching switch on the UIA panel." },
 ];

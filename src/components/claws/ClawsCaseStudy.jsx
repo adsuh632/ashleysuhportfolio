@@ -1,9 +1,10 @@
 import {
-  LEARNINGS, MEDIA, META, NOW, PICS, RESEARCH, SECTIONS,
+  MEDIA, META, NOW, PICS, REQUIREMENTS, RESEARCH, SECTIONS, VERSIONS,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
-import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard, StartScreens, Versions, WhyBack } from "./demos.jsx";
+import { Constraints, CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard } from "./demos.jsx";
+import { LearnedDrawings } from "./Learned.jsx";
 import Slot from "./Slot.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
@@ -14,14 +15,32 @@ function Img({ media, alt, className }) {
   return <img className={className} src={media.src} srcSet={media.srcSet} sizes={media.sizes} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" {...zoom(media, alt)} />;
 }
 
-function Pic({ media, alt, caption }) {
+function Pic({ media, alt, caption, className = "" }) {
   return (
-    <figure className="cl-pic" style={{ "--ar": media.width / media.height }}>
-      <Img media={media} alt={alt} />
+    <figure className={`cl-pic ${className}`} style={{ "--ar": media.width / media.height }}>
+      {media.phone ? (
+        <picture>
+          <source media="(max-width: 639px)" srcSet={media.phone.src} width={media.phone.width} height={media.phone.height} />
+          <Img media={media} alt={alt} />
+        </picture>
+      ) : <Img media={media} alt={alt} />}
       {caption ? <figcaption className="gl-caption">{caption}</figcaption> : null}
     </figure>
   );
 }
+
+const NOW_ICONS = {
+  list: "M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11",
+  overlay: "M4 5h16v14H4zM4 9h16M9 13h6",
+  check: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.2l2.4 2.4 4.700-5",
+};
+const NowIcon = ({ name }) => <span className="cl-now-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={NOW_ICONS[name]} /></svg></span>;
+
+const toSolution = (e) => {
+  e.preventDefault();
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("solution").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+};
 
 export default function ClawsCaseStudy() {
   return (
@@ -49,16 +68,27 @@ export default function ClawsCaseStudy() {
             </dl>
             <figure className="gl-figure gl-hero">
               <div className="gl-panel gl-panel--glow gl-panel--hero">
-                <Anim media={MEDIA.hero} alt="The redesigned rover dashboard: choosing a route, driving, and an oxygen alert" className="gl-shot" eager />
+                <Anim media={MEDIA.hero} alt="Close-up of the vitals card beside the map: opening all readings, a few turning amber and red, then switching astronauts" className="gl-shot" eager />
               </div>
             </figure>
-            <div className="cl-context">
-              <Pic media={PICS.crew} alt="Two crew members inside a rover cabin, with four small displays under the windshield and a lunar scene outside" caption="JAXA simulated driving at Johnson Space Center" />
-              <p className="gl-body">
-                I studied the rovers NASA is testing for Artemis. Each cockpit spreads information across several displays around the
-                windshield, and that shaped my multi-display approach.
-              </p>
-            </div>
+            <a href="#solution" className="cl-jump" onClick={toSolution}>
+              Jump to final solution
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </a>
+          </section>
+
+          {/* Overview */}
+          <section className="gl-section" aria-label="Overview">
+            <SectionHead eyebrow="Overview" title="A mission dashboard for lunar rover crews">
+              GEMINI is CLAWS&apos; entry in NASA SUITS 2026, a national competition where university teams design AR interfaces and pressurized
+              rover control systems for lunar astronauts. I owned the pressurized rover (PR) dashboard, the interface crew rely on to monitor
+              and coordinate a mission from inside the rover.
+            </SectionHead>
+            <h3 className="gl-h3 cl-sub">Problem: Astronauts can&apos;t afford to navigate.</h3>
+            <p className="gl-body">
+              During an EVA, crew handle several time-sensitive tasks at once: driving across terrain, monitoring suit vitals, coordinating
+              with the crew member outside, and managing autonomous systems.
+            </p>
           </section>
 
           {/* Starting point */}
@@ -67,31 +97,50 @@ export default function ClawsCaseStudy() {
               The 2024–25 dashboard split a mission across tabs, so crew had to change pages while driving. I proposed a dashboard with
               no navigation, where critical information is always visible. Some features were removed to make that possible. The direction was approved, and our team brought it into the rover as three displays.
             </SectionHead>
-            <StartScreens />
-          </section>
-
-          {/* Why */}
-          <section id="why" className="gl-section">
-            <SectionHead eyebrow="Why I went back" title="Everything was visible. Not everything was clear.">
-              Panels competed at the same size, and a warning didn’t say what to do next. A review with my team lead made the gaps concrete.
-            </SectionHead>
-            <WhyBack />
+            <Pic media={PICS.web2425} alt="Five screens of the 2024–25 rover dashboard, laid out side by side" caption="The 2024–25 PR web dashboard" />
           </section>
 
           {/* Research */}
           <section id="research" className="gl-section">
-            <SectionHead eyebrow="Research" title="Nine questions a crew member asks">
-              I organized everything around what the crew needs to know. Pick a question to follow it from pain point to NASA requirement.
+            <SectionHead eyebrow="Research" title="Learning from NASA's rover cockpits">
+              I studied the rovers NASA is testing for Artemis, including a prototype in the Arizona desert and JAXA&apos;s simulated driving at
+              Johnson Space Center. Each cockpit spreads information across several displays around the windshield, and that shaped my
+              multi-display approach.
             </SectionHead>
+            <div className="cl-cockpits">
+              <Pic media={PICS.arizona} alt="A driver in a prototype rover cabin, looking out over the Arizona desert" caption="Prototype rover testing in Arizona" />
+              <Pic media={PICS.jscDriving} alt="A driver using a joystick in front of several stacked screens" caption="JAXA simulated driving at JSC" />
+              <Pic media={PICS.jscCrew} alt="Two crew members in a rover cabin, with small displays under the windshield" caption="JAXA simulated driving at JSC" />
+            </div>
+
+            <h3 className="gl-h3 cl-sub">What the PR had to support</h3>
+            <p className="gl-body">
+              NASA&apos;s SUITS requirements define what&apos;s required for a minimum viable product (&quot;shall&quot;), what&apos;s a secondary
+              priority (&quot;should&quot;), and what&apos;s a stretch goal (&quot;may&quot;). The PR interface had to cover:
+            </p>
+            <ul className="cl-bento">
+              {REQUIREMENTS.map((x, n) => (
+                <li key={x.t}>
+                  {n === 0 ? <p className="gl-eyebrow">Core requirement</p> : null}
+                  <h4 className={n === 0 ? "gl-h3" : "gl-h4"}>{x.t}</h4>
+                  <p className="gl-small">{x.d}</p>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="gl-h3 cl-sub">Designing under real mission constraints</h3>
+            <Constraints />
+
+            <h3 className="gl-h3 cl-sub">Nine questions a crew member asks</h3>
+            <p className="gl-body">
+              I turned these requirements and constraints into design principles, grouped by what the crew needs to know. Pick a question to
+              follow it from pain point to NASA requirement.
+            </p>
             <QuestionBoard />
             <Pic media={PICS.boardQuestions} alt="FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" />
             <p className="cl-tap">Tap the board to enlarge it.</p>
-            <div className="cl-trio">
-              <Pic media={PICS.structure} alt="Design structure of the rover cabin: windshields around two crew displays and a central display with camera views" caption="Design structure of the cabin" />
-              <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="What belongs on each display" />
-              <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking it on the real setup" />
-            </div>
-            <h3 className="gl-h3 gl-gap">What the research changed</h3>
+
+            <h3 className="gl-h3 cl-sub">What the research changed</h3>
             <ol className="gl-people cl-people">
               {RESEARCH.map((r) => (
                 <li key={r.who}>
@@ -107,24 +156,45 @@ export default function ClawsCaseStudy() {
             </ol>
           </section>
 
-          {/* Iterations */}
-          <section id="iterations" className="gl-section">
-            <div className="cl-lead">
-              <div className="cl-duo cl-firsts">
-                <Pic media={PICS.gridLowFi} alt="Low-fidelity grid: a header, one large area and four smaller ones, all on one screen" caption="The first grid put everything on one screen." />
-                <Pic media={PICS.timerLowFi} alt="Low-fidelity grid with a Mission Timer pop-up covering the middle of the screen" caption="The mission timer was tried as a pop-up, then moved into the fixed header." />
-              </div>
-              <LowFiDoor title="17 low-fidelity ideas I sketched along the way" />
-            </div>
-            <SectionHead eyebrow="Iterations" title="Six designs, and why each one changed">
-              Each version answered one question and exposed the next. The first three belong to the official project. The rest came after it.
+          {/* Ideation */}
+          <section id="ideation" className="gl-section">
+            <SectionHead eyebrow="Ideation" title="Layout brainstorming">
+              Before committing to panels, I mapped where each display could sit around the windshield: a HUD on the glass, a central display
+              for camera views, and a dedicated display for each crew member. I pulled references from automotive dashboards and game
+              interfaces to test how much each screen could hold at a glance.
             </SectionHead>
-            <Versions />
+            <Pic media={PICS.structure} alt="Displays mapped around the rover windshield: one for each crew member and a central display with camera views" />
+
+            <h3 className="gl-h3 cl-sub">Content in its own module</h3>
+            <p className="gl-body">
+              Before wireframing, I mapped which information belonged on which screen. The center display is fixed to the live rover camera
+              feed. The left and right screens anchor to EV 1 and EV 2, and each branches into deeper views for specific mission phases
+              without disrupting the main dashboard.
+            </p>
+            <Pic media={PICS.modules} alt="Structure of the three screens: EV 1 on the left, a fixed camera view in the center and EV 2 on the right" />
+            <div className="cl-trio">
+              <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="What belongs on each display" />
+              <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking it on the real setup" />
+            </div>
+            <Pic className="cl-panels" media={PICS.panels} alt="Three monitors on arms showing the dashboard, the live rover view and the map" caption="Multi-panel interface: EV.1, Live View, EV.2" />
+            <LowFiDoor title="17 low-fidelity ideas I sketched along the way" />
           </section>
 
-          {/* Design */}
-          <section id="design" className="gl-section">
-            <SectionHead eyebrow="The design" title="One mission, start to finish">
+          {/* Iterations */}
+          <section id="iterations" className="gl-section">
+            <SectionHead eyebrow="Iterations" title="Six designs, and why each one changed">
+              The first three belong to the official project. The rest came after it.
+            </SectionHead>
+            <Pic media={PICS.iterations} alt="All six designs side by side: V1, its left and right screens, v2.0, Focus, and the final Systems design" />
+            <p className="cl-tap">Tap the image to enlarge it.</p>
+            <ol className="cl-reasons">
+              {VERSIONS.map((v) => <li key={v.tag}><h3 className="gl-small">{v.tag}</h3><p className="gl-small">{v.next}</p></li>)}
+            </ol>
+          </section>
+
+          {/* Solution */}
+          <section id="solution" className="gl-section">
+            <SectionHead eyebrow="Solution" title="One mission, start to finish">
               The map stays on the left. Vitals, tasks and Corvus stay on the right, always in the same order. Here’s how that holds up during a
               search.
             </SectionHead>
@@ -133,51 +203,32 @@ export default function ClawsCaseStudy() {
             <CorvusLab />
           </section>
 
-          {/* Results */}
-          <div className="cl-results"><Slot id="results"><Orbit /></Slot></div>
-
-          {/* Reflection */}
-          <section id="reflection" className="gl-section">
-            <SectionHead eyebrow="Reflection" title="What I learned" />
-            <Slot id="reflection">
-            <ol className="cl-shift">
-              {LEARNINGS.map((l) => (
-                <li key={l.title}>
-                  <div>
-                    <p className="gl-kicker">What I assumed</p>
-                    <p className="cl-shift-was">{l.assumed}</p>
-                  </div>
-                  <div className="cl-shift-now">
-                    <p className="gl-kicker">What I know now</p>
-                    <h3>{l.title}</h3>
-                    <p className="gl-small">{l.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            </Slot>
+          {/* Outcome */}
+          <section id="outcome" className="gl-section">
+            <SectionHead eyebrow="Outcome" title="Presented at NASA, project complete" />
+            <Orbit />
             <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
+            <h3 className="gl-h3 cl-sub">What I learned</h3>
+            <Slot id="learned"><LearnedDrawings /></Slot>
           </section>
 
           {/* Now */}
           <section id="now" className="gl-section">
             <SectionHead eyebrow="Now" title="What I'm working on now at CLAWS">
-              With the PR project closed, I've moved to CLAWS' AR interfaces, designing what astronauts see in the HoloLens while they work
+              With the PR project closed, I&apos;ve moved to CLAWS&apos; AR interfaces, designing what astronauts see in the HoloLens while they work
               through EVA procedures.
             </SectionHead>
-            <Slot id="now">
-            <div className="cl-hud">
-              <Pic media={PICS.hud} alt="HoloLens view of UIA ingress, with the HUD bar on top, the task menu on the left and a line to the matching switch" caption="My current iteration, during UIA ingress." />
-              <ul className="cl-now">
+            <div className="cl-now">
+              <ul>
                 {NOW.map((n) => (
-                  <li key={n.key} className={`cl-now--${n.key}`}>
-                    <h3 className="gl-h4">{n.title}</h3>
+                  <li key={n.key}>
+                    <h3 className="gl-h4"><NowIcon name={n.key} />{n.title}</h3>
                     <p className="gl-small">{n.body}</p>
                   </li>
                 ))}
               </ul>
+              <Pic media={PICS.hud} alt="HoloLens view of UIA ingress, with the HUD bar on top, the task menu on the left and a line to the matching switch" caption="HUD overlay and shortened subtask menu during UIA ingress" />
             </div>
-            </Slot>
           </section>
           <Slot id="reset" />
         </article>
