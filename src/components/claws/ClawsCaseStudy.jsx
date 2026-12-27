@@ -3,7 +3,7 @@ import {
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
-import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard, Versions, WhyBack } from "./demos.jsx";
+import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard, StartScreens, Versions, WhyBack } from "./demos.jsx";
 import Slot from "./Slot.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
@@ -32,8 +32,8 @@ export default function ClawsCaseStudy() {
         <article className="gl-article">
           {/* Overview */}
           <section id="overview" className="gl-intro">
-            <Slot id="label"><p className="gl-meta-label">NASA SUITS Challenge 2026, and the redesign after it</p></Slot>
-            <Slot id="title"><h1 className="gl-h1">GEMINI: Keeping a lunar rover crew aware without switching pages</h1></Slot>
+            <p className="gl-meta-label">Presented at NASA SUITS 2026, then refined</p>
+            <h1 className="gl-h1">GEMINI: Keeping a lunar rover crew aware without switching pages</h1>
             <p className="gl-body">
               Two astronauts drive a pressurized rover across the Moon to find a lost vehicle, while watching their suits, battery and
               oxygen. I designed the rover dashboard for CLAWS, our NASA SUITS team. After the official project ended, I kept refining it
@@ -52,7 +52,6 @@ export default function ClawsCaseStudy() {
                 <Anim media={MEDIA.hero} alt="The redesigned rover dashboard: choosing a route, driving, and an oxygen alert" className="gl-shot" eager />
               </div>
             </figure>
-            <Slot id="results" at={0}><Orbit /></Slot>
           </section>
 
           {/* Starting point */}
@@ -61,11 +60,7 @@ export default function ClawsCaseStudy() {
               The 2024–25 dashboard split a mission across five tabs, so crew had to change pages while driving. I proposed a dashboard with
               no navigation, where critical information is always visible. That direction was approved, and our team brought it into the rover as three displays.
             </SectionHead>
-            <Slot id="start">
-            <Pic media={PICS.pr2425} alt="The 2024–25 dashboard: five screens with video calls on the left and a row of tabs above the rover data" />
-            <p className="cl-tap">Tap the image to enlarge it.</p>
-            </Slot>
-            <Slot id="results" at={1} />
+            <Slot id="start"><StartScreens /></Slot>
           </section>
 
           {/* Why */}
@@ -73,7 +68,7 @@ export default function ClawsCaseStudy() {
             <SectionHead eyebrow="Why I went back" title="Everything was visible. Not everything was clear.">
               Panels competed at the same size, and a warning didn’t say what to do next. A review with my team lead made the gaps concrete.
             </SectionHead>
-            <Slot id="why"><WhyBack /></Slot>
+            <WhyBack />
           </section>
 
           {/* Research */}
@@ -81,8 +76,7 @@ export default function ClawsCaseStudy() {
             <SectionHead eyebrow="Research" title="Nine questions a crew member asks">
               I organized everything around what the crew needs to know. Pick a question to follow it from pain point to NASA requirement.
             </SectionHead>
-            <Slot id="research">
-            <Slot id="questions"><QuestionBoard /></Slot>
+            <QuestionBoard />
             <Pic media={PICS.boardQuestions} alt="FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" />
             <p className="cl-tap">Tap the board to enlarge it.</p>
             <div className="cl-trio">
@@ -104,17 +98,15 @@ export default function ClawsCaseStudy() {
                 </li>
               ))}
             </ol>
-            </Slot>
           </section>
 
           {/* Iterations */}
           <section id="iterations" className="gl-section">
-            <Slot id="lowfi" at={1} />
-            <SectionHead eyebrow="Iterations" title={<Slot id="versionsTitle">Six designs, and why each one changed</Slot>}>
+            <div className="cl-lead"><LowFiDoor title="17 low-fidelity ideas I sketched along the way" /></div>
+            <SectionHead eyebrow="Iterations" title="Six designs, and why each one changed">
               Each version answered one question and exposed the next. The first three belong to the official project. The rest came after it.
             </SectionHead>
-            <Slot id="versions"><Versions /></Slot>
-            <Slot id="lowfi" at={0}><LowFiDoor title="Between Focus and the final design: 17 low-fidelity ideas" /></Slot>
+            <Versions />
           </section>
 
           {/* Design */}
@@ -128,7 +120,8 @@ export default function ClawsCaseStudy() {
             <CorvusLab />
           </section>
 
-          <Slot id="results" at={2} />
+          {/* Results */}
+          <div className="cl-results"><Slot id="results"><Orbit /></Slot></div>
 
           {/* Reflection */}
           <section id="reflection" className="gl-section">

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useZoom } from "../Lightbox.jsx";
 import { Anim } from "../glinted/parts.jsx";
-import { CORVUS, DECISIONS, LOWFI, MEDIA, OUTCOMES, REVIEW, QUESTIONS, VERSIONS } from "../../data/clawsRedesign.js";
+import { CORVUS, DECISIONS, LOWFI, MEDIA, OUTCOMES, REVIEW, QUESTIONS, START, VERSIONS } from "../../data/clawsRedesign.js";
 
 // Arrow keys, Home and End move between tabs, as screen reader users expect.
 function useTabKeys(count, setIndex) {
@@ -43,15 +43,20 @@ function Tabs({ id, label, items, index, setIndex, className = "" }) {
   );
 }
 
+// Four-point glints: left %, top %, size, delay. Placed by hand so none lands on the words.
+const GLINTS = [[37, 30, 20, 0], [59, 71, 24, 1.1], [44, 12, 12, 2.3], [52, 88, 14, 3.1], [33, 62, 12, 0.7], [62, 34, 16, 1.9], [40, 78, 10, 2.8], [56, 20, 10, 3.7], [30, 86, 16, 4.2], [17, 58, 10, 1.5], [22, 76, 14, 3.4], [64, 8, 12, 0.4], [8, 90, 10, 2.1], [95, 55, 12, 4.6]];
+
 // Results from the official project, in orbit around the Moon. The words stay still enough to read.
-export function Orbit({ children = null }) {
+// tone: the background and the colors that go with it (see .vo--night in Claws.css).
+export function Orbit({ tone = "night" }) {
   return (
-    <div className="vo" data-no-reveal="">
+    <div className={`vo vo--${tone}`} data-no-reveal="">
       <div className="vo-sky" aria-hidden="true">
+        <span className="vo-glow" />
         <span className="vo-core" />
         {[1, 2, 3].map((n) => <span key={n} className={`vo-ring vo-ring--${n}`}><i /></span>)}
       </div>
-      {children}
+      <div className="vo-glints" aria-hidden="true">{GLINTS.map(([l, t, size, d]) => <i key={`${l}-${t}`} style={{ left: `${l}%`, top: `${t}%`, width: size, height: size, animationDelay: `${-d}s` }} />)}</div>
       <ul>
         {OUTCOMES.map((o, n) => (
           <li key={o.title} className={`vo-item vo-item--${"abc"[n]}`}>
@@ -66,9 +71,9 @@ export function Orbit({ children = null }) {
 }
 
 // The FigJam board, one column at a time: pick a crew question and follow it down to NASA's requirement.
-export function QuestionBoard({ items = QUESTIONS }) {
+export function QuestionBoard() {
   const [i, setI] = useState(2);
-  const q = items[i];
+  const q = QUESTIONS[i];
   const notes = [
     ["pain", "Pain point", q.pain],
     ["evidence", "Evidence", q.evidence],
@@ -78,7 +83,7 @@ export function QuestionBoard({ items = QUESTIONS }) {
   ];
   return (
     <div className="cl-board">
-      <Tabs id="cl-q" label="Crew questions" items={items.map((x) => x.q)} index={i} setIndex={setI} />
+      <Tabs id="cl-q" label="Crew questions" items={QUESTIONS.map((x) => x.q)} index={i} setIndex={setI} />
       <div role="tabpanel" id="cl-q-panel" aria-labelledby={`cl-q-tab-${i}`} className="cl-notes">
         {notes.map(([k, label, text]) => (
           <div key={k} className={`cl-note cl-note--${k}`}>
@@ -99,7 +104,7 @@ const Chevron = ({ flip }) => (
 
 // Shared by every slider on the page. It moves on by itself while on screen, and waits while someone is hovering or using it.
 // times: how long each slide stays, in ms.
-export function useSlides(times) {
+function useSlides(times) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const [i, setI] = useState(0);
@@ -122,6 +127,7 @@ export function useSlides(times) {
     i, setI, count, running, playing, reduce,
     go: (n) => setI((n + count) % count),
     toggle: () => setPlaying((v) => !v),
+    stop: () => setPlaying(false),
     bind: {
       ref,
       onPointerEnter: (e) => { if (e.pointerType === "mouse") setHeld(true); },
@@ -132,9 +138,9 @@ export function useSlides(times) {
   };
 }
 
-export const PlayButton = ({ s }) => (s.reduce ? null : <button type="button" className="cl-play" onClick={s.toggle}>{s.playing ? "Pause" : "Play"}</button>);
+const PlayButton = ({ s }) => (s.reduce ? null : <button type="button" className="cl-play" onClick={s.toggle}>{s.playing ? "Pause" : "Play"}</button>);
 
-export function Arrows({ s, what }) {
+function Arrows({ s, what }) {
   return (
     <>
       <button type="button" className="cl-arrow cl-arrow--prev" aria-label={`Previous ${what}`} onClick={() => s.go(s.i - 1)}><Chevron flip /></button>
@@ -143,7 +149,7 @@ export function Arrows({ s, what }) {
   );
 }
 
-export function Dots({ s, names }) {
+function Dots({ s, names }) {
   return (
     <div className="cl-dots">
       {names.map((name, n) => (
@@ -154,41 +160,100 @@ export function Dots({ s, names }) {
   );
 }
 
-export const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
+const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
 
-// Team lead feedback: one feature at a time, titled, before and after.
-// Every slide sits in the same grid cell, so the page below never moves when the slide changes.
-const WHY_MS = REVIEW.map((r) => 7000 + 1000 * r.sides.reduce((n, x) => n + x.points.length, 0));
-export function WhyBack() {
+// The 2024–25 dashboard, flicking through its tabs. A chevron, a swipe or an arrow key takes over and stops the autoplay.
+// layout: where the words sit, "beside" the screens or "above" them.
+const START_MS = START.map(() => 1300);
+export function StartScreens({ layout = "beside" }) {
   const zoom = useZoom();
+  const s = useSlides(START_MS);
+  const touch = useRef(null);
+  const step = useRef(null);
+  const move = (by) => { s.stop(); s.setI((n) => (n + by + START.length) % START.length); };
+  step.current = move;
+  useEffect(() => {
+    // Arrow keys work while the screens are in view, unless focus is in something else that uses them.
+    const onKey = (e) => {
+      const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      const box = s.bind.ref.current;
+      if (!by || !box || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || document.querySelector("dialog[open], [role='dialog']")) return;
+      const at = document.activeElement;
+      if (at && at !== document.body && !box.contains(at)) return;
+      const r = box.getBoundingClientRect();
+      const mid = window.innerHeight / 2;
+      if (!box.contains(at) && (r.top > mid || r.bottom < mid)) return;
+      e.preventDefault();
+      step.current(by);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [s.bind.ref]);
+  const onTouchEnd = (e) => {
+    if (!touch.current) return;
+    const dx = e.changedTouches[0].clientX - touch.current[0];
+    const dy = e.changedTouches[0].clientY - touch.current[1];
+    touch.current = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { e.preventDefault(); move(dx < 0 ? 1 : -1); }
+  };
+  return (
+    <div className={`cl-start cl-start--${layout}`} {...carousel("The 2024–25 dashboard, tab by tab")} {...s.bind}>
+      <ol className="cl-start-text">
+        {START.map((x, n) => (
+          <li key={x.t} className={n === s.i ? "is-on" : ""} aria-current={n === s.i ? "true" : undefined}>
+            <h3 className="gl-h4">{x.t}</h3>
+            <p className="gl-small gl-ink">{x.has}</p>
+            <p className="gl-small">{x.cost}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="cl-start-main">
+        <div className="cl-start-stage" onTouchStart={(e) => { touch.current = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }} onTouchEnd={onTouchEnd}>
+          <div className="cl-start-screen">
+            {START.map((x, n) => {
+              const alt = `2024–25 dashboard, ${x.t} tab`;
+              return <img key={x.t} className={n === s.i ? "is-on" : ""} aria-hidden={n !== s.i} src={x.media.src} srcSet={x.media.srcSet} sizes={x.media.sizes} width={x.media.width} height={x.media.height} alt={alt} loading="lazy" decoding="async" {...zoom(x.media, alt)} tabIndex={n === s.i ? 0 : -1} />;
+            })}
+          </div>
+          <Arrows s={{ i: s.i, go: (n) => move(n - s.i) }} what="tab" />
+        </div>
+        <Dots s={{ ...s, setI: (n) => { s.stop(); s.setI(n); } }} names={START.map((x) => x.t)} />
+      </div>
+    </div>
+  );
+}
+
+// Team lead feedback: one feature at a time, with a before and after switch on the image.
+// Every slide sits in the same grid cell, so the page below never moves when the slide changes.
+function WhySlide({ x, on }) {
+  const zoom = useZoom();
+  const [k, setK] = useState(1);
+  const side = x.sides[k];
+  const alt = `${side.label}: ${side.alt}`;
+  return (
+    <div className={`cl-why-slide${on ? " is-on" : ""}`} aria-hidden={!on}>
+      <div>
+        <img src={side.media.src} width={side.media.width} height={side.media.height} alt={alt} loading="lazy" decoding="async" {...zoom(side.media, alt)} />
+        <div className="cl-flip" role="group" aria-label="Which screen">
+          {x.sides.map((y, n) => <button key={y.label} type="button" aria-pressed={n === k} onClick={() => setK(n)}>{y.label}</button>)}
+        </div>
+      </div>
+      <div className="cl-why-side">
+        <p className="gl-kicker">{x.short}</p>
+        <h3>{x.head}</h3>
+        {x.lines.map((l) => <p key={l} className="gl-body">{l}</p>)}
+      </div>
+    </div>
+  );
+}
+
+const WHY_MS = REVIEW.map(() => 8000);
+export function WhyBack() {
   const s = useSlides(WHY_MS);
   return (
     <div className="cl-carousel cl-why" {...carousel("What changed after my team lead's feedback")} {...s.bind}>
       <div className="cl-why-stack" aria-live={s.running ? "off" : "polite"}>
-        {REVIEW.map((x, n) => (
-          <div key={x.key} className={`cl-why-slide${n === s.i ? " is-on" : ""}`} aria-hidden={n !== s.i}>
-            <div className="cl-slide-head">
-              <h3>{x.short}</h3>
-              <p className="gl-small">Team lead: “{x.said}.”</p>
-            </div>
-            <div className="cl-why-pair">
-              {x.sides.map((side, k) => (
-                  <figure key={side.label} className={side.after || k ? "is-after" : "is-before"}>
-                    <div className="cl-why-shot">
-                      <img src={side.media.src} width={side.media.width} height={side.media.height} alt={`${side.label}: ${side.alt}`} loading="lazy" decoding="async" {...zoom(side.media, `${side.label}: ${side.alt}`)} />
-                    </div>
-                    <figcaption>
-                      <p className="cl-why-label">{side.label}</p>
-                      <ul>
-                        {side.points.map((t) => <li key={t}>{t}</li>)}
-                      </ul>
-                    </figcaption>
-                  </figure>
-              ))}
-            </div>
-            <p className="gl-body cl-slide-note">{x.did}</p>
-          </div>
-        ))}
+        {REVIEW.map((x, n) => <WhySlide key={x.key} x={x} on={n === s.i} />)}
         <Arrows s={s} what="feature" />
       </div>
       <Dots s={s} names={REVIEW.map((r) => r.short)} />

@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import Slot from "../claws/Slot.jsx";
 import { distance, stagger, transition, viewport } from "../../motion/tokens.js";
 
 // Image-first card: the screenshot sits on a soft tinted panel, then a small
@@ -78,7 +77,7 @@ export default function CaseStudyCard({ project, index = 0 }) {
         </div>
         <div className="cs-text">
           <p className="cs-eyebrow">{[company, year].filter(Boolean).join(" · ")}</p>
-          <h2 className="cs-title">{project.id === "nasa-suits" ? <Slot id="homeTitle">{title}</Slot> : title}</h2>
+          <h2 className="cs-title">{title}</h2>
           {tagList.length ? <p className="cs-tags">{tagList.join(" · ")}</p> : null}
         </div>
       </Link>

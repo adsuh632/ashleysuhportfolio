@@ -20,7 +20,6 @@ export const MEDIA = {
 };
 
 export const PICS = {
-  pr2425: sized("pr-2425", 2855, 2560, 1200),
   boardQuestions: sized("board-questions", 2872, 2642, 1200),
   structure: pic("structure", 1345, 670),
   whiteboard: pic("whiteboard", 756, 555),
@@ -55,38 +54,50 @@ export const OUTCOMES = [
   { big: "NASA", title: "Presented in Houston", body: "I designed the rover dashboard and worked with the AI and Web teams on bringing in live telemetry." },
 ];
 
-// Team lead feedback. Each image has its points right under it.
+// The 2024–25 dashboard, one tab at a time. Only the tabs whose screens still exist.
+const start = (name) => sized(`start-${name}`, 2400, 1350, 1200);
+export const START = [
+  { t: "Rover", media: start("rover"), has: "Battery, oxygen, speed and incline, with a small trip map.", cost: "Suit readings and the full map are each behind another tab." },
+  { t: "Vitals", media: start("vitals"), has: "Suit readings, one astronaut at a time.", cost: "There’s no map here, and seeing the other astronaut takes a switch." },
+  { t: "Navigation", media: start("nav"), has: "The map, stations, a danger zone and two kinds of route.", cost: "Battery and oxygen aren’t on this screen, so the cost of a route is somewhere else." },
+];
+
+// What changed after my team lead's feedback: a headline and two lines beside each pair of screens.
 export const REVIEW = [
   {
-    key: "nav", short: "Navigation", said: "Make it clickable, starting with navigation",
-    did: "The crew sets a waypoint, compares routes and drives.",
+    key: "nav", short: "Navigation",
+    head: "Three routes to compare",
+    lines: ["Before, the route was something to look at.", "Now the crew compares battery at return, then drives."],
     sides: [
-      { label: "Before", media: pic("why-nav-before", 1000, 688), alt: "V1 route card beside the map", points: ["The route was something to look at."] },
-      { label: "After", media: pic("why2-nav-after", 1216, 840), alt: "Corvus listing three routes with their battery at return", points: ["Three routes to compare, each with its battery at return.", "The crew starts the drive from here."] },
+      { label: "Before", media: pic("why-nav-before", 1000, 688), alt: "V1 route card beside the map" },
+      { label: "After", media: pic("why2-nav-after", 1216, 840), alt: "Corvus listing three routes with their battery at return" },
     ],
   },
   {
-    key: "alert", short: "Wrong readings", said: "Show what happens when a reading goes wrong",
-    did: "Is it a leak, or a broken sensor? The crew sees the evidence, then decides.",
+    key: "alert", short: "Wrong readings",
+    head: "Evidence before a decision",
+    lines: ["Oxygen drops to 0%, but both pressures are steady.", "The crew treats it as real or uses the backup."],
     sides: [
-      { label: "The alert", after: true, media: pic("why2-alert-1", 1216, 720), alt: "Vitals with an alert: oxygen storage reads 0%", points: ["Oxygen drops to 0%."] },
-      { label: "The choice", after: true, media: pic("why2-alert-2", 1216, 840), alt: "Corvus showing the evidence and two choices: treat as real, or use backup", points: ["The last good value was 94.2%.", "Both pressures are steady, so it looks like a sensor fault.", "The crew treats it as real or uses the backup."] },
+      { label: "The alert", media: pic("why2-alert-1", 1216, 720), alt: "Vitals with an alert: oxygen storage reads 0%" },
+      { label: "The choice", media: pic("why2-alert-2", 1216, 840), alt: "Corvus showing the evidence and two choices: treat as real, or use backup" },
     ],
   },
   {
-    key: "suits", short: "EVA1 and EVA2", said: "It’s unclear how the crew switches between EVA1 and EVA2",
-    did: "Each astronaut got a designated screen, so nobody has to switch to find their own suit.",
+    key: "suits", short: "EVA1 and EVA2",
+    head: "One card for rover and suit",
+    lines: ["Before, small text in panels of equal weight.", "Now bars show how much is left."],
     sides: [
-      { label: "Before", media: pic("why2-vitals-before", 900, 654), alt: "V1 vitals: a battery alert above lists of support and thermal readings", points: ["Small text, in panels of equal weight."] },
-      { label: "After", media: pic("why2-vitals-after", 1216, 720), alt: "Rover and EVA1 vitals side by side in one card", points: ["Rover and suit share one card.", "Bars show how much is left."] },
+      { label: "Before", media: pic("why2-vitals-before", 900, 654), alt: "V1 vitals: a battery alert above lists of support and thermal readings" },
+      { label: "After", media: pic("why2-vitals-after", 1216, 720), alt: "Rover and EVA1 vitals side by side in one card" },
     ],
   },
   {
-    key: "corvus", short: "Corvus", said: "Bring in Corvus, our AI assistant",
-    did: "Corvus asks before it changes anything.",
+    key: "corvus", short: "Corvus",
+    head: "It asks before it acts",
+    lines: ["Before, Corvus was a button to start talking.", "Now it shows the change and its cost, then waits."],
     sides: [
-      { label: "Before", media: pic("why-corvus-before", 1000, 688), alt: "An earlier page with a Talk To Corvus button", points: ["Corvus was a button to start talking."] },
-      { label: "After", media: pic("why2-corvus-after", 1216, 840), alt: "Corvus asking to drive the shortest route, with its distance, slope and battery at return", points: ["It shows what will change.", "It shows the cost: distance, slope and battery.", "It waits until the crew holds to approve."] },
+      { label: "Before", media: pic("why-corvus-before", 1000, 688), alt: "An earlier page with a Talk To Corvus button" },
+      { label: "After", media: pic("why2-corvus-after", 1216, 840), alt: "Corvus asking to drive the shortest route, with its distance, slope and battery at return" },
     ],
   },
 ];
