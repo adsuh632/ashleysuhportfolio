@@ -199,24 +199,25 @@ export function Versions() {
   );
 }
 
-// The four design decisions. Each recording plays once, then the next one comes in.
-const DECISION_MS = DECISIONS.map((d) => d.ms);
+// The four features, laid out like Glinted's: text beside its own walkthrough, alternating sides.
 export function Decisions() {
-  const s = useSlides(DECISION_MS);
-  const d = DECISIONS[s.i];
   return (
-    <div className="cl-carousel cl-decisions" {...carousel("Design decisions")} {...s.bind}>
-      <div className="cl-slide-head cl-slide-head--num" aria-live={s.running ? "off" : "polite"}>
-        <span className="cl-num" aria-hidden="true">0{s.i + 1}</span>
-        <h3>{d.title}</h3>
-      </div>
-      <div className="cl-clip">
-        <Anim key={d.media} media={MEDIA[d.media]} alt={d.alt} />
-        <Arrows s={s} what="decision" />
-      </div>
-      <Dots s={s} names={DECISIONS.map((x) => x.title)} />
-      <p className="gl-body cl-slide-note">{d.body}</p>
-    </div>
+    <ol className="gl-features cl-features">
+      {DECISIONS.map((d, i) => (
+        <li key={d.media} className={`gl-feature${i % 2 ? " gl-feature--flip" : ""}`}>
+          <div className="gl-feature-text">
+            <h3 className="gl-feature-head">
+              <span className="gl-step-num">0{i + 1}</span>
+              <span className="gl-h3">{d.title}</span>
+            </h3>
+            <p className="gl-body">{d.body}</p>
+          </div>
+          <div className="gl-panel gl-panel--glow gl-panel--tight">
+            <Anim media={MEDIA[d.media]} alt={d.alt} className="gl-shot" />
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 

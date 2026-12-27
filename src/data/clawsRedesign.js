@@ -36,7 +36,6 @@ export const SECTIONS = [
   { id: "research", label: "Research" },
   { id: "iterations", label: "Iterations" },
   { id: "design", label: "The design" },
-  { id: "ai", label: "Building with AI" },
   { id: "reflection", label: "Reflection" },
   { id: "now", label: "Now at CLAWS" },
 ];
@@ -69,9 +68,9 @@ export const REVIEW = [
 ];
 
 export const RESEARCH = [
-  { who: "NASA’s 2022 rover field test", line: "Crews driving by camera misjudged their speed, so speed, tilt and heading always stay above the map." },
-  { who: "Control room practice", line: "Many control rooms keep normal values gray, so color here only means “act.”" },
-  { who: "A chat with an industrial engineer", line: "They judge every number against a baseline, so the battery bar marks what’s left at return." },
+  { kind: "Field test", who: "NASA’s 2022 rover test", found: "Crews driving by camera misjudged their speed.", changed: "Speed, tilt and heading always stay above the map." },
+  { kind: "Industry practice", who: "Control rooms", found: "Many keep normal values gray, so any color means “act.”", changed: "Readings stay neutral until one nears its limit." },
+  { kind: "Conversation", who: "An industrial engineer", found: "They judge every number against a clean baseline.", changed: "The battery bar marks what’s left at return." },
 ];
 
 // One column of the FigJam board per question, in the board's own words (lightly trimmed).
@@ -138,22 +137,16 @@ export const LOWFI = [
 ];
 
 export const DECISIONS = [
-  { media: "route", ms: 14600, title: "Show the cost before the crew commits", body: "The shortest route saves 7 minutes but crosses a hazard. Time, slope and battery at return sit side by side, and nothing moves until someone holds to approve.", alt: "Choosing between three routes, approving one, and the rover starting to drive" },
-  { media: "readings", ms: 11500, title: "Open the detail, keep the map", body: "All 46 readings open beside the map, never on top of it. Color appears only when a value nears its limit.", alt: "Opening all readings beside the map, with a few values turning amber and red" },
-  { media: "oxygen", ms: 12900, title: "Give the crew evidence, not just an alarm", body: "Oxygen reads 0%. Leak or broken sensor? The crew sees the last good value and two steady pressures, then decides.", alt: "An oxygen alert, the evidence beside it, and the crew switching to the backup sensor" },
-  { media: "pings", ms: 13400, title: "Let the search explain itself", body: "Each ping shrinks the search area. After three, the lost vehicle is located within 130 m.", alt: "Three pings shrinking the search area until the vehicle is located" },
+  { media: "route", title: "Show the cost before the crew commits", body: "The shortest route saves 7 minutes but crosses a hazard. Time, slope and battery at return sit side by side, and nothing moves until someone holds to approve.", alt: "Choosing between three routes, approving one, and the rover starting to drive" },
+  { media: "readings", title: "Open the detail, keep the map", body: "All 46 readings open beside the map, never on top of it. Color appears only when a value nears its limit.", alt: "Opening all readings beside the map, with a few values turning amber and red" },
+  { media: "oxygen", title: "Give the crew evidence, not just an alarm", body: "Oxygen reads 0%. Leak or broken sensor? The crew sees the last good value and two steady pressures, then decides.", alt: "An oxygen alert, the evidence beside it, and the crew switching to the backup sensor" },
+  { media: "pings", title: "Let the search explain itself", body: "Each ping shrinks the search area. After three, the lost vehicle is located within 130 m.", alt: "Three pings shrinking the search area until the vehicle is located" },
 ];
 
 export const CORVUS = [
   { key: "corvusAsks", ms: 8000, ring: "asks", title: "It asks first", body: "Say “Drive us to W1.” Corvus shows what will change, then waits for a yes.", alt: "Close-up of Corvus hearing a request, asking for approval and starting the route" },
   { key: "corvusStill", ms: 7000, ring: "still", title: "It stays in one place", body: "The rover drives and the map moves. Corvus never expands or covers it.", alt: "Zooming from the full dashboard into the Corvus card while the rover drives" },
   { key: "corvusRing", ms: 5500, ring: "small", title: "It gets out of the way", body: "Open vitals and Corvus becomes a small ring in the header, still ready to talk.", alt: "Vitals opening while Corvus becomes a small ring in the header" },
-];
-
-export const BUILD = [
-  { title: "Map", body: "I set the crew’s questions and NASA’s requirements before any screens.", media: PICS.boardQuestions, alt: "The FigJam board of nine crew questions" },
-  { title: "Build options", body: "Claude Code put competing versions into one working prototype.", media: pic("v-focus", 1400, 788), alt: "One competing version, where sections swap with the map" },
-  { title: "Decide", body: "I compared them side by side, kept one and archived the rest.", media: pic("v-systems", 1130, 637), alt: "The version I kept" },
 ];
 
 export const LEARNINGS = [

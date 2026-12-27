@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  BUILD, LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, SECTIONS, THREE_PANELS,
+  LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, SECTIONS, THREE_PANELS,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
@@ -85,7 +85,6 @@ export default function ClawsCaseStudy() {
               Panels competed at the same size, and a warning didn’t say what to do next. A review with my team lead made the gaps concrete.
             </SectionHead>
             <WhyBack />
-            <p className="gl-caption cl-credit">Feedback is paraphrased from my review notes.</p>
           </section>
 
           {/* Research */}
@@ -100,14 +99,20 @@ export default function ClawsCaseStudy() {
               <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="What belongs on each display" />
               <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking it on the real setup" />
             </div>
-            <dl className="cl-findings">
+            <h3 className="gl-h3 gl-gap">What the research changed</h3>
+            <ol className="gl-people cl-people">
               {RESEARCH.map((r) => (
-                <div key={r.who}>
-                  <dt className="gl-h4">{r.who}</dt>
-                  <dd className="gl-small">{r.line}</dd>
-                </div>
+                <li key={r.who}>
+                  <p className="gl-kicker">{r.kind}</p>
+                  <h4 className="gl-h4">{r.who}</h4>
+                  <p className="gl-small cl-found">{r.found}</p>
+                  <div className="gl-changed">
+                    <p className="gl-kicker">What it changed</p>
+                    <p className="gl-small gl-ink">{r.changed}</p>
+                  </div>
+                </li>
               ))}
-            </dl>
+            </ol>
           </section>
 
           {/* Iterations */}
@@ -131,23 +136,6 @@ export default function ClawsCaseStudy() {
             <Shot media={MEDIA.cockpit} alt="Three displays side by side: the EVA1 screen, the live camera and the EVA2 screen" caption="Inside the rover: one screen for each astronaut, with the camera view shared between them." />
             <Decisions />
             <CorvusLab />
-          </section>
-
-          {/* AI */}
-          <section id="ai" className="gl-section">
-            <SectionHead eyebrow="Building with AI" title="AI built the options. I made the calls.">
-              I designed in Figma and built with Claude Code. Working versions took less time to make, so I could compare real behavior instead
-              of still screens.
-            </SectionHead>
-            <ol className="cl-steps">
-              {BUILD.map((b, i) => (
-                <li key={b.title}>
-                  <Img media={b.media} alt={b.alt} />
-                  <h3 className="gl-h4"><span>{i + 1}</span> {b.title}</h3>
-                  <p className="gl-small">{b.body}</p>
-                </li>
-              ))}
-            </ol>
           </section>
 
           {/* Reflection */}
