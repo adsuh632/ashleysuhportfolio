@@ -27,12 +27,8 @@ const projects = [
       width: 2048,
       height: 1152,
     },
-    hoverImage: {
-      src: "/images/claws/card-hover.webp", // zoomed into the dashboard: the route and Corvus asking first
-      srcSet: "/images/claws/card-hover-1024.webp 1024w,/images/claws/card-hover.webp 1900w",
-      width: 1900,
-      height: 1069,
-    },
+    hoverVideo: "/images/claws/vitals.mp4", // the same clip that opens the case study
+    hoverImage: { src: "/images/claws/vitals-poster.webp", width: 1600, height: 900 }, // its first frame: shown while the clip loads, and with Reduce Motion
   },
   {
     id: "tinu-ai",
