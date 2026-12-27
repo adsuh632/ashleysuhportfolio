@@ -318,26 +318,13 @@
   .cl-features .gl-feature-text .gl-body { padding-left: 0; }
 }
 
-/* Lessons beside the team photo, which always shows in full */
-.cl-reflect { display: grid; gap: 20px; margin-top: 8px; }
-.cl .cl-reflect .cl-pic { margin-top: 0; }
-@media (min-width: 810px) {
-  .cl-reflect { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
-  .cl .cl-reflect .cl-learned { align-self: stretch; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, auto); align-content: space-between; gap: 12px; }
-  .cl .cl-reflect .cl-learned li { align-content: center; gap: 4px; padding: 13px 16px; }
-  .cl .cl-reflect .cl-learned .gl-learned-head { display: flex; align-items: baseline; gap: 12px; }
-  .cl .cl-reflect .gl-learned-title { font-size: 17px; }
-  .cl .cl-reflect .gl-learned-num { font-size: 20px; }
-}
-
-/* What I learned: one card each */
-.cl .cl-learned { gap: 14px; }
-.cl .cl-learned li { --c: #d43138; padding: 20px 20px 24px; border-radius: 18px; border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--gl-card)); }
-.cl .cl-learned li:nth-child(2) { --c: #1f8fb8; }
-.cl .cl-learned li:nth-child(3) { --c: #e0762a; }
-.cl .cl-learned .gl-learned-head { display: grid; gap: 14px; }
-.cl .cl-learned .gl-learned-num { color: color-mix(in srgb, var(--c) 82%, var(--gl-ink)); font-size: 26px; line-height: 1; }
-.cl .cl-learned .gl-small { padding-left: 0; }
+/* What I learned: assumed, then now */
+.cl-shift { display: grid; gap: 28px; }
+.cl-shift li { display: grid; gap: 14px; padding-top: 22px; border-top: 1px solid var(--gl-line); }
+.cl-shift-was { margin-top: 6px !important; color: var(--gl-body); font-size: 18px; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
+.cl-shift-now { padding-left: 18px; border-left: 3px solid var(--gl-accent); }
+.cl .cl-shift h3 { margin: 6px 0; font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -0.025em; text-wrap: balance; }
+@media (min-width: 810px) { .cl-shift li { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .vo-ring, .vo-item { animation: none; }

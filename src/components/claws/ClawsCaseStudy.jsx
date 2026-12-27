@@ -4,7 +4,6 @@ import {
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
 import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard, Versions, WhyBack } from "./demos.jsx";
-import * as Versioned from "./versions.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
@@ -22,20 +21,6 @@ function Pic({ media, alt, caption }) {
     </figure>
   );
 }
-
-// Localhost only: a switcher above a section, to compare layouts. The live site always shows the original.
-const DEV = import.meta.env.DEV;
-function Compare({ id, label, set, children }) {
-  const [v, setV] = Versioned.useVersion(id);
-  const View = set.views[v];
-  return (
-    <>
-      <Versioned.Switch label={label} names={set.names} value={v} set={setV} />
-      {View ? <View /> : children}
-    </>
-  );
-}
-const Learned = ({ children }) => (DEV ? <Compare id="learned" label="What I learned" set={Versioned.LEARNED}>{children}</Compare> : children);
 
 export default function ClawsCaseStudy() {
   return (
@@ -139,22 +124,22 @@ export default function ClawsCaseStudy() {
           {/* Reflection */}
           <section id="reflection" className="gl-section">
             <SectionHead eyebrow="Reflection" title="What I learned" />
-            <Learned>
-            <div className="cl-reflect">
-            <ol className="gl-learned cl-learned">
-              {LEARNINGS.map((l, i) => (
+            <ol className="cl-shift">
+              {LEARNINGS.map((l) => (
                 <li key={l.title}>
-                  <h3 className="gl-learned-head">
-                    <span className="gl-learned-num">0{i + 1}</span>
-                    <span className="gl-learned-title">{l.title}</span>
-                  </h3>
-                  <p className="gl-small">{l.body}</p>
+                  <div>
+                    <p className="gl-kicker">What I assumed</p>
+                    <p className="cl-shift-was">{l.assumed}</p>
+                  </div>
+                  <div className="cl-shift-now">
+                    <p className="gl-kicker">What I know now</p>
+                    <h3>{l.title}</h3>
+                    <p className="gl-small">{l.body}</p>
+                  </div>
                 </li>
               ))}
             </ol>
-              <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
-            </div>
-            </Learned>
+            <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
           </section>
 
           {/* Now */}

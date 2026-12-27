@@ -174,9 +174,9 @@ export const CORVUS = [
 ];
 
 export const LEARNINGS = [
-  { title: "Old problems come back in new layouts", body: "I set out to remove tabs, then rebuilt them in v2.0. Going back to the crew’s questions is what caught it." },
-  { title: "Stability is a feature", body: "Several strong ideas lost because things moved. Under stress, knowing where to look beats a cleverer layout." },
-  { title: "Extreme contexts sharpen decisions", body: "Every second matters on the Moon, so every element had to earn its place." },
+  { assumed: "Removing the tabs was the goal.", title: "Old problems come back in new layouts", body: "I rebuilt them in v2.0. Going back to the crew’s questions is what caught it." },
+  { assumed: "Making the problem grow, or move to the top, would help the crew.", title: "Stability is a feature", body: "Several strong ideas lost because things moved. Under stress, knowing where to look beats a cleverer layout." },
+  { assumed: "Keeping everything visible was enough.", title: "Extreme contexts sharpen decisions", body: "Every second matters on the Moon, so every element had to earn its place." },
 ];
 
 export const NOW = [

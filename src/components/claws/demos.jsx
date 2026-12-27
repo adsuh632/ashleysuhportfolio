@@ -90,7 +90,7 @@ export function QuestionBoard() {
   );
 }
 
-export const Chevron = ({ flip }) => (
+const Chevron = ({ flip }) => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style={flip ? { transform: "scaleX(-1)" } : undefined}>
     <path d="m7.5 4 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
@@ -98,7 +98,7 @@ export const Chevron = ({ flip }) => (
 
 // Shared by every slider on the page. It moves on by itself while on screen, and waits while someone is hovering or using it.
 // times: how long each slide stays, in ms.
-export function useSlides(times) {
+function useSlides(times) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const [i, setI] = useState(0);
@@ -142,7 +142,7 @@ function Arrows({ s, what }) {
   );
 }
 
-export function Dots({ s, names }) {
+function Dots({ s, names }) {
   return (
     <div className="cl-dots">
       {names.map((name, n) => (
@@ -153,7 +153,7 @@ export function Dots({ s, names }) {
   );
 }
 
-export const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
+const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
 
 // Team lead feedback: one feature at a time, titled, before and after.
 // Every slide sits in the same grid cell, so the page below never moves when the slide changes.
