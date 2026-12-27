@@ -157,7 +157,7 @@ export const carousel = (label) => ({ role: "group", "aria-roledescription": "ca
 
 // Team lead feedback: one feature at a time, titled, before and after.
 // Every slide sits in the same grid cell, so the page below never moves when the slide changes.
-const WHY_MS = REVIEW.map((r) => 7000 + 1000 * r.sides.reduce((n, x) => n + x.pins.length, 0));
+const WHY_MS = REVIEW.map((r) => 7000 + 1000 * r.sides.reduce((n, x) => n + x.points.length, 0));
 export function WhyBack() {
   const zoom = useZoom();
   const s = useSlides(WHY_MS);
@@ -171,23 +171,19 @@ export function WhyBack() {
               <p className="gl-small">Team lead: “{x.said}.”</p>
             </div>
             <div className="cl-why-pair">
-              {x.sides.map((side, k) => {
-                const from = k ? x.sides[0].pins.length : 0;
-                return (
+              {x.sides.map((side, k) => (
                   <figure key={side.label} className={side.after || k ? "is-after" : "is-before"}>
                     <div className="cl-why-shot">
                       <img src={side.media.src} width={side.media.width} height={side.media.height} alt={`${side.label}: ${side.alt}`} loading="lazy" decoding="async" {...zoom(side.media, `${side.label}: ${side.alt}`)} />
-                      {!x.plain && side.pins.map((q, m) => <span key={q.t} className="cl-pin" style={{ left: `${q.x}%`, top: `${q.y}%` }} aria-hidden="true">{from + m + 1}</span>)}
                     </div>
                     <figcaption>
                       <p className="cl-why-label">{side.label}</p>
-                      <ol>
-                        {side.pins.map((q, m) => <li key={q.t}>{x.plain ? null : <span className="cl-pin">{from + m + 1}</span>}{q.t}</li>)}
-                      </ol>
+                      <ul>
+                        {side.points.map((t) => <li key={t}>{t}</li>)}
+                      </ul>
                     </figcaption>
                   </figure>
-                );
-              })}
+              ))}
             </div>
             <p className="gl-body cl-slide-note">{x.did}</p>
           </div>

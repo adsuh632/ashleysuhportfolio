@@ -276,15 +276,12 @@
 .cl-why-slide.is-on { visibility: visible; opacity: 1; transition: opacity 350ms var(--gl-ease); }
 .cl-why-pair { display: grid; gap: 22px; padding: 14px; border-radius: 20px; background: var(--gl-surface); }
 .cl-why-pair figure { min-width: 0; }
-.cl-why-shot { position: relative; }
 .cl-why img { display: block; width: 100%; height: auto; border: 1px solid #2c2e33; border-radius: 10px; }
 .cl-why .is-before img { filter: saturate(0.6) brightness(0.88); }
-.cl-pin { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #c42830; color: #fff; font-size: 13px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
-.cl-why-shot .cl-pin { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9); pointer-events: none; }
 .cl-why figcaption { margin-top: 12px; }
 .cl-why-label { color: var(--gl-body); font-size: 13px; }
-.cl-why figcaption ol { display: grid; gap: 8px; margin-top: 8px; }
-.cl-why figcaption li { display: flex; gap: 10px; color: var(--gl-ink); font-size: 15px; line-height: 1.45; }
+.cl-why figcaption ul { display: grid; gap: 8px; margin-top: 8px; }
+.cl-why figcaption li { color: var(--gl-ink); font-size: 15px; line-height: 1.45; }
 /* The chevrons sit at the panel's edges, level with the middle of the (first) image */
 .cl-why .cl-slide-head { min-height: 74px; }
 .cl .cl-why .cl-arrow { top: 207px; z-index: 1; }
