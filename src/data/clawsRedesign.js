@@ -70,8 +70,8 @@ export const REQUIREMENTS = [
 ];
 
 export const RESEARCH = [
-  { kind: "Field test", who: "NASA’s 2022 rover test", found: "Crews driving by camera misjudged their speed.", changed: "Speed, tilt and heading always stay above the map." },
-  { kind: "Industry practice", who: "Control rooms", found: "Many keep normal values gray, so any color means “act.”", changed: "Readings stay neutral until one nears its limit." },
+  { kind: "Field test", who: "NASA’s 2022 rover test", found: "Crews driving by camera misjudged their speed.", changed: "Speed, tilt and heading always stay above the map.", source: { label: "NASA test report", url: "https://ntrs.nasa.gov/citations/20230017073" } },
+  { kind: "Industry practice", who: "Control rooms", found: "Many keep normal values gray, so any color means “act.”", changed: "Readings stay neutral until one nears its limit.", source: { label: "Control.com article", url: "https://control.com/technical-articles/going-gray/" } },
   { kind: "Conversation", who: "An industrial engineer", found: "They judge every number against a clean baseline.", changed: "The battery bar marks what’s left at return." },
 ];
 

@@ -27,6 +27,9 @@
 .cl-pic img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--gl-card-line); }
 .cl .cl-people { margin-top: 16px; }
 .cl-found { margin: 10px 0 20px; }
+.cl .cl-found a { color: var(--gl-accent); text-underline-offset: 3px; }
+.cl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cl .cl-sub + .gl-body + .cl-people { margin-top: 24px; }
 @media (min-width: 810px) { .cl .cl-people { grid-template-rows: auto auto 1fr auto; } .cl .cl-people li { grid-row: span 4; } }
 
 /* Tabs shared by the three explorers */

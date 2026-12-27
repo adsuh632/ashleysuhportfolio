@@ -5,6 +5,7 @@ import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
 import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard, Requirements } from "./demos.jsx";
 import { LearnedDrawings } from "./Learned.jsx";
+import Slot from "./Slot.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
@@ -113,7 +114,7 @@ export default function ClawsCaseStudy() {
               NASA&apos;s SUITS requirements define what&apos;s required for a minimum viable product (&quot;shall&quot;), what&apos;s a secondary
               priority (&quot;should&quot;), and what&apos;s a stretch goal (&quot;may&quot;). The PR interface had to cover:
             </p>
-            <Requirements />
+            <Slot id="requirements"><Requirements /></Slot>
 
             <h3 className="gl-h3 cl-sub">Nine questions a crew member asks</h3>
             <p className="gl-body">
@@ -125,12 +126,19 @@ export default function ClawsCaseStudy() {
             <p className="cl-tap">Tap the board to enlarge it.</p>
 
             <h3 className="gl-h3 cl-sub">What the research changed</h3>
+            <p className="gl-body">
+              Rover crews are a tiny, specialized group, and they weren&apos;t available to interview. So I looked for people who already make
+              decisions from dense data. I talked with an engineer who does, and studied NASA reports, articles, podcasts and YouTube videos.
+            </p>
             <ol className="gl-people cl-people">
               {RESEARCH.map((r) => (
                 <li key={r.who}>
                   <p className="gl-kicker">{r.kind}</p>
                   <h4 className="gl-h4">{r.who}</h4>
-                  <p className="gl-small cl-found">{r.found}</p>
+                  <p className="gl-small cl-found">
+                    {r.found}
+                    {r.source ? <> <a href={r.source.url} target="_blank" rel="noopener noreferrer">{r.source.label}<span className="cl-sr"> (opens in a new tab)</span></a></> : null}
+                  </p>
                   <div className="gl-changed">
                     <p className="gl-kicker">What it changed</p>
                     <p className="gl-small gl-ink">{r.changed}</p>
@@ -161,7 +169,7 @@ export default function ClawsCaseStudy() {
               <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking it on the real setup" />
             </div>
             <Pic className="cl-panels" media={PICS.panels} alt="Three monitors on arms showing the dashboard, the live rover view and the map" caption="Multi-panel interface: EV.1, Live View, EV.2" />
-            <LowFiDoor title="17 low-fidelity ideas I sketched along the way" />
+            <LowFiDoor title="Low-fidelity sketches" />
           </section>
 
           {/* Iterations */}
@@ -214,6 +222,7 @@ export default function ClawsCaseStudy() {
               <Pic media={PICS.hud} alt="HoloLens view of UIA ingress, with the HUD bar on top, the task menu on the left and a line to the matching switch" caption="HUD overlay and shortened subtask menu during UIA ingress" />
             </div>
           </section>
+          <Slot id="reset" />
         </article>
       </div>
     </div>
