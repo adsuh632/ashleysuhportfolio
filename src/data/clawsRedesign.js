@@ -27,6 +27,9 @@ export const PICS = {
   v1Map: pic("v1-map", 1534, 793),
   v1Dash: pic("v1-dash", 771, 1187),
   hud: pic("hud-ingress", 918, 598),
+  crew: sized("jsc-crew", 2048, 1363, 1200),
+  gridLowFi: pic("v01-grid", 1920, 1280),
+  timerLowFi: pic("v01-timer", 1920, 1280),
   team: { src: "/images/7oWuBF8AATJWwqbbcjbeeFP330-2048.avif", width: 2048, height: 1374 },
 };
 
@@ -110,7 +113,7 @@ export const RESEARCH = [
 
 // One column of the FigJam board per question, in the board's own words (lightly trimmed).
 export const QUESTIONS = [
-  { q: "Where is everyone?", pain: "Spatial data sat apart from everything else. Checking where the crew was meant leaving vitals and tasks.", evidence: "The map was one of five tabs in 2024–25.", principle: "The map is the ground truth", feature: "The map is the main view, and it never closes.", nasa: "Show a live, top-down map of everyone and everything on the surface." },
+  { q: "Where is everyone?", pain: "Spatial data sat apart from everything else. Checking where the crew was meant leaving vitals and tasks.", evidence: "The map had its own tab in 2024–25.", principle: "The map is the ground truth", feature: "The map is the main view, and it never closes.", nasa: "Show a live, top-down map of everyone and everything on the surface." },
   { q: "Where is the LTV?", pain: "Search progress is invisible. The crew can’t see the pattern change after new beacon data.", evidence: "The search takes three pings from different points to narrow down.", principle: "Make search state visible", feature: "The search area shrinks on the map after each ping.", nasa: "Update the search path when new information comes in." },
   { q: "What’s wrong?", pain: "There are about 60 live values, and a number alone isn’t a decision.", evidence: "Critical alerts were buried in secondary modules.", principle: "Color means act", feature: "A value turns amber near its limit and red past it.", nasa: "Warn the rover crew when any reading leaves its safe range." },
   { q: "What do I do about it?", pain: "Procedures live apart from the problem. A warning doesn’t give the next step.", evidence: "Controllers act on documented procedures.", principle: "Every warning has a next step", feature: "An alert leads to a choice, then to steps the crew marks done.", nasa: "When there is a warning, the AI assistant suggests which steps to follow." },

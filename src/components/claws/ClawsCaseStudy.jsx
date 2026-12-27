@@ -52,15 +52,22 @@ export default function ClawsCaseStudy() {
                 <Anim media={MEDIA.hero} alt="The redesigned rover dashboard: choosing a route, driving, and an oxygen alert" className="gl-shot" eager />
               </div>
             </figure>
+            <div className="cl-context">
+              <Pic media={PICS.crew} alt="Two crew members inside a rover cabin, with four small displays under the windshield and a lunar scene outside" caption="JAXA simulated driving at Johnson Space Center" />
+              <p className="gl-body">
+                I studied the rovers NASA is testing for Artemis. Each cockpit spreads information across several displays around the
+                windshield, and that shaped my multi-display approach.
+              </p>
+            </div>
           </section>
 
           {/* Starting point */}
           <section id="start" className="gl-section">
-            <SectionHead eyebrow="Starting point" title="From five tabs to one view">
-              The 2024–25 dashboard split a mission across five tabs, so crew had to change pages while driving. I proposed a dashboard with
-              no navigation, where critical information is always visible. That direction was approved, and our team brought it into the rover as three displays.
+            <SectionHead eyebrow="Starting point" title="From tabs to one view">
+              The 2024–25 dashboard split a mission across tabs, so crew had to change pages while driving. I proposed a dashboard with
+              no navigation, where critical information is always visible. Some features were removed to make that possible. The direction was approved, and our team brought it into the rover as three displays.
             </SectionHead>
-            <Slot id="start"><StartScreens /></Slot>
+            <StartScreens />
           </section>
 
           {/* Why */}
@@ -102,7 +109,13 @@ export default function ClawsCaseStudy() {
 
           {/* Iterations */}
           <section id="iterations" className="gl-section">
-            <div className="cl-lead"><LowFiDoor title="17 low-fidelity ideas I sketched along the way" /></div>
+            <div className="cl-lead">
+              <div className="cl-duo cl-firsts">
+                <Pic media={PICS.gridLowFi} alt="Low-fidelity grid: a header, one large area and four smaller ones, all on one screen" caption="The first grid put everything on one screen." />
+                <Pic media={PICS.timerLowFi} alt="Low-fidelity grid with a Mission Timer pop-up covering the middle of the screen" caption="The mission timer was tried as a pop-up, then moved into the fixed header." />
+              </div>
+              <LowFiDoor title="17 low-fidelity ideas I sketched along the way" />
+            </div>
             <SectionHead eyebrow="Iterations" title="Six designs, and why each one changed">
               Each version answered one question and exposed the next. The first three belong to the official project. The rest came after it.
             </SectionHead>

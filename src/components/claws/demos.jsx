@@ -18,7 +18,7 @@ function useTabKeys(count, setIndex) {
   return [refs, onKeyDown];
 }
 
-function Tabs({ id, label, items, index, setIndex, className = "" }) {
+function Tabs({ id, label, items, icons, index, setIndex, className = "" }) {
   const [refs, onKeyDown] = useTabKeys(items.length, setIndex);
   return (
     <div role="tablist" aria-label={label} className={`cl-tabs ${className}`}>
@@ -36,6 +36,7 @@ function Tabs({ id, label, items, index, setIndex, className = "" }) {
           onClick={() => setIndex(i)}
           onKeyDown={(e) => onKeyDown(e, i)}
         >
+          {icons?.[i]}
           {it}
         </button>
       ))}
@@ -70,6 +71,19 @@ export function Orbit({ tone = "night" }) {
   );
 }
 
+// One small drawing per crew question, in the order of QUESTIONS.
+const ASK_ICONS = [
+  "M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11zM12 12.300a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z", // map pin
+  "M12 13a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM12 13v8M8 15.500a5.700 5.700 0 0 1 0-8M16 7.500a5.700 5.700 0 0 1 0 8M5 18a9.500 9.500 0 0 1 0-13M19 5a9.500 9.500 0 0 1 0 13", // beacon
+  "M12 3.500 2.800 19.500h18.400zM12 10v4.500M12 17v.1", // warning
+  "M4 6.500l1.500 1.500L8 5M4 12.500 5.500 14 8 11M4 18.500 5.500 20 8 17M11.500 6.500H20M11.500 12.500H20M11.500 18.500H20", // checklist
+  "M3 8h15v8H3zM18 10.500h2.500v3H18M6 11v2M9 11v2", // battery
+  "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.500 10.500 10 12M20.500 10.500 14 12M12 14v7", // steering wheel
+  "M2 12s2-4 5-4 5 4 5 4-2 4-5 4-5-4-5-4zM12 12s2-4 5-4 5 4 5 4-2 4-5 4-5-4-5-4zM7 12v.1M17 12v.1", // two eyes
+  "M3 13h4l2-6 4 11 2.500-7 1 2H21", // signal
+  "M12 3l2.600 6 6.400.600-4.900 4.200 1.500 6.300L12 16.700l-5.600 3.400 1.500-6.300L3 9.600 9.400 9z", // star
+].map((d) => <svg key={d} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>);
+
 // The FigJam board, one column at a time: pick a crew question and follow it down to NASA's requirement.
 export function QuestionBoard() {
   const [i, setI] = useState(2);
@@ -83,10 +97,10 @@ export function QuestionBoard() {
   ];
   return (
     <div className="cl-board">
-      <Tabs id="cl-q" label="Crew questions" items={QUESTIONS.map((x) => x.q)} index={i} setIndex={setI} />
+      <Tabs id="cl-q" label="Crew questions" items={QUESTIONS.map((x) => x.q)} icons={ASK_ICONS} className="cl-asks" index={i} setIndex={setI} />
       <div role="tabpanel" id="cl-q-panel" aria-labelledby={`cl-q-tab-${i}`} className="cl-notes">
         {notes.map(([k, label, text]) => (
-          <div key={k} className={`cl-note cl-note--${k}`}>
+          <div key={`${i}-${k}`} className={`cl-note cl-note--${k}`}>
             <p className="cl-note-label">{label}</p>
             <p>{text}</p>
           </div>
@@ -163,9 +177,9 @@ function Dots({ s, names }) {
 const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
 
 // The 2024–25 dashboard, flicking through its tabs. A chevron, a swipe or an arrow key takes over and stops the autoplay.
-// layout: where the words sit, "beside" the screens or "above" them.
-const START_MS = START.map(() => 1300);
-export function StartScreens({ layout = "beside" }) {
+// The words beside a screen show only while that screen does. Hovering doesn't pause it: there's a button for that.
+const START_MS = START.map(() => 1500);
+export function StartScreens() {
   const zoom = useZoom();
   const s = useSlides(START_MS);
   const touch = useRef(null);
@@ -197,13 +211,13 @@ export function StartScreens({ layout = "beside" }) {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { e.preventDefault(); move(dx < 0 ? 1 : -1); }
   };
   return (
-    <div className={`cl-start cl-start--${layout}`} {...carousel("The 2024–25 dashboard, tab by tab")} {...s.bind}>
-      <ol className="cl-start-text">
+    <div className="cl-start" {...carousel("The 2024–25 dashboard, tab by tab")} {...s.bind} onPointerEnter={undefined}>
+      <ol className="cl-start-text" aria-live={s.running ? "off" : "polite"}>
         {START.map((x, n) => (
-          <li key={x.t} className={n === s.i ? "is-on" : ""} aria-current={n === s.i ? "true" : undefined}>
-            <h3 className="gl-h4">{x.t}</h3>
-            <p className="gl-small gl-ink">{x.has}</p>
-            <p className="gl-small">{x.cost}</p>
+          <li key={x.t} className={n === s.i ? "is-on" : ""} aria-hidden={n !== s.i}>
+            <h3 className="gl-h3">{x.t}</h3>
+            <p className="gl-body gl-ink">{x.has}</p>
+            <p className="gl-body">{x.cost}</p>
           </li>
         ))}
       </ol>
@@ -285,6 +299,7 @@ export function Versions() {
   const v = VERSIONS[s.i];
   return (
     <div className="cl-carousel cl-versions" {...carousel("Design iterations")} {...s.bind}>
+      <div className="cl-frame">
       <div className="cl-stage cl-slides">
         <div className="cl-track" style={{ transform: `translateX(${-100 * s.i}%)` }}>
           {VERSIONS.map((x, n) => (
@@ -298,7 +313,8 @@ export function Versions() {
             </div>
           ))}
         </div>
-        <Arrows s={s} what="design" />
+      </div>
+      <Arrows s={s} what="design" />
       </div>
       <Dots s={s} names={VERSIONS.map((x) => x.tag)} />
       <div className="cl-version-text" aria-live={s.running ? "off" : "polite"}>

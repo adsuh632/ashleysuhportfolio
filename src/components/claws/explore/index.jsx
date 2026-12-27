@@ -1,4 +1,4 @@
-import { Orbit, StartScreens } from "../demos.jsx";
+import { Orbit } from "../demos.jsx";
 import { Switch, resetX, useX } from "./kit.jsx";
 import Now from "./now.jsx";
 import Learned from "./learned.jsx";
@@ -7,10 +7,6 @@ import "./explore.css";
 // LOCALHOST ONLY. Round 2 options for the GEMINI page. The first option is always what the live build shows.
 // Round 1, with every earlier option, is saved in the git tag claws-all-options.
 
-function Start() {
-  const v = useX("start");
-  return <><Switch k="start" label="Starting point, text" names={["A Beside", "B Above"]} /><StartScreens key={v} layout={["beside", "above"][v]} /></>;
-}
 function Results() {
   const v = useX("results");
   return <><Switch k="results" label="Results, color" names={["1 Night blue", "2 Deep red", "3 Warm peach"]} /><Orbit tone={["night", "ember", "dawn"][v]} /></>;
@@ -26,7 +22,7 @@ function NowSlot({ children }) {
 }
 const Reset = () => <button type="button" className="x-reset" onClick={resetX}>Reset options</button>;
 
-const SLOTS = { start: Start, results: Results, reflection: LearnedSlot, now: NowSlot, reset: Reset };
+const SLOTS = { results: Results, reflection: LearnedSlot, now: NowSlot, reset: Reset };
 export default function Explore({ id, children }) {
   const View = SLOTS[id];
   return <View>{children}</View>;
