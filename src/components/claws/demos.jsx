@@ -44,13 +44,14 @@ function Tabs({ id, label, items, index, setIndex, className = "" }) {
 }
 
 // Results from the official project, in orbit around the Moon. The words stay still enough to read.
-export function Orbit() {
+export function Orbit({ children = null }) {
   return (
     <div className="vo" data-no-reveal="">
       <div className="vo-sky" aria-hidden="true">
         <span className="vo-core" />
         {[1, 2, 3].map((n) => <span key={n} className={`vo-ring vo-ring--${n}`}><i /></span>)}
       </div>
+      {children}
       <ul>
         {OUTCOMES.map((o, n) => (
           <li key={o.title} className={`vo-item vo-item--${"abc"[n]}`}>
@@ -65,9 +66,9 @@ export function Orbit() {
 }
 
 // The FigJam board, one column at a time: pick a crew question and follow it down to NASA's requirement.
-export function QuestionBoard() {
+export function QuestionBoard({ items = QUESTIONS }) {
   const [i, setI] = useState(2);
-  const q = QUESTIONS[i];
+  const q = items[i];
   const notes = [
     ["pain", "Pain point", q.pain],
     ["evidence", "Evidence", q.evidence],
@@ -77,7 +78,7 @@ export function QuestionBoard() {
   ];
   return (
     <div className="cl-board">
-      <Tabs id="cl-q" label="Crew questions" items={QUESTIONS.map((x) => x.q)} index={i} setIndex={setI} />
+      <Tabs id="cl-q" label="Crew questions" items={items.map((x) => x.q)} index={i} setIndex={setI} />
       <div role="tabpanel" id="cl-q-panel" aria-labelledby={`cl-q-tab-${i}`} className="cl-notes">
         {notes.map(([k, label, text]) => (
           <div key={k} className={`cl-note cl-note--${k}`}>
@@ -98,7 +99,7 @@ const Chevron = ({ flip }) => (
 
 // Shared by every slider on the page. It moves on by itself while on screen, and waits while someone is hovering or using it.
 // times: how long each slide stays, in ms.
-function useSlides(times) {
+export function useSlides(times) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const [i, setI] = useState(0);
@@ -131,9 +132,9 @@ function useSlides(times) {
   };
 }
 
-const PlayButton = ({ s }) => (s.reduce ? null : <button type="button" className="cl-play" onClick={s.toggle}>{s.playing ? "Pause" : "Play"}</button>);
+export const PlayButton = ({ s }) => (s.reduce ? null : <button type="button" className="cl-play" onClick={s.toggle}>{s.playing ? "Pause" : "Play"}</button>);
 
-function Arrows({ s, what }) {
+export function Arrows({ s, what }) {
   return (
     <>
       <button type="button" className="cl-arrow cl-arrow--prev" aria-label={`Previous ${what}`} onClick={() => s.go(s.i - 1)}><Chevron flip /></button>
@@ -142,7 +143,7 @@ function Arrows({ s, what }) {
   );
 }
 
-function Dots({ s, names }) {
+export function Dots({ s, names }) {
   return (
     <div className="cl-dots">
       {names.map((name, n) => (
@@ -153,7 +154,7 @@ function Dots({ s, names }) {
   );
 }
 
-const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
+export const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
 
 // Team lead feedback: one feature at a time, titled, before and after.
 // Every slide sits in the same grid cell, so the page below never moves when the slide changes.
