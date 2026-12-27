@@ -12,7 +12,7 @@
 const projects = [
   {
     id: "nasa-suits",
-    title: "A rover dashboard that shows the crew what to do next",
+    title: "Keeping a lunar rover crew aware without switching pages",
     link: "/claws/",
     newTab: false,
     tags: "Software, Pressurized Rover, AR/VR",

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useZoom } from "../Lightbox.jsx";
 import { Anim } from "../glinted/parts.jsx";
-import { CORVUS, LOWFI, MEDIA, REVIEW, QUESTIONS, VERSIONS } from "../../data/clawsRedesign.js";
+import { CORVUS, DECISIONS, LOWFI, MEDIA, REVIEW, QUESTIONS, VERSIONS } from "../../data/clawsRedesign.js";
 
 // Arrow keys, Home and End move between tabs, as screen reader users expect.
 function useTabKeys(count, setIndex) {
@@ -43,34 +43,6 @@ function Tabs({ id, label, items, index, setIndex, className = "" }) {
   );
 }
 
-// Team lead feedback, one point at a time: what it looked like before and after.
-export function WhyBack() {
-  const zoom = useZoom();
-  const [i, setI] = useState(0);
-  const x = REVIEW[i];
-  return (
-    <div className="cl-why">
-      <Tabs id="cl-w" label="Team lead feedback" items={REVIEW.map((r) => r.short)} index={i} setIndex={setI} />
-      <div role="tabpanel" id="cl-w-panel" aria-labelledby={`cl-w-tab-${i}`} className="cl-why-panel">
-        <div className="cl-why-pair">
-          {[["before", "Before", x.said], ["after", "After", x.did]].map(([k, label, text]) => {
-            const media = { src: `/images/claws/why-${x.key}-${k}.webp`, width: 1000, height: 688 };
-            return (
-              <figure key={k} className={`is-${k}`}>
-                <img src={media.src} width="1000" height="688" alt={`${label}: ${x.said}`} loading="lazy" decoding="async" {...zoom(media, `${label}: ${x.said}`)} />
-                <figcaption>
-                  <span className="cl-why-label">{k === "before" ? "Before. My team lead said:" : "After"}</span>
-                  <span className="gl-small gl-ink">{text}</span>
-                </figcaption>
-              </figure>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // The FigJam board, one column at a time: pick a crew question and follow it down to NASA's requirement.
 export function QuestionBoard() {
   const [i, setI] = useState(2);
@@ -103,67 +75,119 @@ const Chevron = ({ flip }) => (
   </svg>
 );
 
-const SLIDE_MS = 5000;
-
-// Every design in order. It moves on by itself while on screen, and stops while someone is reading or using it.
-export function Versions() {
+// Shared by every slider on the page. It moves on by itself while on screen, and waits while someone is hovering or using it.
+// times: how long each slide stays, in ms.
+function useSlides(times) {
   const reduce = useReducedMotion();
-  const zoom = useZoom();
-  const box = useRef(null);
+  const ref = useRef(null);
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [held, setHeld] = useState(false);
   const [seen, setSeen] = useState(false);
-  const count = VERSIONS.length;
-  const v = VERSIONS[i];
+  const count = times.length;
   const running = playing && !held && seen && !reduce;
-
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.4 });
-    io.observe(box.current);
+    io.observe(ref.current);
     return () => io.disconnect();
   }, []);
   useEffect(() => {
     if (!running) return undefined;
-    const t = setTimeout(() => setI((n) => (n + 1) % count), SLIDE_MS);
+    const t = setTimeout(() => setI((n) => (n + 1) % count), times[i]);
     return () => clearTimeout(t);
-  }, [running, i, count]);
+  }, [running, i, count, times]);
+  return {
+    i, setI, count, running, playing, reduce,
+    go: (n) => setI((n + count) % count),
+    toggle: () => setPlaying((v) => !v),
+    bind: {
+      ref,
+      onPointerEnter: (e) => { if (e.pointerType === "mouse") setHeld(true); },
+      onPointerLeave: () => setHeld(false),
+      onFocus: (e) => { if (e.target.matches(":focus-visible")) setHeld(true); },
+      onBlur: () => setHeld(false),
+    },
+  };
+}
 
-  const go = (n) => setI((n + count) % count);
+const PlayButton = ({ s }) => (s.reduce ? null : <button type="button" className="cl-play" onClick={s.toggle}>{s.playing ? "Pause" : "Play"}</button>);
+
+function Arrows({ s, what }) {
   return (
-    <div
-      ref={box}
-      className="cl-carousel"
-      role="group"
-      aria-roledescription="carousel"
-      aria-label="Design iterations"
-      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }}
-      onPointerLeave={() => setHeld(false)}
-      onFocus={(e) => { if (e.target.matches(":focus-visible")) setHeld(true); }}
-      onBlur={() => setHeld(false)}
-    >
+    <>
+      <button type="button" className="cl-arrow cl-arrow--prev" aria-label={`Previous ${what}`} onClick={() => s.go(s.i - 1)}><Chevron flip /></button>
+      <button type="button" className="cl-arrow cl-arrow--next" aria-label={`Next ${what}`} onClick={() => s.go(s.i + 1)}><Chevron /></button>
+    </>
+  );
+}
+
+function Dots({ s, names }) {
+  return (
+    <div className="cl-dots">
+      {names.map((name, n) => (
+        <button key={name} type="button" aria-label={`${n + 1} of ${s.count}: ${name}`} aria-current={n === s.i ? "true" : undefined} className={n === s.i ? "is-active" : ""} onClick={() => s.setI(n)} />
+      ))}
+      <PlayButton s={s} />
+    </div>
+  );
+}
+
+const carousel = (label) => ({ role: "group", "aria-roledescription": "carousel", "aria-label": label });
+
+// Team lead feedback: one feature at a time, titled, before and after.
+const WHY_MS = REVIEW.map(() => 6000);
+export function WhyBack() {
+  const zoom = useZoom();
+  const s = useSlides(WHY_MS);
+  const x = REVIEW[s.i];
+  return (
+    <div className="cl-carousel cl-why" {...carousel("What changed after my team lead's feedback")} {...s.bind}>
+      <div className="cl-slide-head" aria-live={s.running ? "off" : "polite"}>
+        <h3>{x.short}</h3>
+        <p className="gl-small">Team lead: “{x.said}.”</p>
+      </div>
+      <div className="cl-why-panel">
+        <div className="cl-why-pair">
+          {[["before", "Before"], ["after", "After"]].map(([k, label]) => {
+            const media = { src: `/images/claws/why-${x.key}-${k}.webp`, width: 1000, height: 688 };
+            return (
+              <figure key={x.key + k} className={`is-${k}`}>
+                <img src={media.src} width="1000" height="688" alt={`${label}: ${x.said}`} decoding="async" {...zoom(media, `${label}: ${x.said}`)} />
+                <figcaption>{label}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+        <Arrows s={s} what="feature" />
+      </div>
+      <Dots s={s} names={REVIEW.map((r) => r.short)} />
+      <p className="gl-body cl-slide-note">{x.did}</p>
+    </div>
+  );
+}
+
+// Every design in order, each with what it was and why it changed.
+const VERSION_MS = VERSIONS.map(() => 5000);
+export function Versions() {
+  const zoom = useZoom();
+  const s = useSlides(VERSION_MS);
+  const v = VERSIONS[s.i];
+  return (
+    <div className="cl-carousel" {...carousel("Design iterations")} {...s.bind}>
       <div className="cl-stage cl-slides">
-        <div className="cl-track" style={{ transform: `translateX(${-100 * i}%)` }}>
+        <div className="cl-track" style={{ transform: `translateX(${-100 * s.i}%)` }}>
           {VERSIONS.map((x, n) => (
-            <div key={x.key} className="cl-slide" aria-hidden={n !== i}>
+            <div key={x.key} className="cl-slide" aria-hidden={n !== s.i}>
               {[].concat(x.media).map((m) => (
-                <img key={m.src} src={m.src} width={m.width} height={m.height} alt={`${x.tag}: ${x.title}`} loading="lazy" decoding="async" {...zoom(m, `${x.tag}: ${x.title}`)} tabIndex={n === i ? 0 : -1} />
+                <img key={m.src} src={m.src} width={m.width} height={m.height} alt={`${x.tag}: ${x.title}`} loading="lazy" decoding="async" {...zoom(m, `${x.tag}: ${x.title}`)} tabIndex={n === s.i ? 0 : -1} />
               ))}
             </div>
           ))}
         </div>
-        <button type="button" className="cl-arrow cl-arrow--prev" aria-label="Previous design" onClick={() => go(i - 1)}><Chevron flip /></button>
-        <button type="button" className="cl-arrow cl-arrow--next" aria-label="Next design" onClick={() => go(i + 1)}><Chevron /></button>
+        <Arrows s={s} what="design" />
       </div>
-      <div className="cl-dots">
-        {VERSIONS.map((x, n) => (
-          <button key={x.key} type="button" aria-label={`${n + 1} of ${count}: ${x.tag}`} aria-current={n === i ? "true" : undefined} className={n === i ? "is-active" : ""} onClick={() => setI(n)} />
-        ))}
-        {reduce ? null : (
-          <button type="button" className="cl-play" onClick={() => setPlaying((p) => !p)}>{playing ? "Pause" : "Play"}</button>
-        )}
-      </div>
-      <div className="cl-version-text" aria-live={running ? "off" : "polite"}>
+      <Dots s={s} names={VERSIONS.map((x) => x.tag)} />
+      <div className="cl-version-text" aria-live={s.running ? "off" : "polite"}>
         <h3 className="gl-h4"><span className="cl-version-tag">{v.tag}</span> {v.title}</h3>
         <p className="gl-small">{v.was}</p>
         <div>
@@ -171,6 +195,27 @@ export function Versions() {
           <p className="gl-small gl-ink">{v.next || "The map never moves, and each astronaut sees only what’s theirs."}</p>
         </div>
       </div>
+    </div>
+  );
+}
+
+// The four design decisions. Each recording plays once, then the next one comes in.
+const DECISION_MS = DECISIONS.map((d) => d.ms);
+export function Decisions() {
+  const s = useSlides(DECISION_MS);
+  const d = DECISIONS[s.i];
+  return (
+    <div className="cl-carousel cl-decisions" {...carousel("Design decisions")} {...s.bind}>
+      <div className="cl-slide-head cl-slide-head--num" aria-live={s.running ? "off" : "polite"}>
+        <span className="cl-num" aria-hidden="true">0{s.i + 1}</span>
+        <h3>{d.title}</h3>
+      </div>
+      <div className="cl-clip">
+        <Anim key={d.media} media={MEDIA[d.media]} alt={d.alt} />
+        <Arrows s={s} what="decision" />
+      </div>
+      <Dots s={s} names={DECISIONS.map((x) => x.title)} />
+      <p className="gl-body cl-slide-note">{d.body}</p>
     </div>
   );
 }
@@ -216,25 +261,25 @@ function HoldRing() {
       </button>
       <div>
         <p className="cl-hold-title" role="status">{{ idle: "Drive the recommended route to W1?", holding: "Keep holding…", done: "Approved. Driving to W1." }[state]}</p>
-        <p className="cl-hold-note">Try it: press and hold the ring. Let go early and the rover stays put, so a bumped glove can’t start a drive.</p>
+        <p className="cl-hold-note">Press and hold to approve. Let go early and the rover stays put.</p>
       </div>
     </div>
   );
 }
 
-// Corvus up close: pick a behavior and the recording zooms in on it.
+// Corvus up close: tabs through its three behaviors by itself. Pick one to stay on it.
+const CORVUS_MS = CORVUS.map((c) => c.ms);
 export function CorvusLab() {
-  const [i, setI] = useState(0);
-  const c = CORVUS[i];
+  const s = useSlides(CORVUS_MS);
+  const c = CORVUS[s.i];
   return (
-    <div className="cl-corvus">
+    <div className="cl-corvus" {...s.bind}>
       <header className="cl-corvus-head">
-        <span className="cl-ring cl-ring--hero" aria-hidden="true"><i /></span>
-        <div>
-          <h3>Meet Corvus</h3>
-          <p>The quiet AI assistant. Early versions let it take over the screen, so I pulled it back: the crew should notice the mission, not the assistant. Pick a behavior to zoom in.</p>
-        </div>
+        <span className="cl-ring" aria-hidden="true"><i /></span>
+        <h3>Meet Corvus</h3>
+        <PlayButton s={s} />
       </header>
+      <p className="gl-body">The crew’s assistant. Early versions took over the screen, so I pulled it back.</p>
       <div className="cl-corvus-main">
         <div className="cl-corvus-screen">
           <Anim key={c.key} media={MEDIA[c.key]} alt={c.alt} />
@@ -242,12 +287,10 @@ export function CorvusLab() {
         <ul>
           {CORVUS.map((x, n) => (
             <li key={x.key}>
-              <button type="button" aria-pressed={n === i} className={n === i ? "is-active" : ""} onClick={() => setI(n)}>
-                <span className={`cl-ring cl-ring--${x.ring}`} aria-hidden="true"><i /></span>
-                <span>
-                  <span className="cl-corvus-title">{x.title}</span>
-                  <span className="cl-corvus-body">{x.body}</span>
-                </span>
+              <button type="button" aria-pressed={n === s.i} className={n === s.i ? "is-active" : ""} onClick={() => s.setI(n)}>
+                <span className="cl-corvus-title">{x.title}</span>
+                <span className="cl-corvus-body">{x.body}</span>
+                {n === s.i && s.running ? <span className="cl-bar" style={{ animationDuration: `${x.ms}ms` }} aria-hidden="true" /> : null}
               </button>
             </li>
           ))}

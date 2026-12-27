@@ -1,11 +1,10 @@
 import { useState } from "react";
 import {
-  BUILD, DECISIONS, LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, SECTIONS, THREE_PANELS, TITLES,
+  BUILD, LEARNINGS, MEDIA, META, NOW, OUTCOMES, PICS, RESEARCH, SECTIONS, THREE_PANELS,
 } from "../../data/clawsRedesign.js";
 import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
-import { Week } from "../glinted/demos.jsx";
-import { CorvusLab, LowFi, QuestionBoard, Versions, WhyBack } from "./demos.jsx";
+import { CorvusLab, Decisions, LowFi, QuestionBoard, Versions, WhyBack } from "./demos.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
@@ -24,20 +23,7 @@ function Pic({ media, alt, caption }) {
   );
 }
 
-// Local only: flip through title options on the page. Never part of the built site.
-function useTitle() {
-  const [i, setI] = useState(0);
-  const picker = import.meta.env.DEV ? (
-    <div className="cl-titles" role="group" aria-label="Title options (local only)">
-      <span>Title</span>
-      {TITLES.map((t, n) => <button key={t} type="button" aria-pressed={n === i} className={n === i ? "is-active" : ""} onClick={() => setI(n)}>{"ABCD"[n]}</button>)}
-    </div>
-  ) : null;
-  return [TITLES[i], picker];
-}
-
 export default function ClawsCaseStudy() {
-  const [title, picker] = useTitle();
   return (
     <div className="gl cl">
       <div className="gl-wrap">
@@ -47,8 +33,7 @@ export default function ClawsCaseStudy() {
           {/* Overview */}
           <section id="overview" className="gl-intro">
             <p className="gl-meta-label">NASA SUITS Challenge 2026, and the redesign after it</p>
-            <h1 className="gl-h1">{title}</h1>
-            {picker}
+            <h1 className="gl-h1">GEMINI: Keeping a lunar rover crew aware without switching pages</h1>
             <p className="gl-body">
               Two astronauts drive a pressurized rover across the Moon to find a lost vehicle, while watching their suits, battery and
               oxygen. I designed the rover dashboard for CLAWS, our NASA SUITS team. After the official project ended, I kept refining it
@@ -67,6 +52,15 @@ export default function ClawsCaseStudy() {
                 <Anim media={MEDIA.hero} alt="The redesigned rover dashboard: choosing a route, driving, and an oxygen alert" className="gl-shot" eager />
               </div>
             </figure>
+            <ul className="cl-wins">
+              {OUTCOMES.map((o) => (
+                <li key={o.title}>
+                  <p className="cl-win-num">{o.big}</p>
+                  <h3 className="gl-h4">{o.title}</h3>
+                  <p className="gl-small">{o.body}</p>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* Starting point */}
@@ -83,15 +77,6 @@ export default function ClawsCaseStudy() {
                 </figure>
               ))}
             </div>
-            <ul className="cl-wins">
-              {OUTCOMES.map((o) => (
-                <li key={o.title}>
-                  <p className="cl-win-num">{o.big}</p>
-                  <h3 className="gl-h4">{o.title}</h3>
-                  <p className="gl-small">{o.body}</p>
-                </li>
-              ))}
-            </ul>
           </section>
 
           {/* Why */}
@@ -105,39 +90,30 @@ export default function ClawsCaseStudy() {
 
           {/* Research */}
           <section id="research" className="gl-section">
-            <SectionHead eyebrow="Research" title="I organized everything around the crew’s questions">
-              Rover crews don’t exist yet, so I studied the closest things: NASA’s field tests, control rooms and people who watch dense
-              live data. Then I mapped the cabin and what the crew needs to know in it.
+            <SectionHead eyebrow="Research" title="Nine questions a crew member asks">
+              I organized everything around what the crew needs to know. Pick a question to follow it from pain point to NASA requirement.
             </SectionHead>
-            <ol className="gl-people cl-people">
-              {RESEARCH.map((r) => (
-                <li key={r.who}>
-                  <h3 className="gl-h4">{r.who}</h3>
-                  <p className="gl-small cl-found">{r.found}</p>
-                  <div className="gl-changed">
-                    <p className="gl-kicker">What it changed</p>
-                    <p className="gl-small gl-ink">{r.changed}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <QuestionBoard />
+            <Pic media={PICS.boardQuestions} alt="FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" />
             <div className="cl-trio">
               <Pic media={PICS.structure} alt="Design structure of the rover cabin: windshields around two crew displays and a central display with camera views" caption="Design structure of the cabin" />
               <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="What belongs on each display" />
               <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking it on the real setup" />
             </div>
-            <h3 className="gl-h3 gl-gap">Nine questions a crew member asks</h3>
-            <p className="gl-body">
-              Pick one to follow it from pain point to NASA requirement.
-            </p>
-            <QuestionBoard />
-            <div className="cl-peek"><Pic media={PICS.boardQuestions} alt="Second FigJam board: nine crew questions traced to pain points, evidence, principles, features and NASA requirements" /></div>
+            <dl className="cl-findings">
+              {RESEARCH.map((r) => (
+                <div key={r.who}>
+                  <dt className="gl-h4">{r.who}</dt>
+                  <dd className="gl-small">{r.line}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
 
           {/* Iterations */}
           <section id="iterations" className="gl-section">
-            <SectionHead eyebrow="Iterations" title="Ten designs, and why each one changed">
-              Each version answered one question and exposed the next. The first five belong to the official project. The rest came after it.
+            <SectionHead eyebrow="Iterations" title="Six designs, and why each one changed">
+              Each version answered one question and exposed the next. The first four belong to the official project. The rest came after it.
             </SectionHead>
             <Versions />
             <details className="cl-more">
@@ -153,20 +129,7 @@ export default function ClawsCaseStudy() {
               search.
             </SectionHead>
             <Shot media={MEDIA.cockpit} alt="Three displays side by side: the EVA1 screen, the live camera and the EVA2 screen" caption="Inside the rover: one screen for each astronaut, with the camera view shared between them." />
-            <ol className="gl-features cl-features">
-              {DECISIONS.map((d, i) => (
-                <li key={d.media} className="cl-feature">
-                  <h3 className="gl-feature-head">
-                    <span className="gl-step-num">0{i + 1}</span>
-                    <span className="gl-h3">{d.title}</span>
-                  </h3>
-                  <p className="gl-body">{d.body}</p>
-                  <div className="gl-panel gl-panel--glow gl-panel--tight">
-                    <Anim media={MEDIA[d.media]} alt={d.alt} className="gl-shot" />
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <Decisions />
             <CorvusLab />
           </section>
 
@@ -176,12 +139,21 @@ export default function ClawsCaseStudy() {
               I designed in Figma and built with Claude Code. Working versions took less time to make, so I could compare real behavior instead
               of still screens.
             </SectionHead>
-            <Week days={BUILD} />
+            <ol className="cl-steps">
+              {BUILD.map((b, i) => (
+                <li key={b.title}>
+                  <Img media={b.media} alt={b.alt} />
+                  <h3 className="gl-h4"><span>{i + 1}</span> {b.title}</h3>
+                  <p className="gl-small">{b.body}</p>
+                </li>
+              ))}
+            </ol>
           </section>
 
           {/* Reflection */}
           <section id="reflection" className="gl-section">
             <SectionHead eyebrow="Reflection" title="What I learned" />
+            <div className="cl-reflect">
             <ol className="gl-learned cl-learned">
               {LEARNINGS.map((l, i) => (
                 <li key={l.title}>
@@ -193,14 +165,6 @@ export default function ClawsCaseStudy() {
                 </li>
               ))}
             </ol>
-            <div className="cl-next">
-              <div>
-                <h3 className="gl-h3">What’s next</h3>
-                <p className="gl-body">
-                  The redesign hasn’t been tested with users yet. Next I want drone pilots and others who watch live data to try it: can they
-                  name the rover’s status, the worst alert and the time left within five seconds?
-                </p>
-              </div>
               <Pic media={PICS.team} alt="The CLAWS team presenting and testing on the HoloLens" caption="Presenting designs to the team and testing on the HoloLens." />
             </div>
           </section>

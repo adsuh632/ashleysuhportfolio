@@ -48,14 +48,6 @@ export const META = [
   { label: "Tools", value: ["Figma, FigJam", "Claude Code, Next.js"] },
 ];
 
-// Title options: the first is used. The others show in the local-only switcher until Ashley picks one.
-export const TITLES = [
-  "GEMINI: Helping a rover crew decide, not just monitor",
-  "GEMINI: Turning 46 readings into one clear next step",
-  "GEMINI: What should a Moon rover crew look at first?",
-  "GEMINI: From five tabs to one shared view of the mission",
-];
-
 export const OUTCOMES = [
   { big: "1 of 12", title: "Universities selected", body: "Our U-M team was chosen for NASA SUITS 2026." },
   { big: "1 of 2", title: "Teams for astronaut testing", body: "Astronaut Anne McClain tried our AR interface at Johnson Space Center and said it was easy and intuitive to use." },
@@ -77,9 +69,9 @@ export const REVIEW = [
 ];
 
 export const RESEARCH = [
-  { who: "NASA’s 2022 rover field test", found: "Crews driving by camera misjudged their speed, and data and voice links dropped out.", changed: "Speed, tilt and heading stay above the map at all times." },
-  { who: "Control room practice", found: "Many control rooms keep normal values gray, so any color means “act.”", changed: "Readings stay neutral until one nears or passes a limit." },
-  { who: "A chat with an industrial engineer", found: "They pull data from several tools and judge every number against a clean baseline.", changed: "One combined view, with a mark on the battery bar for what’s left at return." },
+  { who: "NASA’s 2022 rover field test", line: "Crews driving by camera misjudged their speed, so speed, tilt and heading always stay above the map." },
+  { who: "Control room practice", line: "Many control rooms keep normal values gray, so color here only means “act.”" },
+  { who: "A chat with an industrial engineer", line: "They judge every number against a baseline, so the battery bar marks what’s left at return." },
 ];
 
 // One column of the FigJam board per question, in the board's own words (lightly trimmed).
@@ -97,14 +89,10 @@ export const QUESTIONS = [
 
 export const VERSIONS = [
   { key: "2425", tag: "2024–25", title: "Five tabs", media: pic("v-2425", 1400, 630), was: "Last year’s web dashboard split tasks, vitals, navigation, rover status and messages.", next: "Crew had to change pages mid-mission." },
-  { key: "grid", tag: "Low fidelity", title: "One grid", media: pic("v-grid", 1400, 934), was: "Everything on one screen, with a large map and four smaller modules.", next: "The boxes needed real content and a clear order." },
   { key: "v1", tag: "V1", title: "Modular dashboard", media: pic("v-v1", 1400, 788), was: "My dashboard design for the official project: map, systems, alerts and tasks at a glance.", next: "Small text, equal-weight panels, and warnings with no next step." },
   { key: "left", tag: "V1, left screen", title: "The map on its own screen", media: PICS.v1Map, was: "In the rover, V1 became three displays. The left one held the route, the danger zone and the turn back radius.", next: "The map was clear, but it knew nothing about battery, oxygen or tasks." },
   { key: "right", tag: "V1, right screen", title: "Vitals and tasks on another", media: [PICS.v1Dash, pic("v1-health", 774, 1190), pic("v1-steps", 774, 1190)], was: "The right display opened into full pages for PR Health and Tasks.", next: "Opening one page hid the other, and planning a route meant looking across two displays." },
   { key: "v20", tag: "v2.0", title: "Tabs for each suit", media: pic("v-20", 1400, 788), was: "Rover, EVA1 and EVA2 shared one panel behind tabs.", next: "Tabs hid one astronaut’s data behind another’s. I had rebuilt the original problem." },
-  { key: "v21", tag: "v2.1", title: "Both suits, always", media: pic("v-21", 1400, 788), was: "No tabs. Both suits sat side by side beside the map.", next: "Twice the numbers, and half of them belonged to someone else." },
-  { key: "v22", tag: "v2.2", title: "One screen each", media: pic("v-22", 1400, 788), was: "Each astronaut got a designated screen with their own suit.", next: "Better, but the suit column still took space from the map." },
-  { key: "focus", tag: "Focus", title: "Sections that swap", media: pic("v-focus", 1400, 788), was: "Any section could open into the main area while the map shrank.", next: "It showed every value, but opening one pushed the map aside." },
   { key: "systems", tag: "Final", title: "Systems", media: pic("v-systems", 1130, 637), was: "Rover and suit share one vitals card. Details open beside the map, never over it.", next: null },
 ];
 
@@ -150,24 +138,22 @@ export const LOWFI = [
 ];
 
 export const DECISIONS = [
-  { media: "route", title: "Show the cost before the crew commits", body: "The shortest route saves 7 minutes but crosses a hazard. Time, slope and battery at return sit side by side, and nothing moves until someone holds to approve.", alt: "Choosing between three routes, approving one, and the rover starting to drive" },
-  { media: "readings", title: "Open the detail, keep the map", body: "All 46 readings open beside the map, never on top of it. Color appears only when a value nears its limit.", alt: "Opening all readings beside the map, with a few values turning amber and red" },
-  { media: "oxygen", title: "Give the crew evidence, not just an alarm", body: "Oxygen reads 0%. Leak or broken sensor? The crew sees the last good value and two steady pressures, then decides.", alt: "An oxygen alert, the evidence beside it, and the crew switching to the backup sensor" },
-  { media: "pings", title: "Let the search explain itself", body: "Each ping shrinks the search area. After three, the lost vehicle is located within 130 m.", alt: "Three pings shrinking the search area until the vehicle is located" },
+  { media: "route", ms: 14600, title: "Show the cost before the crew commits", body: "The shortest route saves 7 minutes but crosses a hazard. Time, slope and battery at return sit side by side, and nothing moves until someone holds to approve.", alt: "Choosing between three routes, approving one, and the rover starting to drive" },
+  { media: "readings", ms: 11500, title: "Open the detail, keep the map", body: "All 46 readings open beside the map, never on top of it. Color appears only when a value nears its limit.", alt: "Opening all readings beside the map, with a few values turning amber and red" },
+  { media: "oxygen", ms: 12900, title: "Give the crew evidence, not just an alarm", body: "Oxygen reads 0%. Leak or broken sensor? The crew sees the last good value and two steady pressures, then decides.", alt: "An oxygen alert, the evidence beside it, and the crew switching to the backup sensor" },
+  { media: "pings", ms: 13400, title: "Let the search explain itself", body: "Each ping shrinks the search area. After three, the lost vehicle is located within 130 m.", alt: "Three pings shrinking the search area until the vehicle is located" },
 ];
 
 export const CORVUS = [
-  { key: "corvusAsks", ring: "asks", title: "It asks first", body: "Say “Drive us to W1.” Corvus shows what will change, then waits for a yes.", alt: "Close-up of Corvus hearing a request, asking for approval and starting the route" },
-  { key: "corvusStill", ring: "still", title: "It stays in one place", body: "The rover drives and the map moves. Corvus never expands or covers it.", alt: "Zooming from the full dashboard into the Corvus card while the rover drives" },
-  { key: "corvusRing", ring: "small", title: "It gets out of the way", body: "Open vitals and Corvus becomes a small ring in the header, still ready to talk.", alt: "Vitals opening while Corvus becomes a small ring in the header" },
+  { key: "corvusAsks", ms: 8000, ring: "asks", title: "It asks first", body: "Say “Drive us to W1.” Corvus shows what will change, then waits for a yes.", alt: "Close-up of Corvus hearing a request, asking for approval and starting the route" },
+  { key: "corvusStill", ms: 7000, ring: "still", title: "It stays in one place", body: "The rover drives and the map moves. Corvus never expands or covers it.", alt: "Zooming from the full dashboard into the Corvus card while the rover drives" },
+  { key: "corvusRing", ms: 5500, ring: "small", title: "It gets out of the way", body: "Open vitals and Corvus becomes a small ring in the header, still ready to talk.", alt: "Vitals opening while Corvus becomes a small ring in the header" },
 ];
 
 export const BUILD = [
-  { days: "Step 1", title: "Write the brief", body: "A PRD with the crew’s questions, NASA’s requirements and what was still unknown.", tool: "Notion" },
-  { days: "Step 2", title: "Map and sketch", body: "The question board, then low-fidelity options for each part before any detail.", tool: "FigJam, Figma" },
-  { days: "Step 3", title: "Build the options", body: "Competing versions went into one working prototype, so I could switch between them.", tool: "Claude Code" },
-  { days: "Step 4", title: "Decide and cut", body: "I compared versions side by side, kept one and archived the rest.", tool: "Figma archive" },
-  { days: "Step 5", title: "Log it", body: "Every step, prompt and dead end is written down: 39 steps so far.", tool: "Build log" },
+  { title: "Map", body: "I set the crew’s questions and NASA’s requirements before any screens.", media: PICS.boardQuestions, alt: "The FigJam board of nine crew questions" },
+  { title: "Build options", body: "Claude Code put competing versions into one working prototype.", media: pic("v-focus", 1400, 788), alt: "One competing version, where sections swap with the map" },
+  { title: "Decide", body: "I compared them side by side, kept one and archived the rest.", media: pic("v-systems", 1130, 637), alt: "The version I kept" },
 ];
 
 export const LEARNINGS = [
