@@ -5,7 +5,7 @@ import { Anim, CaseProgress, SectionHead, Shot } from "../glinted/parts.jsx";
 import { useZoom } from "../Lightbox.jsx";
 import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard } from "./demos.jsx";
 import { LearnedDrawings } from "./Learned.jsx";
-import Iterations from "./Iterations.jsx";
+import SetupSlides from "./SetupSlides.jsx";
 import "../glinted/Glinted.css";
 import "./Claws.css";
 
@@ -185,21 +185,12 @@ export default function ClawsCaseStudy() {
               feed. The left and right screens anchor to EV 1 and EV 2, and each branches into deeper views for specific mission phases
               without disrupting the main dashboard.
             </p>
-            <Pic media={PICS.modules} alt="Structure of the three screens: EV 1 on the left, a fixed camera view in the center and EV 2 on the right" />
-            <div className="cl-trio">
-              <Pic media={PICS.whiteboard} alt="Whiteboard sketch of three displays with a map, camera and dashboard" caption="What belongs on each display" />
-              <Pic media={PICS.rig} alt="Three monitors set up side by side as the rover displays" caption="Checking it on the real setup" />
+            <SetupSlides />
+            <div className="cl-pair">
+              <Pic media={PICS.uprightSetup} alt="Mockup of the setup with an upright right monitor: the route map, the live camera and Suit 1 data on the three screens" caption="Mockup: our three screens, with the right one upright" />
+              <Pic className="cl-panels" media={PICS.panels} alt="Three monitors on arms showing the dashboard, the live rover view and the map" caption="Multi-panel interface: EV.1, Live View, EV.2" />
             </div>
-            <Pic className="cl-panels" media={PICS.panels} alt="Three monitors on arms showing the dashboard, the live rover view and the map" caption="Multi-panel interface: EV.1, Live View, EV.2" />
             <LowFiDoor title="Low-fidelity sketches" />
-          </section>
-
-          {/* Iterations */}
-          <section id="iterations" className="gl-section">
-            <SectionHead eyebrow="Iterations" title="Six designs, and why each one changed">
-              The first three belong to the official project. The rest came after it.
-            </SectionHead>
-            <Iterations />
           </section>
 
           {/* Solution */}
