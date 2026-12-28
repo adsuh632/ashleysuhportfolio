@@ -158,9 +158,30 @@
 .cl-hold-note { margin-top: 2px !important; color: var(--gl-body); font-size: 14px; line-height: 1.5; }
 
 /* Shorter layouts */
-.cl-trio { display: grid; gap: 14px; margin-top: 20px; }
-.cl .cl-trio .cl-pic { margin-top: 0; }
-@media (min-width: 640px) { .cl-trio { display: flex; } .cl .cl-trio .cl-pic { flex: var(--ar) 1 0; min-width: 0; } }
+/* From the screen structure to the real setup, one picture at a time, with an arrow on each side */
+.cl-slides { margin-top: 32px; }
+.cl-slides-stage { position: relative; }
+.cl-slides-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border: 1px solid var(--gl-card-line); border-radius: 14px; background: var(--gl-surface); }
+.cl-slides-track::-webkit-scrollbar { display: none; }
+.cl-slides-track li { box-sizing: border-box; flex: 0 0 100%; aspect-ratio: 4 / 3; padding: 12px; scroll-snap-align: start; scroll-snap-stop: always; }
+.cl .cl-slides-track img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cl .cl-slides-stage button { position: absolute; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 1px solid var(--gl-line); border-radius: 50%; background: var(--gl-card); color: var(--gl-ink); box-shadow: 0 4px 14px -6px rgb(0 0 0 / .35); cursor: pointer; }
+.cl .cl-slides-prev { left: 8px; }
+.cl .cl-slides-next { right: 8px; }
+@media (hover: hover) and (pointer: fine) { .cl .cl-slides-stage button:hover { border-color: var(--gl-muted); } }
+.cl-slides-bar { display: grid; justify-items: center; gap: 10px; margin-top: 12px; text-align: center; }
+.cl .cl-slides-bar p { margin: 0; }
+.cl-slides-dots { display: flex; gap: 8px; }
+.cl-slides-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--gl-line); }
+.cl-slides-dots i.is-on { background: var(--gl-ink); }
+/* phones: the arrows sit beside the caption, so they never cover the picture */
+@media (max-width: 639px) { .cl .cl-slides-stage button { top: 100%; margin-top: 10px; } .cl .cl-slides-prev { left: 0; } .cl .cl-slides-next { right: 0; } .cl-slides-bar { min-height: 44px; padding: 0 52px; } }
+@media (min-width: 640px) { .cl-slides-track li { aspect-ratio: 16 / 9; padding: 20px 68px; } .cl .cl-slides-prev { left: 12px; } .cl .cl-slides-next { right: 12px; } }
+/* Two pictures of the setup, the same size */
+.cl-pair { display: grid; gap: 14px; margin-top: 32px; }
+.cl .cl-pair .cl-pic { margin-top: 0; }
+.cl-pair figcaption { text-align: center; }
+@media (min-width: 640px) { .cl-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl .cl-pair img { aspect-ratio: 5 / 4; object-fit: cover; } .cl .cl-pair .cl-panels img { object-fit: contain; } }
 .cl-tap { display: none; }
 @media (max-width: 809px) { .cl .cl-tap { display: block; margin-top: 10px; color: var(--gl-body); font-size: 13px; } }
 /* The way in to the low-fidelity ideas */
@@ -321,22 +342,6 @@
 .cl-paper { padding: 0 20px 20px; } .cl-paper img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .cl .cl-paper figcaption { margin-top: 10px; }
 @media (min-width: 810px) { .cl-paper { padding: 0 28px 24px; } }
-
-/* Why each design changed, in the same order as the image */
-/* Iterations: a button over each screen in the image. The numbers follow the image's own layout. */
-.cl-iter-board { position: relative; }
-.cl-iter-zones { position: absolute; inset: 2.4% 3%; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 2.4% 2.2%; }
-.cl .cl-iter-zones button { padding: 0; border: 0; border-radius: 2px; background: rgb(63 63 65 / 0); cursor: zoom-in; transition: background-color .2s ease; }
-.cl .cl-iter-zones.is-on button:not(.is-on) { background: rgb(63 63 65 / .62); }
-.cl .cl-iter-zones button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.cl-iter-text { display: grid; }
-.cl .cl-iter-text p { grid-area: 1 / 1; color: var(--gl-body); font-size: 15px; line-height: 1.45; opacity: 0; visibility: hidden; }
-.cl .cl-iter-text p.is-on { opacity: 1; visibility: visible; transition: opacity .2s ease; }
-.cl-iter-text b { margin-right: 4px; color: var(--gl-ink); font-weight: 500; }
-.cl-iter-touch { display: none; }
-@media (hover: none) { .cl-iter-mouse { display: none; } .cl-iter-touch { display: inline; } }
-@media (min-width: 640px) { .cl-iter-zones { inset: 5% 2.5% 6.1%; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 4.9% 1.6%; } }
-@media (prefers-reduced-motion: reduce) { .cl .cl-iter-zones button, .cl .cl-iter-text p.is-on { transition: none; } }
 
 /* What I learned */
 .ld { display: grid; gap: 14px; margin-top: 20px; }

@@ -30,7 +30,7 @@ export const PICS = {
   modules: { src: "/images/7ficfr6JbymArm4Ve5O5ZJwgtFk-2048.avif", width: 2048, height: 615 },
   panels: { src: "/images/Zq4jLwH8f8kIoJB0i5oklJtqY.avif", width: 1892, height: 766 },
   sketch: pic("paper-sketch", 1800, 1155),
-  iterations: { ...sized("iterations", 2700, 1396, 1200), phone: pic("iterations-phone", 1400, 1772) },
+  uprightSetup: sized("upright-setup", 1600, 1480, 900),
   hud: { src: "/images/claws/hud-ingress.webp", width: 918, height: 598 },
   team: { src: "/images/7oWuBF8AATJWwqbbcjbeeFP330-2048.avif", width: 2048, height: 1374 },
 };
@@ -39,7 +39,6 @@ export const SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "research", label: "Research" },
   { id: "ideation", label: "Ideation" },
-  { id: "iterations", label: "Iterations" },
   { id: "solution", label: "Solution" },
   { id: "outcome", label: "Outcome" },
   { id: "now", label: "Now" },
@@ -83,16 +82,6 @@ export const QUESTIONS = [
   { q: "Are we seeing the same thing?", pain: "Three teams, three pictures. The rover, the astronauts and mission control each work from their own feed.", evidence: "In the field test, each suit and the rover had its own link.", principle: "One shared object, one owner", feature: "Both screens share one map, one task list and one Corvus.", nasa: "Let the crew drop and name pins, and share them with the astronauts outside." },
   { q: "Can I trust what I see?", pain: "Old or wrong data can look live.", evidence: "One Mars rover driver waited about two hours for data after sending commands.", principle: "Never fake liveness", feature: "A reading that drops to zero shows its last good value beside it.", nasa: null },
   { q: "What matters right now?", pain: "Needs change by phase. An early sketch hid the mission timer in a pop-up.", evidence: "The team’s own board says to keep key information always visible.", principle: "Persistent core", feature: "Mission time and turn back time never leave the header.", nasa: "Show how long the mission has been running." },
-];
-
-// Why each design in the iterations image led to the next.
-export const VERSIONS = [
-  { tag: "V1", next: "Small text, equal-weight panels, and warnings with no next step." },
-  { tag: "V1, left screen", next: "The map knew nothing about battery, oxygen or tasks." },
-  { tag: "V1, right screen", next: "Opening one page hid the other." },
-  { tag: "v2.0", next: "Tabs hid one astronaut’s data behind another’s." },
-  { tag: "Focus", next: "Opening a section pushed the map aside." },
-  { tag: "Final", next: "The map never moves, and each astronaut sees only what’s theirs." },
 ];
 
 export const LOWFI = [
