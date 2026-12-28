@@ -267,6 +267,34 @@
 .cl-jump svg { color: var(--gl-accent); transition: transform 200ms var(--gl-ease); }
 @media (hover: hover) and (pointer: fine) { .cl-jump:hover svg { transform: translateY(3px); } }
 
+/* The problem, written like a warning on the rover's screen (dark in both themes) */
+.cl .cl-alert { display: grid; gap: 24px; align-items: center; margin-top: 56px; padding: 24px; border: 1px solid rgba(255, 92, 92, 0.45); border-radius: 14px; background: #131416; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.cl .cl-alert p { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; color: #ff8080; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; }
+.cl-alert i { width: 9px; height: 9px; border-radius: 50%; background: #ff5c5c; animation: cl-blink 1.8s ease-in-out infinite; }
+@keyframes cl-blink { 50% { opacity: 0.25; } }
+.cl .cl-alert h3 { margin: 0; color: #f5f5f7; font-size: clamp(20px, 2.7vw, 30px); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; text-wrap: balance; }
+@media (min-width: 810px) { .cl .cl-alert { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; padding: 28px; } }
+/* one page at a time: each row is lit for a quarter of the loop */
+.cl .cl-alert ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cl .cl-alert li { position: relative; display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 9px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); color: #a6a6ad; font-size: 13px; line-height: 1.4; }
+.cl-alert li::before { content: ""; position: absolute; inset: 0; border: 1px solid #ff8080; border-radius: 8px; background: rgba(255, 92, 92, 0.12); }
+.cl-alert li span { position: relative; display: grid; justify-items: end; white-space: nowrap; }
+.cl-alert li b, .cl-alert li em { grid-area: 1 / 1; font-style: normal; font-weight: 500; }
+.cl-alert li b { color: #ffb3b3; }
+.cl-alert li::before, .cl-alert li b { opacity: 0; animation: cl-on 8s calc(var(--i) * 2s - 8s) infinite; }
+/* the words swap at once, so they never overlap */
+.cl-alert li b { animation-name: cl-word-on; animation-timing-function: step-end; }
+.cl-alert li em { animation: cl-word-off 8s calc(var(--i) * 2s - 8s) step-end infinite; }
+@keyframes cl-on { 0%, 24% { opacity: 1; } 26%, 98% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes cl-word-on { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes cl-word-off { 0% { opacity: 0; } 25%, 100% { opacity: 1; } }
+.cl .cl-alert + .gl-body { margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .cl-alert i, .cl-alert li::before, .cl-alert li b, .cl-alert li em { animation: none; }
+  .cl-alert li:first-child::before, .cl-alert li:first-child b { opacity: 1; }
+  .cl-alert li:first-child em { opacity: 0; }
+}
+
 /* Research: cockpits and requirements */
 .cl-cockpits { display: grid; gap: 16px; margin-top: 28px; }
 .cl .cl-cockpits .cl-pic { margin-top: 0; }

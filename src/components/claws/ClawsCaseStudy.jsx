@@ -85,7 +85,18 @@ export default function ClawsCaseStudy() {
               rover control systems for lunar astronauts. I owned the pressurized rover (PR) dashboard, the interface crew rely on to monitor
               and coordinate a mission from inside the rover.
             </SectionHead>
-            <h3 className="gl-h3 cl-sub">Problem: Astronauts can&apos;t afford to navigate.</h3>
+            <div className="cl-alert">
+              <div>
+                <p><i aria-hidden="true" />The problem</p>
+                <h3>Every page switch takes attention off the mission.</h3>
+              </div>
+              {/* the four tasks from the paragraph below, taking turns on screen */}
+              <ul aria-hidden="true">
+                {["Terrain", "Suit vitals", "Crew outside", "Autonomous systems"].map((t, i) => (
+                  <li key={t} style={{ "--i": i }}>{t}<span><b>On screen</b><em>Hidden</em></span></li>
+                ))}
+              </ul>
+            </div>
             <p className="gl-body">
               During an EVA, crew handle several time-sensitive tasks at once: driving across terrain, monitoring suit vitals, coordinating
               with the crew member outside, and managing autonomous systems.
