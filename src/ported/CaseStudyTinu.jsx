@@ -2,6 +2,7 @@
 // Ported from the original Framer code component bundle (eOkvpHXGMHZ5iS4gr5ah10zqko6Z6CAVPof2B56jiL8.js lines 47-3984).
 import { t as e } from "../shim/rt.js";
 import SectionList, { useActiveSection } from "../components/SectionList.jsx";
+import JumpToSolution from "../components/JumpToSolution.jsx";
 import { A as t, C as n, F as r, I as i, P as a, R as o, _ as s, b as c, c as l, j as u, l as d, o as f, p, s as m, w as h, y as g, } from "../shim/react.js";
 import { C as _, a as v, r as y, t as b } from "../shim/motion.js";
 import { B as x, C as S, D as C, N as w, S as T, T as ee, X as E, a as D, at as O, c as k, ct as te, dt as ne, g as re, i as ie, it as ae, mt as oe, nt as se, o as A, ot as ce, st as le, v as ue, xt as de, } from "../shim/framer.jsx";
@@ -324,7 +325,8 @@ function be(e) {
         }))
         .filter((e) => e.show && e.label),
     ],
-    [Ze, pickSection] = useActiveSection(at.map((e) => e.id));
+    [Ze, pickSection] = useActiveSection(at.map((e) => e.id)),
+    solutionId = at.find((e) => e.label === `Solution`)?.id;
   let W = Ye < j.breakpoint,
     G = !W && Ye < (j.tabletBreakpoint ?? 1200),
     K = W || G,
@@ -1668,6 +1670,15 @@ function be(e) {
           caption: ``,
           marginTop: j.blockGap,
         }),
+        solutionId
+          ? /*#__PURE__*/ f(JumpToSolution, {
+              id: solutionId,
+              go: pickSection,
+              accent: H.progress,
+              ink: H.text,
+              surface: H.surface,
+            })
+          : null,
         O === `above` ? null : Nt,
       ],
     }),
