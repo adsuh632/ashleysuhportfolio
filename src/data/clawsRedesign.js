@@ -47,7 +47,7 @@ export const SECTIONS = [
 export const META = [
   { label: "Role", value: ["UX Designer", "Rover dashboard"] },
   { label: "Organization", value: ["CLAWS @ UMich", "NASA SUITS 2026"] },
-  { label: "Timeline", value: ["Sep 2025 - Present", "Redesign: Dec 2026"] },
+  { label: "Timeline", value: ["Sep 2025 - Present"] },
   { label: "Tools", value: ["Figma, FigJam", "Claude Code, Next.js"] },
 ];
 
