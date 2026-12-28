@@ -139,7 +139,7 @@ export const CORVUS = [
 ];
 
 export const LEARNINGS = [
-  { key: "back", title: "Old problems come back", body: "I rebuilt the tabs in v2.0. The crew’s questions caught it." },
+  { key: "back", title: "Old problems come back", body: "I rebuilt the tabs in a later version. The crew’s questions caught it." },
   { key: "still", title: "Stability is a feature", body: "Under stress, knowing where to look beats a cleverer layout." },
   { key: "earn", title: "Everything earns its place", body: "Every second matters on the Moon." },
 ];
