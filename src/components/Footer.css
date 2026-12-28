@@ -1,60 +1,67 @@
-/* Elements / Footer — values from the Framer component (oHWy2) */
+/* Bunny trail footer, in the landing hero's style: Nunito, pastel pink, dotted line.
+   Doubled classes win over the About page's padding and margin reset. */
 .ft {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 50px; padding: 80px 20px; width: 100%; overflow: hidden; position: relative; flex: none;
-  background-color: var(--token-4408bbc7-5082-4eea-815c-db8a764eb59a, rgb(250, 250, 250));
-  color: var(--token-8303387e-d4c2-4989-af33-54d2c870c7ac, rgb(47, 47, 47));
+  --ft-bg: var(--token-4408bbc7-5082-4eea-815c-db8a764eb59a, #fafafa);
+  --ft-text: #2f2f31; --ft-muted: #66666b; --ft-pink: #fad3df; --ft-stop: 56px;
+  --ft-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative; width: 100%; overflow: hidden; box-sizing: border-box;
+  background: var(--ft-bg); color: var(--ft-text); font-family: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
 }
-.ft p { margin: 0; }
-.ft-top { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 208px; width: 100%; max-width: 1600px; }
-.ft-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 51px; flex: 1 0 0px; }
-.ft-col { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 41px; width: 100%; }
-.ft-row10 { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 10px; width: 100%; }
-.ft-row10.ft-center { align-items: center; width: auto; }
-.ft-left { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; flex: 1 0 0px; }
-.ft-title {
-  width: 100%; font-family: "Inter Display", "Inter Display Placeholder", sans-serif; font-size: 21px; font-weight: 500;
-  line-height: 1.4; letter-spacing: 0; white-space: pre-wrap;
+@media (prefers-color-scheme: dark) { .ft { --ft-text: #ececee; --ft-muted: #b4b4ba; --ft-pink: #fbdae4; } }
+.ft.ft { padding: 80px 20px 40px; }
+@media (min-width: 768px) { .ft.ft { padding-left: 28px; padding-right: 28px; } }
+@media (min-width: 1024px) { .ft.ft { padding-left: 5%; padding-right: 5%; } }
+.ft p, .ft ul, .ft li { margin: 0; padding: 0; list-style: none; }
+.ft-in { width: min(100%, 1600px); margin: 0 auto; }
+.ft .ft-title { font-size: clamp(26px, 3vw, 44px); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
+
+/* the trail: room above for the bunny and what it says */
+.ft .ft-lane { position: relative; margin-top: 24px; padding-top: 92px; }
+.ft-lane ul { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ft-lane li { display: flex; justify-content: center; }
+.ft-dots { position: absolute; left: 0; top: calc(92px + var(--ft-stop) / 2 - 10px); width: 100%; height: 20px; overflow: visible; }
+.ft-dots path { fill: none; stroke: var(--ft-text); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0 9; vector-effect: non-scaling-stroke; opacity: 0.7; }
+.ft-stop {
+  position: relative; display: grid; place-items: center; box-sizing: border-box; width: var(--ft-stop); height: var(--ft-stop); border-radius: 50%; overflow: hidden;
+  color: var(--ft-text); transition: background 200ms var(--ft-ease), color 200ms var(--ft-ease), border-color 200ms var(--ft-ease), box-shadow 200ms var(--ft-ease); -webkit-tap-highlight-color: transparent;
 }
-.ft-links { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 52px; width: 100%; }
-.ft-row5 { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 5px; text-decoration: none; color: inherit; }
-.ft-stretch { align-self: stretch; justify-content: center; }
-.ft-linktext {
-  font-family: "Inter Display", "Inter Display Placeholder", sans-serif; font-weight: 500;
-  letter-spacing: -0.4px; line-height: 1.4; text-align: right; white-space: pre;
+.ft-stop svg { width: 24px; height: 24px; }
+.ft-stop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.ft-stop[data-on] { color: #2f2f31; }
+.ft .ft-stop:active { transform: scale(0.95); }
+.ft-stop:focus-visible { outline: 2px solid var(--ft-text); outline-offset: 4px; }
+.ft-hopper { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 1; }
+.ft-hopper img { position: absolute; left: -28px; bottom: -6px; width: 56px; height: 56px; max-width: none; image-rendering: pixelated; }
+.ft .ft-say {
+  position: absolute; left: 32px; bottom: 36px; padding: 6px 13px 7px; border-radius: 16px 16px 16px 4px; white-space: nowrap;
+  background: var(--ft-pink); color: #2f2f31; font-size: 14px; font-weight: 600; line-height: 1.3; transform-origin: 0 100%; animation: ft-say 320ms var(--ft-ease);
 }
-.ft-16 { font-size: 16px; }
-.ft-15 { font-size: 15px; }
-.ft-14 { font-size: 14px; }
-.ft-link { color: inherit; text-decoration: none; }
-.ft-link:hover, a:hover > p > .ft-link, .ft-portrait-link:hover .ft-link { text-decoration: underline; }
-.ft-portrait-link { text-decoration: none; color: inherit; display: block; }
-.ft-portrait-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-.ft-portrait { object-fit: cover; border-radius: 150px; flex: none; }
-.ft-copy {
-  width: 100%; font-family: "Inter Display", "Inter Display Placeholder", sans-serif; font-size: 12px;
-  font-weight: 500; line-height: 1.4; color: rgb(102, 102, 102); position: relative; z-index: 1;
+.ft .ft-say--left { left: auto; right: 32px; border-radius: 16px 16px 4px 16px; transform-origin: 100% 100%; }
+@keyframes ft-say { from { transform: scale(0.6); opacity: 0; } }
+
+/* copyright, and when the site last changed */
+.ft .ft-base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 64px; color: var(--ft-muted); font-size: 14px; line-height: 1.4; }
+.ft-updated { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ft-updated time { color: var(--ft-text); font-weight: 600; }
+.ft-pulse { width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: var(--ft-pink); animation: ft-breathe 2.8s ease-in-out infinite; }
+@keyframes ft-breathe { 50% { transform: scale(0.65); } }
+.ft .ft-mood { margin-left: 6px; padding: 2px 10px 3px; border-radius: 99px; background: var(--ft-pink); color: #2f2f31; font-weight: 600; }
+
+/* words on the left, trail on the right */
+@media (min-width: 900px) {
+  .ft-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; align-items: end; }
+  .ft-title { max-width: 9em; }
+  .ft.ft .ft-lane { margin-top: 0; }
+  .ft-base { grid-column: 1 / -1; }
 }
 
-/* Same side padding and column as the landing hero and Work grid, so every edge lines up */
-@media (min-width: 768px) { .ft:not(.ft--phone) { padding-left: 28px; padding-right: 28px; } }
-@media (min-width: 1024px) { .ft:not(.ft--phone) { padding-left: 5%; padding-right: 5%; } }
-/* the text block is centered on the portrait picture (not counting "More about me" under it:
-   10px gap + 22px line) */
-.ft-col > .ft-row10 { align-items: stretch; }
-.ft-col > .ft-row10 > .ft-left { padding-bottom: 32px; }
-/* copyright centered at the bottom */
-.ft .ft-copy { text-align: center; }
-
-/* the pixel bunny sits just before the copyright */
-.ft-bunny { display: inline-block; width: 24px; height: 24px; margin-right: 8px; vertical-align: -7px; image-rendering: pixelated; }
-
-/* phone variant */
-.ft--phone { gap: 20px; padding: 60px 30px; }
-.ft-phone-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 29px; padding: 40px 0; width: 100%; position: relative; z-index: 1; }
-.ft-title-phone {
-  width: 100%; text-align: center; font-family: "Inter Display", "Inter Display Placeholder", sans-serif;
-  font-size: 20px; font-weight: 700; line-height: 1.4;
+/* the stops: soft white, like the header pills */
+.ft .ft-stop { border: 1px solid rgba(0, 0, 0, 0.06); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 20px -4px rgba(0, 0, 0, 0.14); }
+.ft .ft-stop--about { border: 4px solid #fff; }
+.ft .ft-stop[data-on] { background: var(--ft-pink); border-color: var(--ft-pink); box-shadow: 0 8px 22px -4px color-mix(in srgb, var(--ft-pink) 85%, transparent); }
+@media (prefers-color-scheme: dark) {
+  .ft .ft-stop { border-color: rgba(255, 255, 255, 0.1); background: #2a2a2d; box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.6); }
+  .ft .ft-stop--about { border-color: #2a2a2d; }
 }
-.ft-phone-links { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; width: 100%; padding: 20px 0; overflow: clip; }
-.ft-copy--phone { width: 330px; max-width: 100%; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { .ft * { animation: none !important; transition-duration: 1ms !important; } }

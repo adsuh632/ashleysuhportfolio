@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Sticker } from "./Stickers.jsx";
 import "./PhotoStack.css";
@@ -78,6 +79,10 @@ export default function PhotoStack({ photos }) {
           <path d="M12 4.5l6.5 1.2-2.6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         Click the photos to flip through them
+      </p>
+      {/* the first photo is also the halftone behind the landing page, so this shows only while it's on top */}
+      <p className="ps-secret" data-show={(order[0] === 0 && leaving === null) || undefined}>
+        Did you notice? This one is the background of my <Link to="/">home page</Link>.
       </p>
     </div>
   );
