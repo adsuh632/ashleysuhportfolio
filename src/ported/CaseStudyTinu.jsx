@@ -3,6 +3,7 @@
 import { t as e } from "../shim/rt.js";
 import SectionList, { useActiveSection } from "../components/SectionList.jsx";
 import JumpToSolution from "../components/JumpToSolution.jsx";
+import TeamWin from "../components/TeamWin.jsx";
 import { A as t, C as n, F as r, I as i, P as a, R as o, _ as s, b as c, c as l, j as u, l as d, o as f, p, s as m, w as h, y as g, } from "../shim/react.js";
 import { C as _, a as v, r as y, t as b } from "../shim/motion.js";
 import { B as x, C as S, D as C, N as w, S as T, T as ee, X as E, a as D, at as O, c as k, ct as te, dt as ne, g as re, i as ie, it as ae, mt as oe, nt as se, o as A, ot as ce, st as le, v as ue, xt as de, } from "../shim/framer.jsx";
@@ -579,6 +580,8 @@ function be(e) {
                 : null,
             ],
           });
+        case `win`:
+          return /*#__PURE__*/ f(TeamWin, {});
         case `text`:
           return /*#__PURE__*/ f(Dt, { text: e.body });
         case `subheading`:
@@ -2762,7 +2765,7 @@ Not findable | Can't be found when the next decision is made.`,
         },
         {
           type: `media`,
-          imageUrl: `/images/eQdu3q2xFbgm94cHMoNUex3Qck-2048.avif`,
+          imageUrl: `/images/tinu-welcome.webp`,
           aspect: `auto`,
           caption: ``,
         },
@@ -2780,8 +2783,8 @@ Not findable | Can't be found when the next decision is made.`,
         },
         {
           type: `carousel`,
-          imageUrl: `/images/lvwl41fKJaoptJ2sKb9h2Pyfr6w-2048.avif`,
-          imageUrl2: `/images/CXkxjUWjVfW8g544AY27CCiE-2048.avif`,
+          imageUrl: `/images/tinu-plugin-detected.webp`,
+          imageUrl2: `/images/tinu-plugin-explain.webp`,
           slides: `Context is automatically recalled | Tinu AI recognizes the active financial file and surfaces relevant past decisions, with no manual lookup.
 Context is retrieved at the moment of uncertainty | Analysts trace a change back to the documented team decision and regain clarity without leaving Excel.`,
           interval: 1.5,
@@ -2823,7 +2826,7 @@ Working in ambiguity | With an open-ended brief, I contributed through alignment
         },
         {
           type: `media`,
-          imageUrl: `/images/WExxHlTD7PIUhadd3J3adcRqt8-2048.avif`,
+          imageUrl: `/images/tinu-team.webp`,
           aspect: `auto`,
           caption: ``,
         },
