@@ -42,17 +42,10 @@ function Stop({ link, ...rest }) {
   return link.to ? <Link to={link.to} {...props} /> : <a href={link.href} target="_blank" rel="noopener" {...props} />;
 }
 
-// The day this version was built (see vite.config.js), and how fresh that is in bunny terms.
+// The day this version was built (see vite.config.js).
 /* global __UPDATED__ */
 const [Y, M, D] = __UPDATED__.split("-").map(Number);
 const updated = new Date(Y, M - 1, D);
-function mood() {
-  const days = Math.floor((Date.now() - updated) / 864e5);
-  if (days < 2) return "still warm";
-  if (days < 15) return "freshly fluffed";
-  if (days < 60) return "nicely settled";
-  return "taking a nap";
-}
 
 function Base() {
   return (
@@ -61,7 +54,6 @@ function Base() {
       <p className="ft-updated">
         <span className="ft-pulse" aria-hidden="true" />
         Last updated <time dateTime={__UPDATED__}>{updated.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</time>
-        <span className="ft-mood">{mood()}</span>
       </p>
     </div>
   );

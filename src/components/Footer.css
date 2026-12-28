@@ -45,7 +45,6 @@
 .ft-updated time { color: var(--ft-text); font-weight: 600; }
 .ft-pulse { width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: var(--ft-pink); animation: ft-breathe 2.8s ease-in-out infinite; }
 @keyframes ft-breathe { 50% { transform: scale(0.65); } }
-.ft .ft-mood { margin-left: 6px; padding: 2px 10px 3px; border-radius: 99px; background: var(--ft-pink); color: #2f2f31; font-weight: 600; }
 
 /* words on the left, trail on the right */
 @media (min-width: 900px) {
