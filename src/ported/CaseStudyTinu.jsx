@@ -3,6 +3,7 @@
 import { t as e } from "../shim/rt.js";
 import SectionList, { useActiveSection } from "../components/SectionList.jsx";
 import JumpToSolution from "../components/JumpToSolution.jsx";
+import LessonDrawings from "../components/LessonDrawings.jsx";
 import TeamWin from "../components/TeamWin.jsx";
 import Walkthrough from "../components/Walkthrough.jsx";
 import { A as t, C as n, F as r, I as i, P as a, R as o, _ as s, b as c, c as l, j as u, l as d, o as f, p, s as m, w as h, y as g, } from "../shim/react.js";
@@ -1343,6 +1344,8 @@ function be(e) {
               children: [a ? h : r, a ? r : h],
             });
           }
+          if (e.cardStyle === `drawings`)
+            return /*#__PURE__*/ f(LessonDrawings, { items: t, colors: { text: P, body: I } });
           if (e.cardStyle === `numbered`)
             return /*#__PURE__*/ f(`div`, {
               children: t.map((e, n) =>
