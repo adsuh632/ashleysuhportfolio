@@ -1,0 +1,20 @@
+.les li { --les-bg: #e6eeff; --les-ink: #1a3fc4; --les-hot: #2f6bff; }
+.les li:nth-child(2) { --les-bg: #dcf6f2; --les-ink: #0a6e7c; --les-hot: #10b3a6; }
+.les li:nth-child(3) { --les-bg: #ece7ff; --les-ink: #4c35b5; --les-hot: #7c5cff; }
+[data-theme="dark"] .les li { --les-bg: #1b2440; --les-ink: #a9c2ff; --les-hot: #5f8dff; }
+[data-theme="dark"] .les li:nth-child(2) { --les-bg: #12302f; --les-ink: #9fe6dd; --les-hot: #22c7b8; }
+[data-theme="dark"] .les li:nth-child(3) { --les-bg: #282043; --les-ink: #cdbfff; --les-hot: #9177ff; }
+.les { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; font-family: "Inter", system-ui, sans-serif; }
+.les h3 { margin: 0; color: var(--les-text); font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.les p { margin: 8px 0 0; color: var(--les-body); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.les svg { display: block; box-sizing: border-box; width: 100%; height: auto; margin-bottom: 18px; padding: 26px 20px; border-radius: 20px; background: var(--les-bg); stroke: var(--les-ink); }
+.les-dim { opacity: .38; }
+.les-run { stroke: var(--les-hot); stroke-width: 5; stroke-dasharray: .16 .84; animation: les-run 3.6s linear infinite; }
+.les-lit { fill: var(--les-hot); stroke: var(--les-hot); }
+.les-pop { transform-origin: 132px 60px; animation: les-pop 4s cubic-bezier(.3, 1.300, .5, 1) infinite; }
+.les-draw { stroke: var(--les-hot); stroke-width: 4; stroke-dasharray: 1; animation: les-draw 4.500s ease-in-out infinite; }
+@keyframes les-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes les-pop { 0%, 8% { opacity: 0; transform: scale(.6); } 24%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes les-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 65%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .les-run, .les-pop, .les-draw { animation: none; } }
+@media (min-width: 760px) { .les { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
