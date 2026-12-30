@@ -1,15 +1,15 @@
-/* About page: the header and bio use Nunito, the same soft rounded face as the landing page.
+/* About page: the header and bio use Outfit, the same face as the landing page.
    Doubled classes so they win over the ported page's own styles. */
 .about-page .ab .ab-headline {
-  font-family: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  font-family: "Outfit", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
   font-size: 44px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.08;
   letter-spacing: -0.025em;
   margin-bottom: 22px;
 }
 .about-page .ab .ab-bio {
-  font-family: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  font-family: "Outfit", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
   font-size: 18px;
   line-height: 1.65;
   letter-spacing: -0.003em;

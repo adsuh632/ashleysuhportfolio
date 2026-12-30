@@ -1,11 +1,11 @@
-/* Bunny trail footer, in the landing hero's style: Nunito, pastel pink, dotted line.
+/* Bunny trail footer, in the landing hero's style: Outfit, pastel pink, dotted line.
    Doubled classes win over the About page's padding and margin reset. */
 .ft {
   --ft-bg: var(--token-4408bbc7-5082-4eea-815c-db8a764eb59a, #fafafa);
   --ft-text: #2f2f31; --ft-muted: #66666b; --ft-pink: #fad3df; --ft-stop: 56px;
   --ft-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative; width: 100%; overflow: hidden; box-sizing: border-box;
-  background: var(--ft-bg); color: var(--ft-text); font-family: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  background: var(--ft-bg); color: var(--ft-text); font-family: "Outfit", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { .ft { --ft-text: #ececee; --ft-muted: #b4b4ba; --ft-pink: #fbdae4; } }
 .ft.ft { padding: 80px 20px 40px; }
@@ -13,7 +13,7 @@
 @media (min-width: 1024px) { .ft.ft { padding-left: 5%; padding-right: 5%; } }
 .ft p, .ft ul, .ft li { margin: 0; padding: 0; list-style: none; }
 .ft-in { width: min(100%, 1600px); margin: 0 auto; }
-.ft .ft-title { font-size: clamp(26px, 3vw, 44px); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
+.ft .ft-title { font-size: clamp(26px, 3vw, 44px); font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; }
 
 /* the trail: room above for the bunny and what it says */
 .ft .ft-lane { position: relative; margin-top: 24px; padding-top: 92px; }

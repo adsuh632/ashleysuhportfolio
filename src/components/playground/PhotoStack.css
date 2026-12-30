@@ -36,13 +36,13 @@
 .ps-wrap { width: 100%; }
 .ps-wrap .ps-hint {
   display: flex; align-items: flex-end; gap: 8px; margin: 40px 0 0; padding-left: 7%;
-  color: #8a8a8a; font: 400 14px/1.4 "Nunito", ui-rounded, system-ui, sans-serif; text-align: left;
+  color: #8a8a8a; font: 400 14px/1.4 "Outfit", ui-rounded, system-ui, sans-serif; text-align: left;
 }
 .ps-hint-arrow { flex: none; margin-bottom: 2px; transform: scaleY(-1); }
 
 /* the "Did you notice?" note under it, lined up with the hint's text. It keeps its space when hidden. */
 .ps-wrap .ps-secret {
-  margin: 8px 0 0; padding-left: calc(7% + 34px); color: #6f6f74; font: 400 14px/1.5 "Nunito", ui-rounded, system-ui, sans-serif; text-align: left;
+  margin: 8px 0 0; padding-left: calc(7% + 34px); color: #6f6f74; font: 400 14px/1.5 "Outfit", ui-rounded, system-ui, sans-serif; text-align: left;
   opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 250ms, transform 250ms, visibility 250ms;
 }
 .ps-wrap .ps-secret[data-show] { opacity: 1; visibility: visible; transform: none; }
