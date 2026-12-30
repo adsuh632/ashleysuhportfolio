@@ -88,7 +88,7 @@
 .apg .apg-hint {
   position: absolute; left: 0; bottom: 100%; z-index: 2; width: max-content; max-width: 150%;
   display: flex; align-items: flex-start; gap: 8px; margin: 0 0 10px;
-  color: var(--apg-muted); font: 400 14px/1.4 "Nunito", ui-rounded, system-ui, sans-serif;
+  color: var(--apg-muted); font: 400 14px/1.4 "Outfit", ui-rounded, system-ui, sans-serif;
 }
 .apg-hint-arrow { flex: none; margin-top: 6px; transform: scale(-1, -1); }
 
