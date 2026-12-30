@@ -4,8 +4,7 @@ import "./Walkthrough.css";
 const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 // Recorded from the Tinu prototype. Each needs <name>-walkthrough.mp4 and -poster.webp in /images/tinu.
 const ALT = {
-  entry: "Creating a context entry: writing why Cloud Services went up, adding a category and a team, then the saved entry",
-  history: "Previous entries: AI summaries of past entries, filtering them by category, then opening a full entry",
+  dashboard: "The dashboard: writing why Cloud Services went up, adding a category and a team, and saving the entry, then filtering previous entries and opening one in full",
   chatbot: "AI chatbot: asking why cyber insurance went up, getting the note the team wrote, then opening the full entry",
   plugin: "The Tinu AI plugin in Excel: it detects the November file, fills in 12 entries with 3 flagged for a person, then explains why the insurance number changed with a note from the team",
 };
