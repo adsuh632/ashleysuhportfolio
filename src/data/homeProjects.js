@@ -42,13 +42,12 @@ const projects = [
     accent: "#2d6cdf",
     hoverColor: { light: "rgb(37, 96, 205)", dark: "rgb(96, 145, 240)" },
     image: {
-      src: "/images/qRmVWDJI2Rs1PP11we3TiYpMe4.avif",
-      srcSet:
-        "/images/qRmVWDJI2Rs1PP11we3TiYpMe4-512.avif 512w,/images/qRmVWDJI2Rs1PP11we3TiYpMe4-1024.webp 1024w,/images/qRmVWDJI2Rs1PP11we3TiYpMe4-2048.avif 2048w,/images/qRmVWDJI2Rs1PP11we3TiYpMe4-4096.avif 4096w,/images/qRmVWDJI2Rs1PP11we3TiYpMe4.avif 4800w",
-      width: 4800,
-      height: 2700,
+      src: "/images/tinu/home-2048.webp",
+      srcSet: "/images/tinu/home-512.webp 512w,/images/tinu/home-1024.webp 1024w,/images/tinu/home-2048.webp 2048w",
+      width: 2048,
+      height: 1152,
     },
-    hoverImage: { src: "/images/v85qi9PbJifi6exf1ynwrT4EIAY-2048.avif", width: 1920, height: 1080, crop: { x: 0, y: 160, w: 1376, h: 774 } },
+    hoverImage: { src: "/images/tinu/home-hover.webp", width: 2048, height: 1152 },
   },
   {
     id: "glinted",
