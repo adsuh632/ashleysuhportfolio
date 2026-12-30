@@ -1,0 +1,35 @@
+import { useEffect, useRef, useState } from "react";
+import "./Walkthrough.css";
+
+const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+// Recorded from the Tinu prototype. Each needs <name>-walkthrough.mp4 and -poster.webp in /images/tinu.
+const ALT = {
+  entry: "Creating a context entry: writing why Cloud Services went up, adding a category and a team, then the saved entry",
+  history: "Previous entries: AI summaries of past entries, filtering them by category, then opening a full entry",
+  chatbot: "AI chatbot: asking why cyber insurance went up, getting the note the team wrote, then opening the full entry",
+  plugin: "The Tinu AI plugin in Excel: it detects the November file, fills in 12 entries with 3 flagged for a person, then explains why the insurance number changed with a note from the team",
+};
+
+// One feature, start to finish. It plays only while on screen.
+export default function Walkthrough({ name, radius }) {
+  const [playing, setPlaying] = useState(() => !reduced());
+  const video = useRef(null);
+  const src = `/images/tinu/${name}-walkthrough`;
+
+  useEffect(() => {
+    const v = video.current;
+    if (!playing) { v.pause(); return undefined; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.5 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [playing]);
+
+  return (
+    <div className="walk" style={{ borderRadius: radius }}>
+      <video ref={video} src={`${src}.mp4`} poster={`${src}-poster.webp`} width="1920" height="1080" aria-label={ALT[name]} role="img" muted loop playsInline preload="none" />
+      <button type="button" aria-label={playing ? "Pause walkthrough" : "Play walkthrough"} onClick={() => setPlaying((p) => !p)}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={playing ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z"} /></svg>
+      </button>
+    </div>
+  );
+}

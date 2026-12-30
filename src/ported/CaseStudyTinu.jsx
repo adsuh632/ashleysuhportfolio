@@ -4,6 +4,7 @@ import { t as e } from "../shim/rt.js";
 import SectionList, { useActiveSection } from "../components/SectionList.jsx";
 import JumpToSolution from "../components/JumpToSolution.jsx";
 import TeamWin from "../components/TeamWin.jsx";
+import Walkthrough from "../components/Walkthrough.jsx";
 import { A as t, C as n, F as r, I as i, P as a, R as o, _ as s, b as c, c as l, j as u, l as d, o as f, p, s as m, w as h, y as g, } from "../shim/react.js";
 import { C as _, a as v, r as y, t as b } from "../shim/motion.js";
 import { B as x, C as S, D as C, N as w, S as T, T as ee, X as E, a as D, at as O, c as k, ct as te, dt as ne, g as re, i as ie, it as ae, mt as oe, nt as se, o as A, ot as ce, st as le, v as ue, xt as de, } from "../shim/framer.jsx";
@@ -655,6 +656,8 @@ function be(e) {
               }),
             ],
           });
+        case `walkthrough`:
+          return /*#__PURE__*/ f(Walkthrough, { name: e.videoUrl, radius: j.radius });
         case `carousel`: {
           let t = [
               M(e.image, e.imageUrl),
@@ -2822,7 +2825,7 @@ Managers | One place to see decisions across the team, with better weekly update
           columns: 1,
           cards: `Context is a design problem | Context isn't supporting information. It's a core design problem about memory, recall and continuity over time.
 Domain knowledge shapes design | My first time designing in fintech showed me how much domain knowledge decides where context gets captured and where insights should surface.
-Working in ambiguity | With an open-ended brief, I contributed through alignment, iteration and system-level thinking rather than owning individual screens.`,
+Working in ambiguity | With an open-ended brief, I designed the chatbot and redesigned the Excel plugin with another designer.`,
         },
         {
           type: `media`,
