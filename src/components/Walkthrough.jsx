@@ -9,6 +9,13 @@ const ALT = {
   plugin: "The Tinu AI plugin in Excel: it detects the November file, fills in 12 entries with 3 flagged for a person, then explains why the insurance number changed with a note from the team",
 };
 
+// What each one is about, shown in the band across the top.
+const LINE = {
+  dashboard: "Write down the reason behind a number, and find it again later.",
+  chatbot: "Ask why a number changed, and get the note your team wrote.",
+  plugin: "Fill in the month's numbers and see the reasons without leaving Excel.",
+};
+
 // One feature, start to finish. It plays only while on screen.
 export default function Walkthrough({ name, radius }) {
   const [playing, setPlaying] = useState(() => !reduced());
@@ -24,11 +31,14 @@ export default function Walkthrough({ name, radius }) {
   }, [playing]);
 
   return (
-    <div className="walk" style={{ borderRadius: radius }}>
-      <video ref={video} src={`${src}.mp4`} poster={`${src}-poster.webp`} width="1920" height="1080" aria-label={ALT[name]} role="img" muted loop playsInline preload="none" />
-      <button type="button" aria-label={playing ? "Pause walkthrough" : "Play walkthrough"} onClick={() => setPlaying((p) => !p)}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={playing ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z"} /></svg>
-      </button>
-    </div>
+    <section className="walk-card" style={{ borderRadius: radius }}>
+      <h3>{LINE[name]}</h3>
+      <div className="walk">
+        <video ref={video} src={`${src}.mp4`} poster={`${src}-poster.webp`} width="1920" height="1080" aria-label={ALT[name]} role="img" muted loop playsInline preload="none" />
+        <button type="button" aria-label={playing ? "Pause walkthrough" : "Play walkthrough"} onClick={() => setPlaying((p) => !p)}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={playing ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z"} /></svg>
+        </button>
+      </div>
+    </section>
   );
 }
