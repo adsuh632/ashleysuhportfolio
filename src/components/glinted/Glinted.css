@@ -78,14 +78,7 @@
 @media (min-width: 1100px) {
   .gl-rail { position: sticky; top: 120px; display: block; align-self: start; font-size: 13px; line-height: 1.4; }
 }
-.gl-back {
-  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 12px;
-  border: 1px solid var(--gl-card-line); border-radius: 999px; background: var(--gl-card);
-  color: var(--gl-ink); font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  transition: transform 250ms var(--gl-ease);
-}
-@media (hover: hover) and (pointer: fine) { .gl-back:hover { transform: translateX(-2px); } }
-.gl-progress { width: 180px; height: 4px; margin-top: 24px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--gl-progress) 16%, transparent); }
+.gl-progress { width: 180px; height: 4px; margin-top: 7px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--gl-progress) 16%, transparent); }
 .gl-progress span { display: block; height: 100%; background: var(--gl-progress); transform-origin: left; transition: transform 120ms linear; }
 .gl-progress-label { margin-top: 8px; color: var(--gl-body); }
 
@@ -398,7 +391,7 @@
   transition: transform 250ms var(--gl-ease);
 }
 @media (hover: hover) and (pointer: fine) { .gl-button:hover { transform: translateY(-1px); } }
-.gl-button:focus-visible, .gl-back:focus-visible { outline: 2px solid var(--gl-eyebrow); outline-offset: 3px; border-radius: 6px; }
+.gl-button:focus-visible { outline: 2px solid var(--gl-eyebrow); outline-offset: 3px; border-radius: 6px; }
 
 /* Reduce Motion: no drawing or sliding, everything shows in its final state */
 @media (prefers-reduced-motion: reduce) {

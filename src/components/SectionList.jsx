@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import "./SectionList.css";
 
-// The section list under "Projects" in every case study's left panel.
+// The section list under the progress bar in every case study's left panel.
 // useActiveSection says which section you are in; SectionList draws the list and lights that one up.
 export function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0]);

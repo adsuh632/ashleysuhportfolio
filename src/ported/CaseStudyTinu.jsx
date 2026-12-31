@@ -122,6 +122,7 @@ function be(e) {
       heroImageUrl: ee,
       heroVideo: E,
       heroVideoUrl: D,
+      heroWalkthrough,
       detailsPosition: O,
       meta: k,
       detailLabelCaps: te,
@@ -1569,6 +1570,7 @@ function be(e) {
         display: `flex`,
         flexDirection: `column`,
         gap: 10,
+        paddingTop: Tt ? 0 : 7, // bar level with the first line of text, like the other projects
       },
       children: [
         Tt
@@ -1673,13 +1675,18 @@ function be(e) {
             })
           : null,
         O === `above` ? Nt : null,
-        /*#__PURE__*/ f($, {
-          image: M(T, ee),
-          video: E,
-          url: D,
-          caption: ``,
-          marginTop: j.blockGap,
-        }),
+        heroWalkthrough
+          ? /*#__PURE__*/ f(`div`, {
+              style: { marginTop: j.blockGap },
+              children: /*#__PURE__*/ f(Walkthrough, { name: heroWalkthrough, radius: j.radius, cover: true }),
+            })
+          : /*#__PURE__*/ f($, {
+              image: M(T, ee),
+              video: E,
+              url: D,
+              caption: ``,
+              marginTop: j.blockGap,
+            }),
         /*#__PURE__*/ f(LiveRow, {
           colors: H,
           children: solutionId

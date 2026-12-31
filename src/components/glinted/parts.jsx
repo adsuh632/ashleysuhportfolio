@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { useZoom } from "../Lightbox.jsx";
 import SectionList, { useActiveSection } from "../SectionList.jsx";
@@ -137,12 +136,6 @@ export function CaseProgress({ sections }) {
 
   return (
     <nav className="gl-rail" aria-label="Case study sections" data-no-reveal="">
-      <Link to="/#work" className="gl-back">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        Projects
-      </Link>
       <div className="gl-progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${pct / 100})` }} />
       </div>
