@@ -62,7 +62,7 @@ const projects = [
     company: "Glinted",
     span: "half",
     accent: "#8cc63f",
-    hoverColor: { light: "#2f7d32", dark: "#a6dc6c" },
+    hoverColor: { light: "#1f9256", dark: "#5fd38d" },
     image: {
       src: "/images/glinted/card-ios.webp", // iPhone recording screen (concept) in front of the web app
       srcSet: "/images/glinted/card-ios-1024.webp 1024w,/images/glinted/card-ios.webp 1920w",

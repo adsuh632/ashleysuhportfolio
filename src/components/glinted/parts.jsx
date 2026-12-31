@@ -147,7 +147,7 @@ export function CaseProgress({ sections }) {
         <span style={{ transform: `scaleX(${pct / 100})` }} />
       </div>
       <p className="gl-progress-label">{100 - pct}% left</p>
-      <SectionList items={sections} active={active} go={go} color="var(--gl-accent)" muted="var(--gl-body)" style={{ marginTop: 36 }} />
+      <SectionList items={sections} active={active} go={go} color="var(--gl-accent-text)" muted="var(--gl-body)" style={{ marginTop: 36 }} />
     </nav>
   );
 }
