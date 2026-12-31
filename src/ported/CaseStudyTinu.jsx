@@ -4,6 +4,7 @@ import { t as e } from "../shim/rt.js";
 import SectionList, { useActiveSection } from "../components/SectionList.jsx";
 import JumpToSolution from "../components/JumpToSolution.jsx";
 import LessonDrawings from "../components/LessonDrawings.jsx";
+import { LiveClose, LiveRow } from "../components/LiveDemo.jsx";
 import TeamWin from "../components/TeamWin.jsx";
 import Walkthrough from "../components/Walkthrough.jsx";
 import { A as t, C as n, F as r, I as i, P as a, R as o, _ as s, b as c, c as l, j as u, l as d, o as f, p, s as m, w as h, y as g, } from "../shim/react.js";
@@ -1679,15 +1680,16 @@ function be(e) {
           caption: ``,
           marginTop: j.blockGap,
         }),
-        solutionId
-          ? /*#__PURE__*/ f(JumpToSolution, {
-              id: solutionId,
-              go: pickSection,
-              accent: H.progress,
-              ink: H.text,
-              surface: H.surface,
-            })
-          : null,
+        /*#__PURE__*/ f(LiveRow, {
+          colors: H,
+          children: solutionId
+            ? /*#__PURE__*/ f(JumpToSolution, {
+                id: solutionId,
+                go: pickSection,
+                muted: H.muted,
+              })
+            : null,
+        }),
         O === `above` ? null : Nt,
       ],
     }),
@@ -1722,6 +1724,7 @@ function be(e) {
             t,
           ),
         ),
+        /*#__PURE__*/ f(LiveClose, { colors: H }),
       ],
     }),
     It = /*#__PURE__*/ f(`div`, {

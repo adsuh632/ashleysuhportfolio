@@ -1,9 +1,14 @@
 import {
-  COMPARE, FRICTIONS, LEARNINGS, LIVE_URL, MEDIA, META, RESEARCH, SECTIONS, SIGNALS, STATUS, TESTS, WEEK,
+  COMPARE, LEARNINGS, LIVE_URL, MEDIA, META, RESEARCH, SECTIONS, SIGNALS, STATUS, TESTS, WEEK,
 } from "../../data/glinted.js";
 import { Anim, CaseProgress, SectionHead, Shot, Tag } from "./parts.jsx";
 import { FeatureRows, MeantSaid, PriorityDiagram, Replay, TestCards, Week } from "./demos.jsx";
+import Frictions from "./Frictions.jsx";
+import JumpToSolution from "../JumpToSolution.jsx";
+import { LiveRow } from "../LiveDemo.jsx";
 import "./Glinted.css";
+
+const LINK_COLORS = { text: "var(--gl-ink)", background: "var(--gl-bg)", surface: "var(--gl-surface)", border: "var(--gl-line)", progress: "var(--gl-eyebrow)" };
 
 function ExternalArrow() {
   return (
@@ -23,7 +28,7 @@ export default function GlintedCaseStudy() {
           {/* Overview */}
           <section id="overview" className="gl-intro">
             <p className="gl-meta-label">Seven-day design challenge</p>
-            <h1 className="gl-h1">Glinted: hear what you said, find a better way to say it</h1>
+            <h1 className="gl-h1">Glinted: Turning everyday conversations into speaking practice</h1>
             <p className="gl-body">
               Glinted replays my side of real conversations, flags the moments a listener likely got lost, and suggests clearer ways to
               say them that still sound like me. I designed and built it on my own, from first idea to a live web app, over seven days.
@@ -38,12 +43,12 @@ export default function GlintedCaseStudy() {
             </dl>
             <figure className="gl-figure gl-hero">
               <div className="gl-panel gl-panel--glow gl-panel--hero">
-                <Anim media={MEDIA.welcome} alt="The top of Glinted's welcome page: Hear what you said. Find a better way to say it." className="gl-shot" eager />
+                <Anim media={MEDIA.welcome} alt="Glinted from the welcome page: opening the demo, a conversation, and one flagged moment with clearer ways to say it" className="gl-shot" eager />
               </div>
             </figure>
-            <a className="gl-live" href={LIVE_URL} target="_blank" rel="noopener noreferrer">
-              Try the live demo <ExternalArrow />
-            </a>
+            <LiveRow colors={LINK_COLORS} url={LIVE_URL}>
+              <JumpToSolution id="product" muted="var(--gl-body)" />
+            </LiveRow>
           </section>
 
           {/* Problem */}
@@ -55,19 +60,8 @@ export default function GlintedCaseStudy() {
             </SectionHead>
             <MeantSaid />
             <h3 className="gl-h3 gl-gap">Where I lose people</h3>
-            <p className="gl-body">I wrote down what happens when a story doesn’t land. These four became the first things Glinted listens for.</p>
-            <ul className="gl-frictions">
-              {FRICTIONS.map((f) => (
-                <li key={f.title} style={{ "--hue": SIGNALS[f.signal].hue }}>
-                  <p className="gl-friction-line">
-                    <Tag info={SIGNALS[f.signal]} small />{" "}
-                    {f.line.map((part, i) => (part.mark ? <mark key={i}>{part.mark}</mark> : <span key={i}>{part.text}</span>))}
-                  </p>
-                  <h4 className="gl-h4">{f.title}</h4>
-                  <p className="gl-small">{f.body}</p>
-                </li>
-              ))}
-            </ul>
+            <p className="gl-body">These four habits became the first things Glinted listens for.</p>
+            <Frictions />
           </section>
 
           {/* Direction */}

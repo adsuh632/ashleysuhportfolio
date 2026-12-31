@@ -283,10 +283,6 @@
 .cl .cl-sub { margin-top: 56px; }
 .cl .cl-under { margin-top: 20px; }
 .cl .cl-sub + .gl-body, .cl .cl-under + .gl-body { margin-top: 10px; }
-.cl .cl-jump { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 18px; padding: 8px 18px; border-radius: 999px; background: var(--gl-surface); color: var(--gl-ink); font-size: 15px; font-weight: 500; text-decoration: none; }
-.cl .cl-jump:focus-visible { outline: 2px solid var(--gl-accent); outline-offset: 2px; }
-.cl-jump svg { color: var(--gl-accent); transition: transform 200ms var(--gl-ease); }
-@media (hover: hover) and (pointer: fine) { .cl-jump:hover svg { transform: translateY(3px); } }
 
 /* The problem, written like a warning on the rover's screen (dark in both themes) */
 .cl .cl-alert { display: grid; gap: 24px; align-items: center; margin-top: 56px; padding: 24px; border: 1px solid rgba(255, 92, 92, 0.45); border-radius: 14px; background: #131416; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }

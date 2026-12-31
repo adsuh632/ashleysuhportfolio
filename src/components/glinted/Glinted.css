@@ -118,13 +118,6 @@
 .gl-meta dt { margin-bottom: 8px; color: var(--gl-body); font-size: 13px; }
 .gl-meta dd { color: var(--gl-ink); font-size: 15px; line-height: 1.45; letter-spacing: -0.01em; }
 .gl-hero { margin-top: 40px; }
-.gl-live {
-  display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
-  color: var(--gl-ink); font-size: 14px; font-weight: 500; text-decoration: none;
-  border-bottom: 1px solid var(--gl-line); padding-bottom: 2px;
-  transition: border-color 250ms var(--gl-ease);
-}
-@media (hover: hover) and (pointer: fine) { .gl-live:hover { border-color: currentColor; } }
 
 /* Panels and recordings */
 .gl-figure { display: grid; gap: 12px; }
@@ -198,15 +191,20 @@
 }
 
 /* Where I lose people: each habit as a real flagged line, with what it is underneath. No boxes, no rules. */
-.gl-frictions { display: grid; gap: 36px; margin-top: 28px; }
-@media (min-width: 810px) { .gl-frictions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; } }
-.gl-friction-line { margin-bottom: 14px; color: var(--gl-ink); font-size: 17px; line-height: 1.6; letter-spacing: -0.01em; }
-.gl-friction-line .gl-tag { margin-right: 4px; }
-.gl-friction-line mark {
+.gl-frictions { display: grid; gap: 28px; margin-top: 28px; color: var(--gl-ink); font-size: 17px; line-height: 1.65; letter-spacing: -0.01em; }
+.gl-frictions .gl-tag { margin-right: 8px; vertical-align: 1px; }
+.gl-frictions mark {
   color: inherit; background: color-mix(in srgb, var(--hue) 12%, transparent);
   box-shadow: inset 0 -2px 0 var(--hue); border-radius: 3px; padding: 0 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.gl-frictions .gl-small { margin-top: 4px; }
+.gl-friction-why { color: var(--gl-ink); font-weight: 500; }
+.gl-friction-why i { margin-right: 8px; color: var(--hue); font-style: normal; }
+@media (min-width: 810px) {
+  .gl-frictions { gap: 22px; }
+  .gl-frictions li { display: grid; grid-template-columns: 116px minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 20px; align-items: baseline; }
+  .gl-frictions .gl-tag { justify-self: start; margin: 0; }
+}
 
 /* Three tests, styled like slide 04: white cards on a soft gray panel, the winner in green.
    Subgrid rows keep titles, descriptions and the lists underneath lined up across cards. */
@@ -399,7 +397,7 @@
   transition: transform 250ms var(--gl-ease);
 }
 @media (hover: hover) and (pointer: fine) { .gl-button:hover { transform: translateY(-1px); } }
-.gl-button:focus-visible, .gl-live:focus-visible, .gl-back:focus-visible { outline: 2px solid var(--gl-eyebrow); outline-offset: 3px; border-radius: 6px; }
+.gl-button:focus-visible, .gl-back:focus-visible { outline: 2px solid var(--gl-eyebrow); outline-offset: 3px; border-radius: 6px; }
 
 /* Reduce Motion: no drawing or sliding, everything shows in its final state */
 @media (prefers-reduced-motion: reduce) {

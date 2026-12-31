@@ -8,7 +8,7 @@ const sized = (name, width, height, small) => ({ ...pic(name, width, height), sr
 const clip = (name, width = 1920, height = 1082) => ({ video: `/images/claws/${name}.mp4`, width, height, poster: `/images/claws/${name}-poster.webp` });
 
 export const MEDIA = {
-  hero: clip("vitals", 1600, 900),
+  hero: clip("vitals", 1920, 1080),
   route: clip("route"),
   oxygen: clip("oxygen"),
   pings: clip("pings"),
