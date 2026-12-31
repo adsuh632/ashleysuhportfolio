@@ -4,7 +4,7 @@
 
 const e = ["/#work","/claws/","/filmreelpw/","/#work","/claws/","/filmreelpw/","/#work","/claws/","/filmreelpw/"];
 export default {
-                                  backLabel: `← Projects`,
+                                  backLabel: ``,
                                   backLink: e[0],
                                   backStyle: `glass`,
                                   backUrl: ``,
@@ -84,7 +84,7 @@ Third item`,
                                       zoom: 1,
                                     },
                                     {
-                                      aspect: `auto`,
+                                      aspect: `16 / 9`,
                                       body: `Write here. Leave a blank line between paragraphs.`,
                                       caption: ``,
                                       caption2: ``,
@@ -1051,6 +1051,7 @@ Third item`,
                                   heroImageUrl: `/images/tinu/hero.webp`,
                                   heroNavLabel: ``,
                                   heroVideoUrl: ``,
+                                  heroWalkthrough: `cover`, // plays in place of heroImageUrl; a name from Walkthrough.jsx
                                   id: `XxaefZkyo`,
                                   intro: `A shared memory layer that preserves the context behind financial decisions, so it doesn't leave when people do. I designed Tinu AI's chatbot for institutional memory.`,
                                   labelColor: `rgb(107, 107, 107)`,
@@ -1068,7 +1069,7 @@ Third item`,
                                     breakpoint: 810,
                                     cardAspect: `16 / 9`,
                                     contentWidth: 880,
-                                    mediaMaxHeight: 480,
+                                    mediaMaxHeight: 600, // tall enough that 16:9 images fill the 880px column
                                     mediaPadding: 0,
                                     navGap: 80,
                                     navWidth: 180,

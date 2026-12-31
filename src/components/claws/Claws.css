@@ -3,6 +3,7 @@
   --gl-eyebrow: rgb(196, 40, 48);
   --gl-progress: rgb(212, 49, 56);
   --gl-accent: rgb(196, 40, 48);
+  --gl-accent-text: var(--gl-accent); /* small text: the red is already dark enough */
   --gl-tint: #fbeeee;
   --gl-glow:
     radial-gradient(60% 80% at 85% 0%, rgba(242, 99, 28, 0.2), transparent 70%),
