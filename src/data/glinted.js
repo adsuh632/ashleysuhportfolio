@@ -4,22 +4,17 @@
 
 export const LIVE_URL = "https://glinted.vercel.app/welcome";
 
-const img = (name, width, height) => ({
-  src: `/images/glinted/${name}.webp`,
-  poster: `/images/glinted/${name}-poster.webp`,
-  width,
-  height,
-});
+// Recorded from the app at 30 frames a second. Each name has an .mp4 and a -poster.webp (its first frame).
+const clip = (name, height) => ({ video: `/images/glinted/${name}.mp4`, poster: `/images/glinted/${name}-poster.webp`, width: 1920, height });
 
 export const MEDIA = {
-  // the top of the welcome page, held still while the orb moves
-  welcome: { video: "/images/glinted/welcome-top.mp4", poster: "/images/glinted/welcome-top-poster.webp", width: 1920, height: 992 },
-  onboarding: img("onboarding", 1400, 739),
-  record: img("record", 1400, 723),
-  moment: img("moment", 1400, 723),
-  score: img("score", 1400, 723),
-  insights: img("insights", 1372, 870),
-  demo: img("demo", 1372, 870),
+  welcome: clip("hero", 992), // from the welcome page to a rewritten moment
+  onboarding: clip("onboarding", 1012),
+  record: clip("record", 992),
+  moment: clip("moment", 992),
+  score: clip("score", 992),
+  insights: clip("insights", 1218),
+  demo: clip("demo", 1218),
 };
 
 // Sidebar order; ids match the section anchors on the page.
@@ -67,25 +62,25 @@ export const FRICTIONS = [
   {
     signal: "missing-setup",
     title: "Missing setup",
-    body: "I jump into a story without who, where or why, so the listener is lost before my point.",
-    line: [{ text: "…the bus just didn’t come. Wait, let me back up. " }, { mark: "I had the interview at nine." }],
+    body: "I skip the who, where and why.",
+    line: [{ text: "Wait, let me back up. " }, { mark: "I had the interview at nine." }],
   },
   {
     signal: "vague-feeling",
     title: "Vague feeling words",
-    body: "I know how something felt, but I say “it was crazy” instead of naming it.",
-    line: [{ mark: "It was so annoying." }, { text: " Like, honestly it was just a whole thing." }],
+    body: "I don’t name what I felt.",
+    line: [{ mark: "It was so annoying." }],
   },
   {
     signal: "check-in",
     title: "“You know” check-ins",
-    body: "I keep checking whether the listener is following, because I can’t tell if it’s landing.",
+    body: "I can’t tell if it’s landing.",
     line: [{ text: "Okay so " }, { mark: "you know how I’ve been looking for a place" }, { text: " for next year?" }],
   },
   {
     signal: "repeat",
     title: "Repeated words",
-    body: "The same words show up again and again, because nothing better comes to mind in the moment.",
+    body: "Nothing better comes to mind.",
     line: [{ text: "It was, like, perfect. " }, { mark: "Literally perfect." }],
   },
 ];

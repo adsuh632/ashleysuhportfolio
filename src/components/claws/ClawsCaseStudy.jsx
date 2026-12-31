@@ -7,6 +7,8 @@ import { CorvusLab, Decisions, LowFiDoor, Orbit, QuestionBoard } from "./demos.j
 import { LearnedDrawings } from "./Learned.jsx";
 import SetupSlides from "./SetupSlides.jsx";
 import "../glinted/Glinted.css";
+import JumpToSolution from "../JumpToSolution.jsx";
+import { LiveRow } from "../LiveDemo.jsx";
 import "./Claws.css";
 
 // An image that opens large when clicked.
@@ -38,11 +40,7 @@ const NOW_ICONS = {
 };
 const NowIcon = ({ name }) => <span className="cl-now-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={NOW_ICONS[name]} /></svg></span>;
 
-const toSolution = (e) => {
-  e.preventDefault();
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById("solution").scrollIntoView({ behavior: still ? "auto" : "smooth" });
-};
+const LINK_COLORS = { text: "var(--gl-ink)", background: "var(--gl-bg)", surface: "var(--gl-surface)", border: "var(--gl-line)", progress: "var(--gl-accent)" };
 
 export default function ClawsCaseStudy() {
   return (
@@ -54,7 +52,7 @@ export default function ClawsCaseStudy() {
           {/* Overview */}
           <section id="overview" className="gl-intro">
             <p className="gl-meta-label">Presented at NASA SUITS 2026, then refined</p>
-            <h1 className="gl-h1">GEMINI: Keeping a lunar rover crew aware without switching pages</h1>
+            <h1 className="gl-h1">GEMINI: A rover dashboard for navigating the Moon</h1>
             <p className="gl-body">
               A lunar rover crew has to follow the map, the route and their teammates&apos; vitals at the same time. I designed the
               dashboard that keeps all of it in view for CLAWS, our NASA SUITS team, then refined it into a working prototype.
@@ -72,10 +70,9 @@ export default function ClawsCaseStudy() {
                 <Anim media={MEDIA.hero} alt="Close-up of the vitals card beside the map: opening all readings, a few turning amber and red, then switching astronauts" className="gl-shot" eager />
               </div>
             </figure>
-            <a href="#solution" className="cl-jump" onClick={toSolution}>
-              Jump to final solution
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </a>
+            <LiveRow colors={LINK_COLORS} url={null}>
+              <JumpToSolution id="solution" muted="var(--gl-body)" />
+            </LiveRow>
           </section>
 
           {/* Overview */}

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { distance, stagger, transition, viewport } from "../../motion/tokens.js";
@@ -42,11 +42,19 @@ function Preview({ image, sizes, hover = false }) {
 }
 
 export default function CaseStudyCard({ project, index = 0 }) {
-  const { title, company, year, link, newTab, accent, hoverColor, tags, image, hoverImage, hoverVideo } = project;
+  const { title, company, year, link, newTab, accent, hoverColor, tags, image, hoverImage, hoverVideo, hoverLoop } = project;
   const video = useRef(null);
   const reduce = useReducedMotion();
   const play = () => { const v = video.current; if (v) { v.currentTime = 0; v.play().catch(() => {}); } };
   const stop = () => video.current?.pause();
+  // Load the clip as the card comes near, so it starts at once on hover. Touch screens never hover, so they skip it.
+  useEffect(() => {
+    const v = video.current;
+    if (!v || !window.matchMedia("(hover: hover)").matches) return undefined;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; io.disconnect(); } }, { rootMargin: "400px" });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [hoverVideo, reduce]);
   const hoverHandlers = hoverVideo && !reduce
     ? { onPointerEnter: (e) => { if (e.pointerType === "mouse") play(); }, onPointerLeave: stop, onFocus: (e) => { if (e.currentTarget.matches(":focus-visible")) play(); }, onBlur: stop }
     : {};
@@ -72,7 +80,7 @@ export default function CaseStudyCard({ project, index = 0 }) {
           <div className="cs-frame" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
             <Preview image={image} sizes={SIZES[span]} />
             {hoverImage ? <Preview image={hoverImage} sizes={SIZES[span]} hover /> : null}
-            {hoverVideo && !reduce ? <video ref={video} className="cs-img cs-img--hover" src={hoverVideo} muted playsInline preload="none" aria-hidden="true" tabIndex={-1} /> : null}
+            {hoverVideo && !reduce ? <video ref={video} className="cs-img cs-img--hover" src={hoverVideo} muted loop={hoverLoop} playsInline preload="none" aria-hidden="true" tabIndex={-1} /> : null}
           </div>
         </div>
         <div className="cs-text">
